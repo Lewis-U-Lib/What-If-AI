@@ -29,5 +29,5 @@ for (const a of acts) {
   if(a.lic.includes('version not stated')) assert.equal(badge.url,'',a.id);
   if(a.licu?.startsWith('https://creativecommons.org/')) assert.equal(badge.url,a.licu,a.id);
 }
-assert.equal(count,1016);
-console.log('PASS: all 1,033 activity license families, 1,016 CC badges, precise deed versions, and ambiguous/non-CC exclusions.');
+assert.equal(count,1120);
+console.log('PASS: all 1,137 activity license families, 1,120 CC badges, precise deed versions, and ambiguous/non-CC exclusions.');

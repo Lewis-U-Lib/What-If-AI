@@ -1,0 +1,2474 @@
+{
+ "WIA-S-BUS-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Case Study Data Collection Protocol Design",
+   "category": "Business",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0512",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-EDU-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Student Work Analysis Framework for SoTL",
+   "category": "Education",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0378",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Information Privilege Audit Activity",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Data Archiving and Sharing Strategy",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0516",
+   "CSR-0380",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-04": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Design an AI Integration Plan for a Hypothetical Capstone",
+   "category": "Capstone & Semester",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0226",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-05": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Journal Formatting and Compliance Check",
+   "category": "Scholarly Communication",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0518",
+   "CSR-0245",
+   "SRC-0273",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-06": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Methodological Review Matrix",
+   "category": "Advanced Lit Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-07": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Pre-Submission Peer Review Exchange",
+   "category": "Scholarly Communication",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0520",
+   "CSR-0490",
+   "CSR-0245",
+   "SRC-0004",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-09": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Thesis Chapter Draft Review",
+   "category": "Graduate Research",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0521",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-BUS-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Teaching Case Development from Research Case",
+   "category": "Business",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0243",
+   "CSR-0274",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Clinical Trial Synthesis",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-10": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Abstract Scaffold with AI",
+   "category": "Research: Writing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0521",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-11": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Academic Integrity and AI Workshop",
+   "category": "First-Year Experience",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0478",
+   "SRC-0068"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-12": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Budget Justification Workshop",
+   "category": "Grant Writing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0468",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-13": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Capstone AI Integration Audit",
+   "category": "Capstone & Semester",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0226",
+   "CSR-0251",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-15": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Codebook Development for Research Data",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0516",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-16": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Conference Abstract Writing Workshop",
+   "category": "Conference Prep",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0521",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-18": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Create an AI Ethics Decision Framework for Student Researchers",
+   "category": "Research Ethics",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0226",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-19": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Cross-Disciplinary Literature Discovery Sprint",
+   "category": "Graduate Research",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-21": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "FAIR Principles Self-Assessment",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0516",
+   "CSR-0380",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Interview Protocol Development",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0522",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-22": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Journal Target Selection Matrix",
+   "category": "Scholarly Communication",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0523",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-24": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Significance Section Sprint",
+   "category": "Grant Writing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0521",
+   "CSR-0468",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-25": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Statistical Analysis Decision Guide",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0524",
+   "SRC-0034",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-26": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Thematic Synthesis Framework Construction",
+   "category": "Research: Literature Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0379",
+   "CSR-0493",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-01": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Methods Paper Drafting",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0521",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-27": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Epistemological Bridging Exercise",
+   "category": "Interdisciplinary",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Clinical Question PICO Formulation Workshop",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0525",
+   "CSR-0315",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "GRADE Evidence Certainty Assessment",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0379",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-04": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "PRISMA Systematic Review",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Metadata Quality Assessment",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Usability Testing Protocol for Library AI Tools",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-ART-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Creative Practice Research Literature Review",
+   "category": "Arts & Media",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0527",
+   "CSR-0379",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-BUS-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Market Research Rapid Scan",
+   "category": "Business",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "SRC-0282",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-06": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Comparative Clinical Database Search Audit",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-07": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Evidence Synthesis Narrative Construction",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-HEA-C-08": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Meta-Analysis Preparation",
+   "category": "Health Sciences & Nursing",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-04": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Collection Gap Analysis",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-05": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Information Behavior Research Using AI-Mediated Observation",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-06": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Research Data Services Needs Assessment",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0380",
+   "SRC-0008",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-28": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI-Assisted Literature Review Matrix Construction",
+   "category": "Graduate Research",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-29": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Data Extraction Form Design",
+   "category": "Research: Systematic Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "CSR-0379",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Ethical Reflexivity in Community-Engaged Research",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0528",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-30": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Gap Visualization and Mapping Exercise",
+   "category": "Research: Literature Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0379",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-31": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Meta-Narrative Review Approach Application",
+   "category": "Advanced Lit Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0379",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-32": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "PRISMA Flow Diagram Documentation",
+   "category": "Research: Systematic Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0519",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-33": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Risk of Bias Assessment Practice",
+   "category": "Research: Systematic Review",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0379",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Match AI Tools to STEM Research Workflow Stages",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0254",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Recall Key Differences Between AI Search and Scientific Databases",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0050"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Create a Mixed-Methods Research Design with AI Assistance",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0491",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-EDU-C-02": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Classroom Observation Coding",
+   "category": "Education",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0378",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-EDU-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Classroom Observation Protocol for Pedagogical Research",
+   "category": "Education",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0529",
+   "SRC-0004",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-35": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Data Documentation and Metadata Standards Workshop",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0516",
+   "CSR-0380",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-04": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Coding Frameworks to AI-Assisted Qualitative Analysis",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0378",
+   "CSR-0493",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-ART-C-03": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Autoethnographic Methods for Creative Practice Research",
+   "category": "Arts & Media",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0527",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-07": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Bibliometric Analysis of AI in Library Science Literature",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0530",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-36": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI Bias Audit for Research Instruments",
+   "category": "Research Ethics",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0531",
+   "SRC-0020",
+   "SRC-0033"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-05": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI-Assisted Theoretical Sampling Strategy Design",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0532",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-06": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Focus Group Data Theme Exploration",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0378",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-07": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Qualitative Validity Strategy Design",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0226",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-08": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Reflexive Coding Audit with AI Comparison",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0493",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-09": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Thematic Saturation Tracking",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0533",
+   "CSR-0493",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-05": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Code Debugging with AI",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0504",
+   "CSR-0312",
+   "SRC-0004",
+   "SRC-0006"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-06": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Code Review for Logic Errors",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0259",
+   "CSR-0504",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-STE-C-07": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Collaborative Field Notebook Digitization and Analysis",
+   "category": "STEM",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0493",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-10": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI-Assisted Codebook Development and Refinement",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0514",
+   "CSR-0378",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-11": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI-Assisted Interview Protocol Development",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0522",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-13": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Quality Criteria Documentation for Mixed Methods",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0491",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-ART-C-04": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Practice-Based Research Documentation Protocol",
+   "category": "Arts & Media",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0527",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-40": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Code Documentation Automation",
+   "category": "Data Management",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "recast",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [
+   "audience category"
+  ],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0534",
+   "CSR-0314",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-41": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Defend Your AI Methodology in a Thesis Defense Simulation",
+   "category": "Capstone & Semester",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0226",
+   "CSR-0251",
+   "SRC-0068"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-CRO-C-42": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Professional Portfolio Development",
+   "category": "Authentic Assessment",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0226",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-09": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI vs. Database Source Comparison",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-11": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Analyze Information Behavior Changes in AI-Using Students",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0050"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-13": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Boolean Logic to Compare AI Natural Language Search and Database Search",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-15": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Describe the Preservation Challenges of AI-Generated Content",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0050"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-17": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Explain Why Information Literacy Is the Foundation of AI Literacy",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "CSR-0254"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-19": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Misinformation Detection Lab",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0282",
+   "SRC-0098",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-21": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Authority Evaluation Criteria to AI-Recommended Sources",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0098",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-23": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Citation Analysis Techniques to Detect AI Hallucinated References",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "SRC-0098",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-25": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Collection Development Principles to AI Tool Evaluation",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-27": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Information Privilege Analysis to AI Tool Access",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-31": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Source Triangulation Methods Across AI and Traditional Sources",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "SRC-0282",
+   "SRC-0098",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-33": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Citation Trail Investigation Exercise",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0098",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-35": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Describe How AI Is Reshaping Reference Services",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-39": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Develop a Library AI Chatbot Specification Document",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-41": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Explain How AI Disrupts Traditional Authority Indicators",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0515",
+   "SRC-0050"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-43": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Explain Why RAG Matters for Library Reference",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0535",
+   "SRC-0102",
+   "SRC-0062",
+   "SRC-0050"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-LIB-C-45": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "List the Types of Library Instruction and Their AI Adaptations",
+   "category": "Library & Info Science",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0526",
+   "CSR-0254",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-15": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI Surveillance Technology Constitutional Analysis",
+   "category": "Criminal Justice",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0536",
+   "CSR-0537",
+   "SRC-0008"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-17": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Reflexivity Practices to AI-Assisted Research",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0528",
+   "CSR-0251",
+   "CSR-0493",
+   "SRC-0020"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-19": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Case Brief with AI Verification",
+   "category": "Criminal Justice",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0537",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-21": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Comparative Policing Policy Analysis with AI",
+   "category": "Criminal Justice",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "SRC-0034",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-23": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "List the Components of an AI Transparency Statement for Social Science Research",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0517",
+   "CSR-0226",
+   "CSR-0251",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-27": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "AI Risk Assessment Tool Evaluation",
+   "category": "Criminal Justice",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0492",
+   "CSR-0538",
+   "SRC-0033"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-31": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Analyze Power Dynamics in AI-Mediated Social Interactions",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0492",
+   "SRC-0100"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-33": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Ethical Review Principles to AI-Assisted Research",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0539",
+   "SRC-0068"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-35": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Apply Sampling Theory to Evaluate AI Training Data Representation",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "SRC-0034",
+   "CSR-0531",
+   "SRC-0054"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-39": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Create a Community AI Impact Assessment Protocol",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0492",
+   "SRC-0010"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-41": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Create a Research Ethics Protocol for AI-Assisted Human Subjects Research",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0539",
+   "SRC-0004"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-43": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Evaluate Algorithmic Decision-Making Through a Justice Lens",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0492",
+   "CSR-0538",
+   "SRC-0033"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-47": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Quantitative Instrument Validity Check with AI",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0531",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-49": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Statistical Output Interpretation Workshop",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0524",
+   "SRC-0034",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ },
+ "WIA-S-SOC-C-51": {
+  "pred": {
+   "work": "CSR-0513",
+   "title": "Transformative Mixed Methods Framework Application",
+   "category": "Social Sciences",
+   "license": "CC BY-NC-ND 4.0",
+   "same_rights_holder": true
+  },
+  "kind": "rewrite",
+  "wording": "none",
+  "dropped": [
+   "product names",
+   "numbered steps",
+   "capability and time-saving claims"
+  ],
+  "recast": [],
+  "sources_inherited": [],
+  "sources_added_after": [
+   "CSR-0491",
+   "SRC-0025"
+  ],
+  "anchoring": "added_after"
+ }
+}

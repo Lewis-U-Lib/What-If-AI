@@ -17,7 +17,7 @@ async function ready(p){await p.waitForSelector('html[data-ready]',{state:'attac
  const server=await start({dir:SITE}),browser=await engines[process.env.AUDIT_BROWSER||'chromium'].launch();
  try{
   for(const na of [undefined,'','  \n ',false,true,[]])assert.equal(M.requirement({op:'students',na},'noai'),'excluded');
-  const cost=D.acts.filter(a=>a.eq==='no_tool_needed'&&a.op==='faculty_or_staff');assert.equal(cost.length,46);
+  const cost=D.acts.filter(a=>a.eq==='no_tool_needed'&&a.op==='faculty_or_staff');assert.equal(cost.length,50);
   for(const a of cost)for(const k of ['nopaid','noaccount','noapproval'])assert.notEqual(M.requirement(a,k),'confirmed',a.id+': '+k);
   const optional=D.acts.find(a=>a.id==='CAN-A2-A-097');assert.equal(optional.op,'optional');assert.ok(optional.na.trim());
   assert.equal(M.requirement(optional,'noai'),'confirmed');
@@ -143,7 +143,10 @@ async function ready(p){await p.waitForSelector('html[data-ready]',{state:'attac
   // Its embedded lossless source retains the original artwork; native lazy loading
   // may fetch it near the initial viewport. Allow 165 KB per cold visit, including
   // the footer CSS/markup; the site suite separately verifies cross-page caching.
-  for(const [file,budget] of [['what-if-ai.html',1620000],['register.html',1815000]]){
+  // What If AI raised 71 KB on 2026-12-01: the collection grew by 104 use-case ideas (1,033 to 1,137), which adds
+  // about 71 KB to the compressed collection file. The Register rose by the same amount for the same reason;
+  // the headroom on both pages is unchanged.
+  for(const [file,budget] of [['what-if-ai.html',1691000],['register.html',1886000]]){
    const log=[],s=await start({dir:SITE,log}),c=await createContext(browser),q=await c.newPage();
    await q.goto(s.url(file));await ready(q);await q.waitForTimeout(200);
    const paths=[...new Set(log.map(x=>x.path))];

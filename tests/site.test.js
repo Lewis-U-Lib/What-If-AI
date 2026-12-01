@@ -58,7 +58,7 @@ const ANALYTICS = CFG.analytics;
   check('version.json identifies the collection and its source', v.release === release.release && JSON.stringify(v.collection_source) === JSON.stringify(release.source));
   check('version.json contains only the current build metadata', JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['release','release_built','collection_source','site_commit','ai_type_guide','license_scope','tool_license','assets'].sort()));
   check('version.json identifies the scoped tool license and unchanged entry licenses',
-    JSON.stringify(v.tool_license) === JSON.stringify(toolLicense.tool_license) && v.license_scope.clarified_notes === 244 &&
+    JSON.stringify(v.tool_license) === JSON.stringify(toolLicense.tool_license) && v.license_scope.clarified_notes === 348 &&
     v.license_scope.revision === sha(fs.readFileSync(path.join(ROOT, 'content/tool-license.json'))).slice(0, 12));
 
   // determinism: two builds of the same inputs are byte-identical

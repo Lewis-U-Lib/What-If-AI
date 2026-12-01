@@ -10,7 +10,7 @@ Two faculty resources from Lewis University Library:
 
 ## Repository contents
 
-- `data/` contains the reviewed public collection: **1,033 use-case ideas and 618 sources**, shared by both tools. `release.json` records the collection date, counts, and exact file fingerprints.
+- `data/` contains the reviewed public collection: **1,137 use-case ideas and 646 sources**, shared by both tools. `release.json` records the collection date, counts, and exact file fingerprints.
 - `content/ai-type-guide.json` supplies the AI guide's explanations, groups, claim-level citations, and 43 references. Its groupings are an editorial synthesis of the cited sources.
 - `content/tool-license.json` supplies the scoped tool license and the exact entry-note clarifications applied during the build.
 - `src/` contains page templates, partials, scripts, styles, fonts, and images.

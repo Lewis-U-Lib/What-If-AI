@@ -2332,6 +2332,20 @@
         "https://www.openbookpublishers.com/books/10.11647/obp.0162/chapters/10.11647/obp.0162.04"
       ],
       "observation": "Exact source HTML retrieved"
+    },
+    {
+      "urls": [
+        "https://www.supremecourt.gov/opinions/17pdf/16-402_h315.pdf"
+      ],
+      "kind": "pdf",
+      "title": "Source for: Carpenter v. United States (slip opinion)",
+      "page": "",
+      "note": "The Court publishes this opinion as a PDF; no separate HTML page for it was identified.",
+      "reviewed": "2026-12-01",
+      "evidence": [
+        "https://www.supremecourt.gov/opinions/17pdf/16-402_h315.pdf"
+      ],
+      "observation": "File retained; the opinion was read at this address on December 1, 2026"
     }
   ]
 }

@@ -52,8 +52,8 @@ def audit(site):
         guide_sources.append({'id':old['id'], 'title':old['title'], 'url':old['url'],
                               'before_sha256':digest(old), 'after_sha256':digest(new),
                               'all_fields_unchanged':True})
-    assert len(entries) == len(after['acts.json']['acts']) == 1033
-    assert len(sources) == len(after['register.json']['works']) == 618
+    assert len(entries) == len(after['acts.json']['acts']) == 1137
+    assert len(sources) == len(after['register.json']['works']) == 646
     assert version['tool_license'] == manifest['tool_license']
     return {'effective':manifest['effective'],'site_commit':version['site_commit'],
             'tool_license':manifest['tool_license'],'scope_revision':version['license_scope'],

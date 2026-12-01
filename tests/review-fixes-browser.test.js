@@ -21,7 +21,7 @@ async function tick(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
   const go=async(page,hash)=>{await p.goto('about:blank');await p.goto(server.url(page+hash));await p.waitForSelector('html[data-ready]');await tick(p);};
   const showUntil=async(group,id)=>{
     for(let i=0;i<60&&!(await p.locator(`[data-match-group="${group}"] [data-card="${id}"]`).count());i++){
-      const more=p.locator(`[data-more-matches="${group}"]`);if(!(await more.count()))break;await more.click();await tick(p);}
+      const more=p.locator(`[data-more-matches="${group}"]`);if(!(await more.count()))break;await more.evaluate(b=>{const d=b.closest('details');if(d)d.open=true;});await more.click();await tick(p);}
     return p.locator(`[data-match-group="${group}"] [data-card="${id}"]`);
   };
 
@@ -244,7 +244,7 @@ async function tick(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
   // can leave them out, and its no-cost filter matches What If AI's "Nothing anyone has to pay for".
   const SA={not_open:'No clear open license',unmodified:'Use only as published',restricted:'Access or permission needed'};
   const saActs=D.acts.filter(a=>a.sa);
-  assert.equal(saActs.length,115);
+  assert.equal(saActs.length,146);
   for(const a of saActs){assert.equal(a.tier,'synthesis',a.id);assert.ok(a.rel.some(r=>r[1].startsWith('Used unmodified')),a.id);}
   for(const [v,label] of Object.entries(SA)){
     const a=saActs.find(x=>x.sa===v),item=a.rel.find(r=>r[1].startsWith('Used unmodified'));

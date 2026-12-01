@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Lineage of a use-case idea rewritten from an earlier Library idea",
+ "description": "Proposed `lin` object for What If AI records. Records that an idea descends from an earlier idea the Library published, what kind of descent it is, and when its sources were attached. Pairs with the relation label “Rewritten from (earlier Library idea)” in `rel`.",
+ "type": "object",
+ "required": ["pred", "kind", "wording", "anchoring"],
+ "properties": {
+  "pred": {"type": "object", "required": ["work", "title", "license", "same_rights_holder"], "properties": {
+    "work": {"type": "string", "description": "Register id of the earlier tool or collection"},
+    "title": {"type": "string", "description": "Title of the earlier idea, exactly as published there"},
+    "category": {"type": "string"},
+    "license": {"type": "string", "description": "License of the earlier work, exact wording"},
+    "same_rights_holder": {"type": "boolean", "description": "True when the Library holds the rights to the earlier work; the basis for rewriting an ND-licensed predecessor"}}},
+  "kind": {"enum": ["rewrite", "recast", "narrowed", "merged", "split"], "description": "rewrite: same idea and audience, new wording. recast: audience, operator, or area of work changed. narrowed: one part of the earlier idea kept. merged: two or more earlier ideas combined (then `pred` is a list). split: one earlier idea became several records."},
+  "wording": {"enum": ["none", "phrases", "passages"], "description": "How much of the earlier wording survives"},
+  "dropped": {"type": "array", "items": {"type": "string"}, "description": "What was deliberately not carried over"},
+  "recast": {"type": "array", "items": {"type": "string"}, "description": "What was changed when kind is recast"},
+  "sources_inherited": {"type": "array", "items": {"type": "string"}, "description": "Register ids of works the earlier idea already cited and this record keeps"},
+  "sources_added_after": {"type": "array", "items": {"type": "string"}, "description": "Register ids of works matched to the idea after it existed"},
+  "anchoring": {"enum": ["inherited", "added_after", "inherited_and_added"], "description": "Whether the record's sources came with the earlier idea, were matched afterward, or both. Any value other than inherited means the idea did not originate from its listed source."}
+ },
+ "checker_rules": [
+  "A `rel` entry labeled “Rewritten from (earlier Library idea)” requires `lin`, and `lin.pred.work` must equal that entry's work id.",
+  "`lin.pred.work` must exist in the register and list this record in its `acts`.",
+  "If `lin.pred.license` contains ND, `same_rights_holder` must be true.",
+  "If `wording` is not none, the record's `attr` must credit the earlier idea.",
+  "Every id in `sources_inherited` and `sources_added_after` must appear in `rel`; a “Used unmodified” or “Adapted from” entry may not appear in neither list.",
+  "If `anchoring` is not inherited, the public card shows: “Rewritten from an earlier Library idea; its sources were matched afterward.”",
+  "`lin` is added to PUBLIC_ACT so the release check accepts it."
+ ]
+}
