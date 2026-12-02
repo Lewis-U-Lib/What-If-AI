@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lewis-u-lib.github.io/What-If-AI/sitemap.xml

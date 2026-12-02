@@ -1,0 +1,198 @@
+/* palette tokens, written by tools/palette.py: the literals of this bundle, their steel-blue twins, their light-palette twins, and the parts that keep the first set in the light palette */
+:root{--c-42eeef7:rgba(222,187,112,.45);--c-946c12d:rgba(222,187,112,.08)}
+html[data-theme="blue"]{}
+html[data-theme="light"]{--c-42eeef7:rgba(118,6,40,.45);--c-946c12d:rgba(118,6,40,.08)}
+html[data-theme="light"] :is(.fab-toggle){--c-42eeef7:rgba(222,187,112,.45);--c-946c12d:rgba(222,187,112,.08)}
+/* ── register-types.css ── */
+/* Type-example links; shares the library palette and typography. */
+.type-example{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:3px 12px;min-height:var(--tap-min);padding:11px 0 12px;border-radius:3px;text-decoration:none;color:var(--cream-lt);}
+.type-example__name{font-family:var(--font-h);font-size:19px;line-height:1.2;font-weight:700;text-decoration:underline;text-decoration-color:var(--c-42eeef7);text-underline-offset:3px;text-decoration-thickness:1px;}
+.type-example__desc{grid-column:1;color:var(--ink-2);font-size:15px;line-height:1.4;}
+.type-example__arrow{grid-column:2;grid-row:1 / 3;width:17px;height:17px;color:var(--gold);transition:transform var(--ease);}
+.type-example:hover{color:var(--gold);text-decoration:none;}
+.type-example:hover .type-example__name{text-decoration-color:var(--gold);}
+.type-example:hover .type-example__arrow{transform:translate(2px,-2px);}
+.type-example:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+
+/* ════ Compact type cards and a fixed-size detail window ════ */
+/* Reserve equal space on both sides for classic scrollbars, keeping titles centered. */
+@media screen and (min-width:761px){ html{scrollbar-gutter:stable both-edges;} }
+html.type-dialog-open{overflow:hidden;}
+.type-grid-guide{margin:0 0 18px;padding:10px 0 10px 15px;border-left:3px solid var(--gold);color:var(--ink-2);font-size:16px;max-width:none;}
+.types--compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.types--compact .type--compact{position:relative;min-width:0;min-height:190px;padding:20px 20px 16px;transition:box-shadow var(--ease),background var(--ease);}
+.type--compact .type__head{align-items:flex-start;gap:11px;margin-bottom:10px;}
+.type--compact .type__icon{width:40px;height:40px;flex:0 0 40px;}
+.type--compact .type__icon .ico{width:24px;height:24px;}
+.type--compact h4{font-size:22px;line-height:1.15;margin:0;}
+.type-launch{appearance:none;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;padding:0;cursor:pointer;}
+.type-launch::after{content:'';position:absolute;inset:0;border-radius:var(--r);}
+.type-launch:focus-visible{outline:none;box-shadow:none;}
+.type--compact:has(.type-launch:focus-visible){outline:3px solid var(--focus);outline-offset:3px;}
+.type--compact:hover{background:linear-gradient(160deg,var(--slate),var(--navy-card));box-shadow:inset 0 0 0 1px var(--gold),var(--shadow-sm);}
+.type--compact .type-preview{margin:0 0 14px;color:var(--ink-2);font-size:15.5px;line-height:1.45;}
+.type-launch-hint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-h);font-size:16px;font-weight:700;color:var(--gold);}
+.type-launch-hint span{font-family:var(--font-b);font-size:22px;line-height:1;}
+#aiTypeDialog{width:min(1000px,calc(80vw - 32px));height:min(860px,calc(80dvh - 32px));max-width:calc(80vw - 32px);max-height:calc(80dvh - 32px);overflow:clip;}
+.type-dialog .dlg__head,.type-dialog .dlg__foot{flex:0 0 auto;}
+.type-dialog__head{align-items:center;padding:20px 26px 18px;}
+.type-dialog__identity{min-width:0;}
+.type-dialog__head .type__icon{width:46px;height:46px;flex:0 0 46px;}
+.type-dialog__head h2{font-size:clamp(26px,2.5vw,34px);line-height:1.15;}
+.type-dialog__head .kicker{font-size:11px;letter-spacing:.09em;}
+.type-dialog__body{padding:22px 30px 28px;scrollbar-gutter:stable;contain:layout;}
+.type-dialog__description{font-size:18px;line-height:1.55;color:var(--ink);max-width:86ch;margin:0 0 22px;}
+.type-info h3{font-size:24px;color:var(--gold);margin:0 0 14px;padding-top:17px;border-top:1px solid var(--line-strong);}
+.type-info dl{margin:0 0 24px;}
+.type-info__row{display:grid;grid-template-columns:172px minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid var(--line);}
+.type-info__row:first-child{padding-top:0;}
+.type-info dt{color:var(--gold);font-family:var(--font-h);font-size:18px;font-weight:700;line-height:1.35;}
+.type-info dd{color:var(--ink-2);font-size:16px;line-height:1.55;margin:0;max-width:82ch;}
+.type-examples ul{list-style:none;padding:0;margin:0;}
+.type-examples li{max-width:none;}
+.type-examples li+li{border-top:1px solid var(--line);}
+.type-examples__note{font-size:15px;line-height:1.5;margin:0 0 6px;color:var(--ink-2);max-width:none;}
+.type-examples__date{font-family:var(--font-m);font-size:11px;color:var(--ink-2);margin:12px 0 0;max-width:none;}
+/* a slide without an illustration (the examples) uses the full width */
+.type-slide.type-slide--wide{grid-template-columns:minmax(0,1fr);}
+.type-deck__links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.type-dialog__foot{justify-content:space-between;align-items:center;padding:15px 28px;}
+.type-dialog__foot{flex-wrap:wrap;gap:10px 14px;}
+/* each capability or system entry pages through five slides; the controls sit in the fixed footer, as in the
+   walkthroughs, so a long References slide never moves them */
+.type-deck{margin:0 0 22px;}
+.type-slide{display:grid;grid-template-columns:minmax(150px,24%) minmax(0,1fr);align-items:start;gap:22px;padding-top:18px;border-top:1px solid var(--line-strong);}
+.type-slide[hidden]{display:none;}
+.type-slide:focus-visible{outline:2px solid var(--focus);outline-offset:5px;}
+.type-slide__text{min-width:0;}
+.type-slide .type-slide__text h3{margin:0 0 12px;padding:0;border:0;}
+/* Five watercolor scenes per transparent atlas. Individually measured viewports
+   retain the painted edges and gutters; the square layout slot stays constant. */
+.type-slide__art{position:relative;width:100%;aspect-ratio:1;pointer-events:none;}
+.type-slide__art::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--art-width);height:var(--art-height);background-image:var(--art-image);background-repeat:no-repeat;background-size:var(--art-size);background-position:var(--art-position);}
+.type-slide__art--conversational{--art-image:url(../img/types-conversational.8a7a9309fd.webp);}
+.type-slide__art--multimodal{--art-image:url(../img/types-multimodal.ffcb2f6830.webp);}
+.type-slide__art--image{--art-image:url(../img/types-image.050e79d3ab.webp);}
+.type-slide__art--video{--art-image:url(../img/types-video.726e2e2104.webp);}
+.type-slide__art--audio{--art-image:url(../img/types-audio.a25cdf71a7.webp);}
+.type-slide__art--code{--art-image:url(../img/types-code.69143d0802.webp);}
+.type-slide__art--discipline{--art-image:url(../img/types-discipline.a477e126f4.webp);}
+.type-slide__art--grounded{--art-image:url(../img/types-grounded.c9a1ec43a8.webp);}
+.type-slide__art--search{--art-image:url(../img/types-search.d8a56f9c3a.webp);}
+.type-slide__art--agentic{--art-image:url(../img/types-agentic.a315c0331a.webp);}
+.type-slide__art--institutional{--art-image:url(../img/types-institutional.6d26af857b.webp);}
+/* watercolor scene viewports */
+.type-slide__art--conversational.type-slide__art--0{--art-width:94.000000%;--art-height:85.658009%;--art-size:332.467532% 243.230404%;--art-position:3.351955% 12.769486%;}
+.type-slide__art--conversational.type-slide__art--1{--art-width:94.000000%;--art-height:56.665323%;--art-size:309.677419% 342.474916%;--art-position:50.096154% 21.517241%;}
+.type-slide__art--conversational.type-slide__art--2{--art-width:94.000000%;--art-height:81.577909%;--art-size:302.958580% 232.727273%;--art-position:99.611273% 14.041096%;}
+.type-slide__art--conversational.type-slide__art--3{--art-width:94.000000%;--art-height:92.164859%;--art-size:333.188720% 226.548673%;--art-position:2.511628% 95.104895%;}
+.type-slide__art--conversational.type-slide__art--4{--art-width:94.000000%;--art-height:74.824000%;--art-size:307.200000% 257.286432%;--art-position:50.772201% 90.095847%;}
+.type-slide__art--multimodal.type-slide__art--0{--art-width:94.000000%;--art-height:84.853002%;--art-size:318.012422% 234.862385%;--art-position:3.893637% 12.244898%;}
+.type-slide__art--multimodal.type-slide__art--1{--art-width:84.767857%;--art-height:94.000000%;--art-size:380.198020% 228.571429%;--art-position:50.265018% 12.673611%;}
+.type-slide__art--multimodal.type-slide__art--2{--art-width:94.000000%;--art-height:77.058140%;--art-size:297.674419% 242.080378%;--art-position:99.411765% 16.139767%;}
+.type-slide__art--multimodal.type-slide__art--3{--art-width:94.000000%;--art-height:87.496855%;--art-size:322.012579% 230.630631%;--art-position:4.060434% 93.965517%;}
+.type-slide__art--multimodal.type-slide__art--4{--art-width:94.000000%;--art-height:86.487705%;--art-size:314.754098% 228.062361%;--art-position:51.431298% 92.869565%;}
+.type-slide__art--image.type-slide__art--0{--art-width:94.000000%;--art-height:88.226488%;--art-size:294.817658% 209.406953%;--art-position:1.280788% 5.607477%;}
+.type-slide__art--image.type-slide__art--1{--art-width:94.000000%;--art-height:84.858351%;--art-size:324.735729% 239.812646%;--art-position:50.235183% 13.902848%;}
+.type-slide__art--image.type-slide__art--2{--art-width:94.000000%;--art-height:81.976744%;--art-size:297.674419% 227.555556%;--art-position:98.725490% 12.195122%;}
+.type-slide__art--image.type-slide__art--3{--art-width:94.000000%;--art-height:77.723735%;--art-size:298.832685% 240.941176%;--art-position:1.761252% 90.984975%;}
+.type-slide__art--image.type-slide__art--4{--art-width:94.000000%;--art-height:77.433663%;--art-size:304.158416% 246.153846%;--art-position:51.600388% 91.118421%;}
+.type-slide__art--video.type-slide__art--0{--art-width:94.000000%;--art-height:75.008163%;--art-size:313.469388% 261.892583%;--art-position:2.198853% 18.009479%;}
+.type-slide__art--video.type-slide__art--1{--art-width:94.000000%;--art-height:88.426877%;--art-size:303.557312% 215.126050%;--art-position:49.805825% 7.846715%;}
+.type-slide__art--video.type-slide__art--2{--art-width:94.000000%;--art-height:76.791339%;--art-size:302.362205% 246.746988%;--art-position:99.319066% 21.510673%;}
+.type-slide__art--video.type-slide__art--3{--art-width:94.000000%;--art-height:71.940803%;--art-size:324.735729% 282.872928%;--art-position:2.822201% 88.821752%;}
+.type-slide__art--video.type-slide__art--4{--art-width:94.000000%;--art-height:78.681481%;--art-size:284.444444% 226.548673%;--art-position:51.807229% 95.979021%;}
+.type-slide__art--audio.type-slide__art--0{--art-width:94.000000%;--art-height:84.326622%;--art-size:343.624161% 255.361596%;--art-position:5.417815% 16.693419%;}
+.type-slide__art--audio.type-slide__art--1{--art-width:94.000000%;--art-height:88.070093%;--art-size:358.878505% 255.361596%;--art-position:50.180505% 17.014446%;}
+.type-slide__art--audio.type-slide__art--2{--art-width:94.000000%;--art-height:88.550725%;--art-size:318.012422% 225.054945%;--art-position:96.676163% 10.017575%;}
+.type-slide__art--audio.type-slide__art--3{--art-width:94.000000%;--art-height:80.717391%;--art-size:333.913043% 259.240506%;--art-position:3.996283% 88.553259%;}
+.type-slide__art--audio.type-slide__art--4{--art-width:94.000000%;--art-height:79.507495%;--art-size:328.907923% 259.240506%;--art-position:50.420954% 88.076312%;}
+.type-slide__art--code.type-slide__art--0{--art-width:94.000000%;--art-height:82.297189%;--art-size:308.433735% 234.862385%;--art-position:2.408478% 12.074830%;}
+.type-slide__art--code.type-slide__art--1{--art-width:94.000000%;--art-height:89.042194%;--art-size:324.050633% 228.062361%;--art-position:51.506591% 11.304348%;}
+.type-slide__art--code.type-slide__art--2{--art-width:94.000000%;--art-height:76.445783%;--art-size:308.433735% 252.839506%;--art-position:98.940270% 16.801292%;}
+.type-slide__art--code.type-slide__art--3{--art-width:94.000000%;--art-height:77.207392%;--art-size:315.400411% 256.000000%;--art-position:4.194471% 87.660256%;}
+.type-slide__art--code.type-slide__art--4{--art-width:94.000000%;--art-height:79.975806%;--art-size:309.677419% 242.654028%;--art-position:53.461538% 90.199336%;}
+.type-slide__art--discipline.type-slide__art--0{--art-width:94.000000%;--art-height:73.656716%;--art-size:286.567164% 243.809524%;--art-position:1.600000% 14.072848%;}
+.type-slide__art--discipline.type-slide__art--1{--art-width:94.000000%;--art-height:78.762105%;--art-size:323.368421% 257.286432%;--art-position:52.309142% 15.335463%;}
+.type-slide__art--discipline.type-slide__art--2{--art-width:94.000000%;--art-height:76.838174%;--art-size:318.672199% 259.898477%;--art-position:98.292220% 18.095238%;}
+.type-slide__art--discipline.type-slide__art--3{--art-width:94.000000%;--art-height:71.505837%;--art-size:298.832685% 261.892583%;--art-position:1.272016% 90.521327%;}
+.type-slide__art--discipline.type-slide__art--4{--art-width:94.000000%;--art-height:77.484112%;--art-size:287.102804% 232.199546%;--art-position:53.546454% 94.168096%;}
+.type-slide__art--grounded.type-slide__art--0{--art-width:94.000000%;--art-height:89.390192%;--art-size:327.505330% 229.596413%;--art-position:2.530459% 11.591696%;}
+.type-slide__art--grounded.type-slide__art--1{--art-width:94.000000%;--art-height:85.954071%;--art-size:320.668058% 233.789954%;--art-position:50.047304% 10.750853%;}
+.type-slide__art--grounded.type-slide__art--2{--art-width:94.000000%;--art-height:82.367265%;--art-size:306.586826% 233.257403%;--art-position:98.550725% 13.675214%;}
+.type-slide__art--grounded.type-slide__art--3{--art-width:94.000000%;--art-height:74.151394%;--art-size:305.976096% 258.585859%;--art-position:2.514507% 90.445860%;}
+.type-slide__art--grounded.type-slide__art--4{--art-width:94.000000%;--art-height:81.532632%;--art-size:323.368421% 248.543689%;--art-position:51.555137% 92.156863%;}
+.type-slide__art--search.type-slide__art--0{--art-width:94.000000%;--art-height:85.705882%;--art-size:322.689076% 235.944700%;--art-position:2.264151% 12.033898%;}
+.type-slide__art--search.type-slide__art--1{--art-width:94.000000%;--art-height:84.135802%;--art-size:316.049383% 235.402299%;--art-position:50.666667% 11.884550%;}
+.type-slide__art--search.type-slide__art--2{--art-width:94.000000%;--art-height:93.044715%;--art-size:312.195122% 210.266940%;--art-position:98.754789% 7.448790%;}
+.type-slide__art--search.type-slide__art--3{--art-width:94.000000%;--art-height:81.747863%;--art-size:328.205128% 251.597052%;--art-position:3.277154% 91.085900%;}
+.type-slide__art--search.type-slide__art--4{--art-width:94.000000%;--art-height:82.564948%;--art-size:316.701031% 240.375587%;--art-position:50.428164% 93.143813%;}
+.type-slide__art--agentic.type-slide__art--0{--art-width:94.000000%;--art-height:76.870159%;--art-size:349.886105% 285.236769%;--art-position:5.651778% 17.744361%;}
+.type-slide__art--agentic.type-slide__art--1{--art-width:94.000000%;--art-height:80.748899%;--art-size:338.325991% 262.564103%;--art-position:51.293900% 12.618297%;}
+.type-slide__art--agentic.type-slide__art--2{--art-width:94.000000%;--art-height:86.769231%;--art-size:381.141439% 275.268817%;--art-position:94.086496% 18.558282%;}
+.type-slide__art--agentic.type-slide__art--3{--art-width:94.000000%;--art-height:69.948357%;--art-size:360.563380% 323.028391%;--art-position:6.396396% 85.572843%;}
+.type-slide__art--agentic.type-slide__art--4{--art-width:94.000000%;--art-height:72.052863%;--art-size:338.325991% 294.252874%;--art-position:50.831793% 86.834320%;}
+.type-slide__art--institutional.type-slide__art--0{--art-width:94.000000%;--art-height:69.163303%;--art-size:281.834862% 255.361596%;--art-position:0.302725% 15.890851%;}
+.type-slide__art--institutional.type-slide__art--1{--art-width:94.000000%;--art-height:89.158798%;--art-size:329.613734% 231.674208%;--art-position:51.214953% 10.481100%;}
+.type-slide__art--institutional.type-slide__art--2{--art-width:94.000000%;--art-height:73.192233%;--art-size:298.252427% 255.361596%;--art-position:99.314398% 17.014446%;}
+.type-slide__art--institutional.type-slide__art--3{--art-width:94.000000%;--art-height:74.416667%;--art-size:304.761905% 256.641604%;--art-position:2.325581% 90.720000%;}
+.type-slide__art--institutional.type-slide__art--4{--art-width:94.000000%;--art-height:82.008230%;--art-size:316.049383% 241.509434%;--art-position:51.428571% 91.333333%;}
+.type-slide p{color:var(--ink-2);font-size:17px;line-height:1.6;margin:0;max-width:82ch;}
+.type-slide .type-sources{margin:6px 0 0;}
+.type-deck__nav{display:flex;align-items:center;gap:10px 14px;margin-left:auto;}
+.type-deck__nav .tour__pos{margin:0;}
+.type-deck__nav [aria-disabled="true"]{opacity:.55;cursor:default;}
+.type-dialog__foot .btn--quiet{margin-left:auto;}
+@media(max-width:1100px){.types--compact{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){
+  #aiTypeDialog{width:calc(100vw - 20px);height:calc(100dvh - 24px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);}
+  .type-dialog__head{gap:10px;padding:16px;}
+  .type-dialog__head .type__icon{display:none;}
+  .type-dialog__head h2{font-size:26px;}
+  .type-dialog__head .dlg__close{align-self:flex-start;}
+  .type-dialog__body{padding:18px 18px 24px;}
+  .type-dialog__description{font-size:17px;}
+  .type-info__row{grid-template-columns:1fr;gap:4px;padding:13px 0;}
+  .type-info dd{font-size:16px;}
+  .type-dialog__foot{padding:12px 16px;gap:8px;}
+  .type-deck__nav{order:-1;width:100%;margin-left:0;justify-content:space-between;}
+  /* on a phone the two links share one row under the step controls */
+  .type-deck__links{width:100%;flex-wrap:nowrap;}
+  .type-deck__links .btn{flex:1 1 auto;justify-content:center;min-width:0;}
+  .type-deck__links [data-type-goto]{flex:0 0 auto;}
+  .type-slide p{font-size:16.5px;}
+  .type-slide{grid-template-columns:1fr;gap:12px;}
+  .type-slide__art{width:148px;max-width:55%;justify-self:center;}
+}
+@media(max-width:400px){.type-deck__nav{gap:6px;}.type-deck__nav .btn{padding-inline:10px;gap:6px;}.type-deck__nav .tour__pos{padding-left:26px;padding-right:9px;}}
+@media(max-width:650px){.types--compact{grid-template-columns:1fr;gap:14px;}.types--compact .type--compact{min-height:0;padding:18px 19px 14px;}.type--compact .type-preview{font-size:15.5px;}.type-launch-hint{padding-top:9px;}}
+@media(prefers-reduced-motion:reduce){.type--compact{transition:none;}}
+
+/* Research citations remain visible beside claims; full references supply context. */
+.type-cite{display:inline-block;margin-left:4px;padding:0 2px;color:var(--gold);font-size:.8em;font-weight:700;vertical-align:super;text-decoration:underline;text-underline-offset:2px;}
+.type-group{margin:30px 0 38px;}
+.type-group>h3,.type-bibliography>h3{font-size:28px;line-height:1.2;color:var(--gold);margin:0 0 9px;}
+.type-group-intro{font-size:17px;line-height:1.5;color:var(--ink-2);margin:0 0 18px;max-width:85ch;}
+.type-evidence{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-strong);}
+.type-evidence>h3{font-size:23px;color:var(--gold);margin:0 0 14px;}
+.type-bibliography{margin-top:38px;padding-top:28px;border-top:1px solid var(--line-strong);}
+.type-bibliography>p{font-size:16px;color:var(--ink-2);max-width:95ch;}
+.type-qualifiers{margin:0;padding-left:1.25em;font-size:16px;color:var(--ink-2);max-width:95ch;}
+.type-qualifiers li{margin:0 0 6px;padding-left:.2em;}
+.type-qualifiers li::marker{color:var(--gold);}
+.type-sources{padding-left:28px;margin:20px 0;}
+.type-bibliography__list{margin-top:16px;border:1px solid var(--line);}
+.type-bibliography__list > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;min-height:48px;padding:10px 16px;color:var(--gold);font-family:var(--font-h);font-size:18px;font-weight:700;}
+.type-bibliography__list > summary::-webkit-details-marker{display:none;}
+.type-bibliography__list > summary:hover{background:var(--c-946c12d);}
+.type-bibliography__list > summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+.type-bibliography__list > summary .ico{height:21px;width:21px;flex-shrink:0;transition:transform var(--ease);}
+.type-bibliography__list[open] > summary{border-bottom:1px solid var(--line);}
+.type-bibliography__list[open] > summary .ico{transform:rotate(180deg);}
+.type-bibliography__list .type-sources{margin:18px 16px 4px 0;}
+@media(prefers-reduced-motion:reduce){.type-bibliography__list > summary .ico{transition:none;}}
+.type-sources li{padding-left:5px;margin:0 0 18px;max-width:95ch;font-size:16px;line-height:1.5;overflow-wrap:anywhere;}
+.type-sources li::marker{color:var(--gold);font-weight:700;}
+.type-sources a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+.type-sources p,.type-evidence-note{color:var(--ink-2);font-size:14px;line-height:1.5;margin:4px 0 0;}
+.type-cite:focus-visible,.type-sources a:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
