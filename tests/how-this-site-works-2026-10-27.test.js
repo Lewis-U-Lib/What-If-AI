@@ -58,7 +58,7 @@ const TITLES=['What If AI','The Register','What leaves your browser','Ask Us','L
       pass('What If AI @'+width+'px: header statement, one note beside the questions, dialog opens from it and returns focus');
 
       /* the dialog is a six-slide carousel in the walkthroughs' style (changed October 28) */
-      await p.click('.hdr [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
+      await p.click('#fabToggle');await p.click('#fabMenu [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
       /* the reduced-motion rule gives every transition 1ms, so wait until the one slide showing is the current one */
       const state=async()=>{await p.waitForFunction(()=>{const v=[...document.querySelectorAll('#aboutDialog [data-slide]')].filter(s=>getComputedStyle(s).visibility!=='hidden');return v.length===1&&!v[0].inert;});return p.evaluate(()=>{const d=document.getElementById('aboutDialog'),ss=[...d.querySelectorAll('[data-slide]')];
         return {pos:d.querySelector('#aboutPos').textContent,on:ss.filter(s=>getComputedStyle(s).visibility!=='hidden'&&!s.inert).map(s=>s.querySelector('h3').textContent),
@@ -84,24 +84,24 @@ const TITLES=['What If AI','The Register','What leaves your browser','Ask Us','L
       assert.ok(await p.evaluate(()=>!!document.getElementById('wc')&&!!document.getElementById('wcGold')),'the paint filter and washes are on the page');
       await p.click('#aboutNext');
       await p.waitForFunction(()=>!document.getElementById('aboutDialog').open);
-      assert.ok(await p.evaluate(()=>document.activeElement.matches('.hdr [data-open-about]')),'Finish returns focus to the button');
-      await p.click('.hdr [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
+      assert.ok(await p.evaluate(()=>document.activeElement.id==='fabToggle'),'Finish returns focus to the button');
+      await p.click('#fabToggle');await p.click('#fabMenu [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
       assert.equal((await state()).pos,'1 of 6','reopening starts at the first slide');
       await p.click('#aboutDialog .dlg__close');
       await p.waitForFunction(()=>!document.getElementById('aboutDialog').open);
-      assert.ok(await p.evaluate(()=>document.activeElement.matches('.hdr [data-open-about]')),'✕ returns focus to the button');
+      assert.ok(await p.evaluate(()=>document.activeElement.id==='fabToggle'),'✕ returns focus to the button');
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=0),'no sideways scrolling');
       pass('What If AI @'+width+'px: six slides with drawings; Next, Previous, arrow keys, End'+(wide?', dots':'')+'; Next stays put; Finish and ✕ close and return focus; reopening starts at slide 1');
 
       /* The Register: the header statement and the same dialog */
       await p.goto(server.url('register.html'));await ready(p);
       assert.equal(norm(await p.textContent('.hdr__signal')),REGISTER);
-      await p.click('.hdr [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
+      await p.click('#fabToggle');await p.click('#fabMenu [data-open-about]');await p.waitForSelector('#aboutDialog[open]');
       assert.equal(norm(await p.textContent('#aboutDialog .dlg__body')),finderText,'both pages show the same dialog');
       assert.ok(await p.evaluate(()=>!!document.getElementById('wc')&&!!document.getElementById('wcGold')),'the paint filter and washes are on this page too');
       await p.keyboard.press('Escape');
       await p.waitForFunction(()=>!document.getElementById('aboutDialog').open);
-      assert.ok(await p.evaluate(()=>document.activeElement.matches('.hdr [data-open-about]')));
+      assert.ok(await p.evaluate(()=>document.activeElement.id==='fabToggle'));
       pass('The Register @'+width+'px: header statement; the shared dialog opens and returns focus');
 
       /* Ask Us says who answers, and the chat panel announces it */

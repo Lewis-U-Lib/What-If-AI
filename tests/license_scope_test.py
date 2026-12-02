@@ -22,7 +22,7 @@ class LicenseScopeTests(unittest.TestCase):
 
     def test_every_entry_keeps_its_license_and_all_non_note_fields(self):
         replacements = {row['before']: row['after'] for row in self.manifest['note_replacements']}
-        self.assertEqual(len(self.before['acts']), 1033)
+        self.assertEqual(len(self.before['acts']), 1137)
         self.assertEqual(len(self.before['acts']), len(self.after['acts']))
         changed = []
         for before, after in zip(self.before['acts'], self.after['acts']):
@@ -34,14 +34,14 @@ class LicenseScopeTests(unittest.TestCase):
             for field in ['lic', 'licu', 'lics', 'attr', 'cit', 'url', 'rel', 'sa']:
                 self.assertEqual(before.get(field), after.get(field), before['id'] + '.' + field)
         self.assertEqual(changed, self.manifest['clarified_ids'])
-        self.assertEqual(len(changed), 244)
+        self.assertEqual(len(changed), 348)
         self.assertEqual({k:v for k,v in self.before.items() if k != 'acts'},
                          {k:v for k,v in self.after.items() if k != 'acts'})
 
     def test_every_source_policy_quotation_and_guide_field_is_identical(self):
         self.assertEqual(self.raw['register.json'], self.output['register.json'])
         self.assertEqual(self.raw['guide.json'], self.output['guide.json'])
-        self.assertEqual(len(json.loads(self.output['register.json'])['works']), 618)
+        self.assertEqual(len(json.loads(self.output['register.json'])['works']), 646)
 
     def test_pins_refuse_unreviewed_input_or_license_changes(self):
         changed = dict(self.raw)

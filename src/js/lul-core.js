@@ -238,7 +238,7 @@ document.querySelectorAll('.flip').forEach(function(f){
     if(fabWrap.classList.contains('open') && !fabWrap.contains(e.target)) fabClose();
   });
   if(fabMenu) fabMenu.addEventListener('click', function(e){
-    if(e.target.closest('[data-open-register-tour],[data-open-tour]')) fabClose();
+    if(e.target.closest('[data-open-register-tour],[data-open-tour],[data-open-about]')) fabClose();
   });
   if(fabAskUs) fabAskUs.addEventListener('click', function(e){ e.preventDefault(); openChat(); });
   if(chatClose) chatClose.addEventListener('click', closeChat);

@@ -735,15 +735,21 @@ function init(ctx){
   if(TOOLS()) TOOLS().init();
   var aboutFromStart = null;
   if(about){ wireDialog(about); aboutFromStart = wireAbout(about); }
+  var instruction = document.getElementById('instructionDialog');
+  if(instruction) wireDialog(instruction);
   document.addEventListener('change', function(e){
     if(e.target && e.target.name==='print-mode' && e.target.checked) printMode = e.target.value==='brief' ? 'brief' : 'full';
   });
   document.addEventListener('click', function(e){
     var t = e.target;
     if(TOOLS() && TOOLS().click(e)) return;
-    /* "How this site works": the same dialog from the header on both pages and from the Finder's rail */
+    /* "How this site works": the same dialog from the help menu on both pages and from the Finder's rail.
+       Opened from the menu, focus returns to the menu's button, because the menu closes behind the dialog. */
     var ab = t.closest('[data-open-about]');
-    if(ab && about){ if(!about.open) aboutFromStart(); openDialog(about, ab); return; }
+    if(ab && about){ if(!about.open) aboutFromStart(); openDialog(about, ab.closest('#fabMenu') ? document.getElementById('fabToggle') : ab); return; }
+    /* "Library instruction on AI": one page of text, opened from the header on both pages */
+    var li = t.closest('[data-open-instruction]');
+    if(li && instruction){ openDialog(instruction, li); return; }
     if(t.closest('[data-give-feedback]')){
       var feedback = ad.querySelector('.activity-feedback');
       if(feedback){

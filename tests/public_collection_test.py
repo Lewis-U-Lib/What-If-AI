@@ -33,7 +33,7 @@ class PublicCollectionTests(unittest.TestCase):
     def test_current_collection_is_valid(self):
         errors, release = check(ROOT / 'data')
         self.assertEqual(errors, [])
-        self.assertEqual(release['counts'], {'activities': 1033, 'works': 618})
+        self.assertEqual(release['counts'], {'activities': 1137, 'works': 646})
 
     def test_duplicate_ids_fail(self):
         self.altered(lambda d: d['acts.json']['acts'].append(d['acts.json']['acts'][0]), 'duplicate activity ids')

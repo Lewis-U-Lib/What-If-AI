@@ -51,15 +51,15 @@ module.exports = async function checkDialogScroll(browser, go, check) {
     for (const [file, dialog, launch, next] of [
       ['what-if-ai.html', 'tourDialog', '.hdr [data-open-tour]', '#tourNext'],
       ['register.html', 'rtour', '.hdr [data-open-register-tour]', '#rtourNext'],
-      ['what-if-ai.html', 'aboutDialog', '.hdr [data-open-about]', '#aboutNext'],
-      ['register.html', 'aboutDialog', '.hdr [data-open-about]', '#aboutNext'],
+      ['what-if-ai.html', 'aboutDialog', '#fabMenu [data-open-about]', '#aboutNext'],
+      ['register.html', 'aboutDialog', '#fabMenu [data-open-about]', '#aboutNext'],
     ]) {
       await page.goto('about:blank'); await go(page, file);
-      await page.locator(launch).click(); await atTop(dialog);
+      if (launch.startsWith('#fabMenu')) await page.locator('#fabToggle').click(); await page.locator(launch).click(); await atTop(dialog);
       await scrollDown(dialog); await page.locator(next).click(); await atTop(dialog);
       await scrollDown(dialog); await page.keyboard.press('Escape');
       await page.waitForFunction(() => location.hash !== '#about');
-      await page.locator(launch).click(); await atTop(dialog);
+      if (launch.startsWith('#fabMenu')) await page.locator('#fabToggle').click(); await page.locator(launch).click(); await atTop(dialog);
       await page.keyboard.press('Escape');
       check(file + ' @' + width + ': walkthrough openings and step changes start at the top', true);
     }

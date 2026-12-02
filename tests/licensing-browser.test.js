@@ -69,7 +69,7 @@ const SITE = path.join(ROOT, '_site'), license = cfg.tool_license;
         }
         return {bad,count};
       });
-      assert.deepEqual(result.bad, []); assert.equal(result.count, 2066); entryViews += result.count;
+      assert.deepEqual(result.bad, []); assert.equal(result.count, 2274); entryViews += result.count;
       // A real saved-selection print contains one example of every existing license.
       const printed = await page.evaluate(() => {
         window.print = function(){}; window.SITE.Saved.clear();
@@ -89,7 +89,7 @@ const SITE = path.join(ROOT, '_site'), license = cfg.tool_license;
     }
     await page.goto(server.url('register.html#sources')); await page.waitForSelector('html[data-ready]');
     const sources = await page.evaluate(() => window.SITE_DATA.register.works.map(w=>({id:w.id,ok:!w.lic || document.getElementById('src-'+w.id)?.textContent.includes('License: '+w.lic)})));
-    assert.equal(sources.length,618); assert.deepEqual(sources.filter(s=>!s.ok),[]);
+    assert.equal(sources.length,646); assert.deepEqual(sources.filter(s=>!s.ok),[]);
     for (const id of ['SRC-0143','SRC-0281']) assert.equal(await page.locator('#src-'+id+' .license-badge').count(),0);
     assert.equal(await page.locator('#src-CSR-0212 .license-badge').getAttribute('data-license-badge'),'by-nc-sa');
     await page.goto(server.url('register.html#policies')); await page.waitForSelector('html[data-ready]');
@@ -109,6 +109,6 @@ const SITE = path.join(ROOT, '_site'), license = cfg.tool_license;
     assert.equal(await page.locator('#aiTypeDialog [data-guide-license]').count(),0);
     assert.ok(!(await page.locator('body').textContent()).includes('The Library’s existing guide descriptions, product notes, and catalog information remain'));
     assert.deepEqual(errors,[]);
-    console.log(`PASS: ${entryViews} entry views with matching badges, 618 source notices, ${quoteCount} unchanged policy quotations/licenses, removed repeated notices, and ${footerStates} expanded-footer states. No browser errors.`);
+    console.log(`PASS: ${entryViews} entry views with matching badges, 646 source notices, ${quoteCount} unchanged policy quotations/licenses, removed repeated notices, and ${footerStates} expanded-footer states. No browser errors.`);
   } finally {await browser.close();await server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
