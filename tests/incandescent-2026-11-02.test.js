@@ -189,7 +189,7 @@ async function checkLogoReflection(browser, server, file) {
       const ctas = await p.$$eval('.hdr .hdr-cta', as => as.map(a => ({ primary: a.classList.contains('hdr-cta--primary'), text: a.textContent.replace(/\s+/g, ' ').trim(), bg: getComputedStyle(a).backgroundImage })));
       assert.equal(ctas.length, 2, file + ': the header keeps two buttons (the rest live in the menu and footer): ' + JSON.stringify(ctas.map(c => c.text)));
       assert.ok(ctas[0].primary && /^How to use/.test(ctas[0].text) && ctas[0].bg.includes('rgb(243, 220, 158)'), file + ': the walkthrough is the brass primary: ' + JSON.stringify(ctas[0]));
-      assert.ok(!ctas[1].primary && ctas[1].text === 'How this site works');
+      assert.ok(!ctas[1].primary && ctas[1].text === 'Library instruction on AI');
       const primary = p.locator('.hdr .hdr-cta--primary'), pc = (await primary.evaluate(e => getComputedStyle(e).color)).match(/[\d.]+/g).map(Number);
       const hideInk = await p.addStyleTag({ content: '.hdr-cta--primary,.hdr-cta--primary *{color:transparent !important}' });
       const pb = await primary.boundingBox(), ppx = await pixels(ctx, await p.screenshot({ clip: { x: pb.x + 4, y: pb.y + 4, width: pb.width - 8, height: pb.height - 8 } }));
