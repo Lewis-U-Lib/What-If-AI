@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cloud.umami.is/script.js; style-src &#x27;self&#x27;; font-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27; https://gateway.umami.is/api/send; frame-src https://lewisu.libanswers.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; upgrade-insecure-requests"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#5b0a1f"/>
+<meta name="generator" content="tools/build.py · release 6763aa04f749 · site defe554"/>
+<script src="assets/js/theme.d83442ceb3.js"></script>
+<link rel="canonical" href="https://lewis-u-lib.github.io/What-If-AI/"/>
+<link rel="icon" type="image/png" href="assets/img/logo.95179ca7b6.png"/>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="80635adb-f2b4-41bc-9f59-15376ca0b5e8" data-host-url="https://gateway.umami.is" data-domains="lewis-u-lib.github.io" data-tag="what-if-ai" data-exclude-search="true" data-exclude-hash="true"></script>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/"/>
+<meta name="dcterms.rights" content="The original code, interface text, artwork, and collection arrangement of What If AI and The Register: CC BY-NC-ND 4.0. Each use-case idea keeps its own stated license, including synthesis and remix entries. Source material, policy quotations, and other separately licensed information retain their existing terms. The tool license adds no restrictions to those items."/>
+<title>What If AI &amp; The Register | Lewis University Library</title>
+<meta name="description" content="What If AI and The Register: openly licensed use-case ideas that use — or deliberately leave out — generative AI, from Lewis University Library."/>
+<link rel="preload" href="assets/fonts/barlow-400-latin.b0a8ad37ac.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="assets/fonts/barlow-condensed-700-latin.3787a5a419.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="assets/css/base.a72b5771fa.css"/>
+<link rel="stylesheet" href="assets/css/theme.914aeebe2d.css"/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- ══ icon set (retro lab) · 24×24 line icons that inherit currentColor; always used aria-hidden ══ -->
+<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- a friendly retro robot: antenna, boxy head, round eyes, grille mouth, ear bolts -->
+    <symbol id="i-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.6v2.3"/><circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/>
+      <rect x="5.2" y="5.9" width="13.6" height="10.6" rx="2.4"/>
+      <rect x="2.6" y="9" width="2.6" height="4.4" rx="1"/><rect x="18.8" y="9" width="2.6" height="4.4" rx="1"/>
+      <circle cx="9.3" cy="10.3" r="1.6"/><circle cx="14.7" cy="10.3" r="1.6"/>
+      <path d="M9.2 13.9h5.6M10.6 13.9v1.2M12 13.9v1.2M13.4 13.9v1.2"/>
+      <path d="M10 16.5v2h4v-2M6.5 21.4c.6-1.8 2.4-2.9 5.5-2.9s4.9 1.1 5.5 2.9"/></g></symbol>
+    <!-- robot with a slash: activities that use no AI tool -->
+    <symbol id="i-robot-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.6v2.3"/><circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/>
+      <rect x="5.2" y="5.9" width="13.6" height="10.6" rx="2.4"/>
+      <circle cx="9.3" cy="10.3" r="1.6"/><circle cx="14.7" cy="10.3" r="1.6"/>
+      <path d="M9.2 13.9h5.6M10 16.5v2h4v-2"/><path d="M3.2 3.2l17.6 17.6" stroke-width="2.2"/></g></symbol>
+    <!-- branching flowchart: fixed rules, how the site itself works (kept distinct from i-robot-off,
+         which means "students use no AI tool") -->
+    <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.4" y="2.8" width="7.2" height="5" rx="1.2"/><path d="M12 7.8v3.4M6 14.4v-3.2h12v3.2"/>
+      <rect x="2.6" y="14.4" width="6.8" height="5" rx="1.2"/><rect x="14.6" y="14.4" width="6.8" height="5" rx="1.2"/></g></symbol>
+    <!-- CRT terminal: The Register, detail and data views -->
+    <symbol id="i-crt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.4" y="3.4" width="19.2" height="14" rx="2.6"/><rect x="4.9" y="5.9" width="11" height="9" rx="1.6"/>
+      <path d="M7 9h4.2M7 11.8h6"/><circle cx="18.6" cy="13.9" r=".95" fill="currentColor" stroke="none"/><path d="M18 7.2h1.4"/>
+      <path d="M9.2 17.4l-.9 3.2h7.4l-.9-3.2"/></g></symbol>
+    <!-- light bulb: an idea, guidance; What If AI -->
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="1.7" d="M12 2.4c-3.7 0-6.5 2.8-6.5 6.4 0 2.4 1.2 4 2.5 5.3.7.7 1.1 1.4 1.1 2.3v.6h5.8V16.4c0-.9.4-1.6 1.1-2.3 1.3-1.3 2.5-2.9 2.5-5.3 0-3.6-2.8-6.4-6.5-6.4z"/>
+      <path stroke-width="1.7" d="M9.3 19.3h5.4M9.8 21.4h4.4"/>
+      <path class="fil" stroke-width="1.25" d="M10.3 16.6v-5M13.7 16.6v-5M10.3 11.6l.85-2.3.85 2.3.85-2.3.85 2.3"/></g></symbol>
+    <!-- lightning bolt: power, activation -->
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 2.4 5 13.6h6.1l-1.1 8 8.4-11.3h-6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <!-- gear: a task, the work to do -->
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle cx="12" cy="12" r="5.3" stroke-width="1.8"/><circle cx="12" cy="12" r="1.9" stroke-width="1.8"/>
+      <path d="M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6" stroke-width="2.6"/></g></symbol>
+    <!-- mortarboard: field or discipline -->
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 9.2 12 4.6l9.5 4.6L12 13.8z"/><path d="M6.4 11.1v4.6c1.5 1.5 3.4 2.2 5.6 2.2s4.1-.7 5.6-2.2v-4.6"/><path d="M21.5 9.2v5.2"/></g></symbol>
+    <!-- gauge: scale -->
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.6 17.4a8.8 8.8 0 1 1 16.8 0z"/><path d="M12 15.6l3.6-4.8"/><circle cx="12" cy="15.6" r="1.2" fill="currentColor" stroke="none"/>
+      <path d="M6.3 12.2l1.2.6M12 7.3v1.3M17.7 12.2l-1.2.6"/></g></symbol>
+    <!-- toggle switch: limits, what is ruled out -->
+    <symbol id="i-switch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.4" y="7.2" width="19.2" height="9.6" rx="4.8"/><circle cx="16.8" cy="12" r="2.9" fill="currentColor" stroke="none"/><path d="M6.6 12h3"/></g></symbol>
+    <!-- speech bubble: feedback, conversation -->
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.8h16a1.2 1.2 0 0 1 1.2 1.2v9a1.2 1.2 0 0 1-1.2 1.2H10l-5 4v-4H4A1.2 1.2 0 0 1 2.8 15V6A1.2 1.2 0 0 1 4 4.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat-dots" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M4 4.8h16a1.2 1.2 0 0 1 1.2 1.2v9a1.2 1.2 0 0 1-1.2 1.2H10l-5 4v-4H4A1.2 1.2 0 0 1 2.8 15V6A1.2 1.2 0 0 1 4 4.8z"/></g>
+      <g fill="currentColor"><circle cx="8" cy="10.5" r="1.2"/><circle cx="12" cy="10.5" r="1.2"/><circle cx="16" cy="10.5" r="1.2"/></g></symbol>
+    <!-- calendar: appointments -->
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.2" y="5" width="17.6" height="15.6" rx="2"/><path d="M3.2 9.6h17.6M8 3v4M16 3v4M7.4 13.4h2M11 13.4h2M14.6 13.4h2M7.4 16.8h2M11 16.8h2"/></g></symbol>
+    <!-- clipboard: the activities list -->
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.6" y="4.4" width="14.8" height="17" rx="2"/><rect x="8.6" y="2.6" width="6.8" height="3.6" rx="1"/><path d="M8.2 11h7.6M8.2 14.4h7.6M8.2 17.8h4.6"/></g></symbol>
+    <!-- columns: course policies -->
+    <symbol id="i-columns" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.2 12 4l9 5.2z"/><path d="M5.4 10.6v7.2M9.8 10.6v7.2M14.2 10.6v7.2M18.6 10.6v7.2M3 20.4h18"/></g></symbol>
+    <!-- books: sources -->
+    <symbol id="i-books" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.4" y="4" width="4.4" height="16.4" rx=".8"/><rect x="7.8" y="6.4" width="4.4" height="14" rx=".8"/>
+      <path d="m13.6 7.4 3.9-1.3 3.4 13.8-3.9 1.2z"/><path d="M3.4 8.2h4.4M7.8 10h4.4"/></g></symbol>
+    <!-- open manual: how to use -->
+    <symbol id="i-manual" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.8 5.4c3.2-1.2 6.2-1 9.2 1.2 3-2.2 6-2.4 9.2-1.2v13.4c-3.2-1.2-6.2-1-9.2 1.2-3-2.2-6-2.4-9.2-1.2z"/><path d="M12 6.6v13.4"/></g></symbol>
+    <!-- document: works from documents you supply -->
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 2.8h8.4l4.6 4.6v13.8H6z"/><path d="M14.2 2.8v4.8H19M8.8 12h6.4M8.8 15.2h6.4M8.8 18.2h4"/></g></symbol>
+    <!-- magnifier: search -->
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 5.6 5.6" stroke-width="2.4"/></g></symbol>
+    <!-- eye: reads images -->
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M2.2 12s3.6-6.4 9.8-6.4 9.8 6.4 9.8 6.4-3.6 6.4-9.8 6.4S2.2 12 2.2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <!-- picture: image generation -->
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.8" y="4.2" width="18.4" height="15.6" rx="2"/><circle cx="8.4" cy="9.4" r="1.7"/><path d="m3.4 18.4 5.4-5.2 3.8 3.4 3-2.8 5.2 4.6"/></g></symbol>
+    <!-- film: video generation -->
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.8" y="4.2" width="18.4" height="15.6" rx="2"/><path d="M7.2 4.2v15.6M16.8 4.2v15.6M2.8 9.4h4.4M2.8 14.6h4.4M16.8 9.4h4.4M16.8 14.6h4.4"/></g></symbol>
+    <!-- microphone: speech and audio -->
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.6" y="2.8" width="6.8" height="11.6" rx="3.4"/><path d="M5.2 11.4a6.8 6.8 0 0 0 13.6 0M12 18.2v3M8.8 21.2h6.4"/></g></symbol>
+    <!-- code brackets: code and data -->
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.6 4.6l-3.2 14.8"/></g></symbol>
+    <!-- circuit: agentic and workflow systems -->
+    <symbol id="i-circuit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="5.4" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18.6" r="2"/>
+      <path d="M7 5.4h4.2l3.4 6.6H17M7 18.6h4.2l3.4-6.6"/></g></symbol>
+    <!-- server rack: institutionally hosted AI -->
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.4" y="3.4" width="17.2" height="7.2" rx="1.6"/><rect x="3.4" y="13.4" width="17.2" height="7.2" rx="1.6"/>
+      <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6" stroke-width="2.2"/></g></symbol>
+    <!-- flask: discipline-specific machine learning -->
+    <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.4 2.8h5.2M10.2 2.8v6.4L4.6 18.6a1.8 1.8 0 0 0 1.6 2.6h11.6a1.8 1.8 0 0 0 1.6-2.6l-5.6-9.4V2.8"/><path d="M7.2 14.6h9.6"/></g></symbol>
+    <!-- disclosure chevron -->
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- arrows for the walkthrough -->
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- warning triangle -->
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.4 4.4 2.9 17.6a1.8 1.8 0 0 0 1.6 2.7h15a1.8 1.8 0 0 0 1.6-2.7L13.6 4.4a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.2v4.4"/></g><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></symbol>
+    <!-- printer -->
+    <symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.4 8.6V3.2h11.2v5.4"/><rect x="2.8" y="8.6" width="18.4" height="8.4" rx="1.8"/><path d="M6.4 14.2h11.2v6.6H6.4z"/><path d="M17.4 11.6h.01" stroke-width="2.4"/></g></symbol>
+  </defs>
+</svg>
+<div class="app">
+<header class="hdr hdr--compact hdr--lab">
+  <a class="hdr__link" href="https://www.lewisu.edu/academics/library/" target="_blank" rel="noopener noreferrer"
+     aria-label="Lewis University Library homepage (opens in a new tab)">
+    <div class="hdr__logo"><img src="assets/img/logo.95179ca7b6.png" alt="Lewis University Library"/></div>
+  </a>
+  <div class="hdr__identity">
+    <div class="hdr__masthead">
+      <div class="hdr__kicker">Lewis University Library · Faculty AI Resource</div>
+      <h1 class="hdr__title">What If AI <span>&amp;</span> The <span>Register</span></h1>
+    </div>
+      <p class="hdr__tagline">Openly licensed use-case ideas that use — or deliberately leave out — generative AI, and the collection they come from.</p>
+      <nav class="hdr__utility" aria-label="Related resources">
+        <a class="hdr-cta hdr-cta--secondary" href="https://lewisu.libguides.com/genaifacultystaff" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Gen AI Faculty &amp; Staff Guide<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="hdr-cta hdr-cta--secondary" href="https://lewisu.libwizard.com/f/What-If-AI" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Feedback<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+  </div>
+  <span class="current current--hdr" aria-hidden="true"></span>
+</header>
+<main id="main" tabindex="-1" class="landing-main">
+  <h2 class="sr-only">Choose a tool</h2>
+  <ul class="doors">
+    <li><a class="door" href="what-if-ai.html">
+      <span class="door__kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg> Find use-case ideas</span>
+      <span class="door__title">What If AI</span>
+      <span class="door__text">Answer a few questions about your teaching, research, or administrative work and find openly licensed use-case ideas that use — or deliberately leave out — generative AI.</span>
+      <span class="door__go" aria-hidden="true">Start →</span></a></li>
+    <li><a class="door" href="register.html">
+      <span class="door__kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-crt"/></svg> Browse the collection</span>
+      <span class="door__title">The Register</span>
+      <span class="door__text">Every use-case idea in What If AI, a platform-neutral guide to types of AI systems, examples of course AI policies, and the works the use-case ideas draw on.</span>
+      <span class="door__go" aria-hidden="true">Open →</span></a></li>
+  </ul>
+  <p class="landing-alt"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot-off"/></svg><span>Not planning for anyone to use an AI tool? <a href="register.html#activities?op=none">See the use-case ideas in which no one uses one</a>.</span></p>
+</main>
+</div>
+<footer class="site-foot" aria-labelledby="footHeading">
+  <span class="current current--foot" aria-hidden="true"></span>
+  <h2 id="footHeading" class="sr-only">License, privacy, attribution, and AI-use disclosure</h2>
+  <div class="site-foot__inner">
+    <div class="site-foot__main">
+      <a class="site-foot__brand" href="https://www.lewisu.edu/academics/library/" target="_blank" rel="noopener noreferrer"
+         aria-label="Lewis University Library homepage (opens in a new tab)">
+        <img src="assets/img/library-emblem.71c33946f9.webp" alt="Lewis Library" width="800" height="837" loading="lazy" decoding="async"/>
+      </a>
+      <ul class="site-foot__links">
+        <li><a href="what-if-ai.html"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg>What If AI</a></li>
+        <li><a href="register.html"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-crt"/></svg>The Register</a></li>
+        <li><a href="https://lewisu.libguides.com/genaifacultystaff" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg>Gen AI Faculty &amp; Staff Guide<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://lewisu.libwizard.com/f/What-If-AI" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Send feedback<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://lewisu.libwizard.com/f/report-issue" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Report an Issue<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+      <div class="site-foot__copy">
+        <div class="site-foot__license">
+          <a class="cc-icons" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer"
+             aria-label="Tool license: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (opens in a new tab)">
+            <svg class="cc-license-symbols" data-license-badge="by-nc-nd" viewBox="0 0 304 64" width="152" height="32" aria-hidden="true" focusable="false">
+  <g data-cc-symbol="cc" transform="translate(-5.5 3.5)">
+    <path d="M37.4-3.5c8.9 0 16.6 3.1 22.9 9.4c3 3 5.3 6.5 6.9 10.3 c1.6 3.9 2.3 8 2.3 12.3c0 4.4-0.8 8.5-2.3 12.3c-1.5 3.8-3.8 7.2-6.8 10.1 c-3.1 3.1-6.7 5.5-10.6 7.1c-4 1.6-8.1 2.5-12.3 2.5s-8.3-0.8-12.1-2.4 c-3.9-1.6-7.3-4-10.4-7c-3.1-3.1-5.4-6.5-7-10.4S5.5 32.8 5.5 28.5c0-4.2 0.8-8.3 2.4-12.2 c1.6-3.9 4-7.4 7.1-10.5C21.1-0.4 28.6-3.5 37.4-3.5z M37.6 2.3c-7.3 0-13.5 2.5-18.5 7.7 c-2.5 2.5-4.5 5.4-5.8 8.6c-1.4 3.2-2 6.5-2 10c0 3.4 0.7 6.7 2 9.9 c1.4 3.2 3.3 6 5.8 8.5c2.5 2.5 5.3 4.4 8.5 5.7c3.2 1.3 6.5 2 9.9 2 c3.4 0 6.8-0.7 10-2c3.2-1.3 6.1-3.3 8.7-5.8c5-4.9 7.5-11 7.5-18.3 c0-3.5-0.7-6.9-1.9-10.1c-1.3-3.2-3.2-6-5.7-8.5C51 4.8 44.8 2.3 37.6 2.3z M37.2 23.2 l-4.3 2.2c-0.5-0.9-1-1.6-1.7-2c-0.7-0.4-1.3-0.6-1.9-0.6c-2.9 0-4.3 1.9-4.3 5.7 c0 1.7 0.4 3.1 1.1 4.1c0.7 1 1.8 1.5 3.2 1.5c1.9 0 3.2-0.9 3.9-2.7l3.9 2 c-0.8 1.6-2 2.8-3.5 3.7c-1.5 0.9-3.1 1.3-4.9 1.3c-2.9 0-5.2-0.9-6.9-2.6 c-1.8-1.8-2.6-4.2-2.6-7.3c0-3 0.9-5.5 2.7-7.3c1.8-1.8 4-2.7 6.7-2.7 C32.6 18.6 35.4 20.1 37.2 23.2z M55.6 23.2l-4.2 2.2c-0.5-0.9-1-1.6-1.7-2 c-0.7-0.4-1.3-0.6-1.9-0.6c-2.9 0-4.3 1.9-4.3 5.7c0 1.7 0.4 3.1 1.1 4.1 c0.7 1 1.8 1.5 3.2 1.5c1.9 0 3.2-0.9 3.9-2.7l4 2c-0.9 1.6-2.1 2.8-3.5 3.7 c-1.5 0.9-3.1 1.3-4.9 1.3c-2.9 0-5.2-0.9-6.9-2.6c-1.7-1.8-2.6-4.2-2.6-7.3 c0-3 0.9-5.5 2.7-7.3c1.8-1.8 4-2.7 6.7-2.7C51.1 18.6 53.9 20.1 55.6 23.2z"/>
+  </g>
+  <g data-cc-symbol="by" transform="translate(74.5 3.5)">
+    <path d="M37.4-3.5c9 0 16.6 3.1 22.7 9.3C66.4 12 69.5 19.6 69.5 28.5c0 9-3 16.5-9.1 22.5 C53.9 57.3 46.2 60.5 37.4 60.5c-8.7 0-16.1-3.1-22.5-9.4C8.6 44.8 5.5 37.3 5.5 28.5 c0-8.8 3.1-16.3 9.4-22.7C21.1-0.4 28.6-3.5 37.4-3.5z M37.6 2.3c-7.3 0-13.4 2.5-18.5 7.7 c-5.2 5.3-7.8 11.5-7.8 18.6c0 7.1 2.6 13.2 7.8 18.4c5.2 5.2 11.3 7.8 18.5 7.8 c7.1 0 13.3-2.6 18.6-7.8c5-4.8 7.5-10.9 7.5-18.3c0-7.3-2.5-13.5-7.7-18.6 C51 4.8 44.8 2.3 37.6 2.3z M46.1 20.6v13.1h-3.7v15.5h-9.9V33.6h-3.7V20.6 c0-0.6 0.2-1.1 0.6-1.5c0.4-0.4 0.9-0.6 1.5-0.6h13.1c0.5 0 1 0.2 1.4 0.6 C45.9 19.5 46.1 20 46.1 20.6z M33 12.3c0-3 1.5-4.5 4.5-4.5s4.5 1.5 4.5 4.5 c0 3-1.5 4.5-4.5 4.5S33 15.3 33 12.3z"/>
+  </g>
+  <g data-cc-symbol="nc" transform="translate(154.5 3.5)">
+    <path d="M37.4-3.5c9 0 16.6 3.1 22.7 9.3C66.4 11.9 69.5 19.5 69.5 28.5c0 9-3 16.5-9.1 22.5 C53.9 57.3 46.2 60.5 37.4 60.5c-8.7 0-16.2-3.2-22.5-9.5C8.6 44.7 5.5 37.2 5.5 28.5 c0-8.8 3.1-16.3 9.4-22.7C21.1-0.4 28.6-3.5 37.4-3.5z M12.7 19.9c-0.9 2.6-1.4 5.5-1.4 8.6 c0 7.1 2.6 13.2 7.8 18.4c5.2 5.1 11.4 7.7 18.5 7.7c7.2 0 13.4-2.6 18.6-7.8 c1.9-1.8 3.3-3.7 4.4-5.6l-12.1-5.4c-0.4 2-1.4 3.7-3.1 4.9c-1.6 1.3-3.5 2-5.7 2.2 v4.9h-3.7v-4.9c-3.5-0-6.8-1.3-9.7-3.8l4.4-4.5c2.1 1.9 4.5 2.9 7.1 2.9 c1.1 0 2-0.2 2.8-0.7c0.8-0.5 1.2-1.3 1.2-2.5c0-0.8-0.3-1.4-0.9-1.9l-3.1-1.3l-3.8-1.7 l-5.1-2.2L12.7 19.9z M37.6 2.2c-7.3 0-13.4 2.6-18.5 7.7c-1.3 1.3-2.4 2.7-3.5 4.3L27.8 19.7 c0.5-1.7 1.5-3 3-4c1.5-1 3.2-1.6 5.2-1.7V9.1h3.7v4.9c2.9 0.1 5.6 1.1 8 3 l-4.2 4.3c-1.8-1.3-3.6-1.9-5.5-1.9c-1 0-1.9 0.2-2.7 0.6c-0.8 0.4-1.2 1-1.2 1.9 c0 0.3 0.1 0.5 0.3 0.8l4.1 1.8l2.8 1.3l5.1 2.3l16.4 7.3c0.5-2.2 0.8-4.5 0.8-6.9 c0-7.3-2.5-13.5-7.7-18.6C51 4.8 44.8 2.2 37.6 2.2z"/>
+  </g>
+  <g data-cc-symbol="nd" transform="translate(240 0)">
+    <path d="M31.9 0C40.9 0 48.5 3.1 54.7 9.3C60.9 15.5 64 23.1 64 32 s-3 16.5-9.2 22.5C48.4 60.8 40.8 64 31.9 64 c-8.7 0-16.1-3.1-22.5-9.4C3.1 48.3 0 40.8 0 32 c0-8.7 3.1-16.3 9.4-22.7C15.6 3.1 23.1 0 31.9 0z M32.1 5.8 c-7.3 0-13.4 2.6-18.5 7.7C8.4 18.8 5.8 24.9 5.8 32 c0 7.1 2.6 13.3 7.8 18.4c5.2 5.2 11.3 7.8 18.5 7.8 c7.1 0 13.3-2.6 18.6-7.8C55.7 45.5 58.2 39.4 58.2 32 c0-7.3-2.5-13.5-7.7-18.5C45.5 8.3 39.3 5.8 32.1 5.8z M44.1 24.5 v5.5H20.9v-5.5H44.1z M44.1 34.7v5.5H20.9v-5.5H44.1z"/>
+  </g>
+</svg>
+          </a>
+          <p class="site-foot__text">The original code, interface text, artwork, and collection arrangement of What If AI and The Register are licensed under the
+            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <p class="site-foot__attr" data-license-exceptions>Each use-case idea keeps its own stated license, including synthesis and remix entries. Source material, policy quotations, and other separately licensed information retain their existing terms. The tool license adds no restrictions to those items.</p>
+        <details class="site-foot__details" id="privacy">
+          <summary>Privacy, saved selections, and site usage</summary>
+          <p><strong>Saved selections.</strong> Your saved use-case ideas are kept in this browser only. They are not sent to the library or anyone else. The color setting in the help menu is kept the same way. If browser storage is unavailable, the tools warn that the selection is temporary and offer printing or saving as a PDF. You can download the list as a file to move it to another browser; restoring it reads the file in your browser, and nothing is uploaded. Copying a use-case idea as text or downloading it as a Word document also happens in your browser. Anything you write in a trial plan is kept with your saved use-case ideas, in this browser only.</p>
+          <p><strong>Site usage.</strong> The library uses Umami, a web analytics service that does not use cookies, to count visits to these pages. For each page visit it records the page address and title (without any search text or the part of the address after #), the site you came from, and your browser, operating system, device type, screen size, language, and country. It does not record your name or email address.</p>
+          <p><strong>Feedback on an idea.</strong> If you answer the question at the end of a use-case idea, your answer, any follow-up choices, the idea’s identifier, and which tool you used are recorded in the same Umami reports and linked to that visit. No name or email address is collected.</p>
+          <p><strong>Who sees it.</strong> Only the library team can view these reports. The library does not sell this information or share it outside the library team.</p>
+          <p>This site does not currently respond to the browser’s Do Not Track or Global Privacy Control settings. Blocking cloud.umami.is in your browser or with a content blocker stops site-usage reporting; the tools work without it.</p>
+          <p><strong>Ask Us, Send feedback, and Report an Issue.</strong> Ask Us opens the library’s LibAnswers chat; Send feedback and Report an Issue open library forms. All three run on Springshare services that the library uses. What you write there goes to the library team, and the Send feedback form does not require your name.</p>
+        </details>
+        <details class="site-foot__details" id="license-details">
+          <summary>License scope, reuse, and earlier releases</summary>
+          <p>You may share the covered tool material with attribution for noncommercial purposes. The license does not permit distributing modified versions of that material. Separately licensed content follows its own terms. Follow the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en" target="_blank" rel="noopener noreferrer">full license terms<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <p>Fonts keep their SIL Open Font License. Logos and trademarks are excluded from the tool license. Public-domain material remains public domain; other permissions and copyright exceptions still apply.</p>
+          <p data-license-history>Earlier releases offered under CC BY-NC-SA 4.0 remain available under those terms. This change does not revoke permissions already granted.</p>
+          <p>Suggested credit for the tools: <em>What If AI</em> and <em>The Register</em>, Lewis University Library, CC BY-NC-ND 4.0. For an individual use-case idea or source, retain its own credit, license, and change notices.</p>
+        </details>
+      </div>
+    </div>
+    <p class="hcai"><strong>HCAI and HITL Disclosure:</strong> AI assistance was used to realize this resource, utilized for coding, collation, editing, and certain visual elements. Claude Opus 5.5, Claude Fable, ChatGPT GPT-6 Astra, and Canva AI were employed in building the resource and followed a <a href="https://hai.stanford.edu/ai-definitions/what-is-human-centered-ai" target="_blank" rel="noopener noreferrer">Human-Centered AI framework (HCAI)<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://hai.stanford.edu/ai-definitions/what-is-human-in-the-loop" target="_blank" rel="noopener noreferrer">Human-in-the-Loop deployment (HITL)<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    <p class="site-foot__meta">Lewis University Library · Tool license: CC BY-NC-ND 4.0 · <span data-updated>Updated December 2026</span></p>
+  </div>
+</footer>
+</body>
+</html>

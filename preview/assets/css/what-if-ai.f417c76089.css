@@ -1,0 +1,107 @@
+/* palette tokens, written by tools/palette.py: the literals of this bundle, their steel-blue twins, their light-palette twins, and the parts that keep the first set in the light palette */
+:root{--c-e65a356:rgba(255,255,255,.14);--c-4071b65:rgba(222,187,112,.55);--c-591a248:rgba(20,2,8,.22);--c-7f1ef58:rgba(222,187,112,.10);--c-707caae:rgba(222,187,112,.18);--c-48ce19f:#2a0610;--c-6daab68:rgba(20,2,8,.75);--c-e498c34:rgba(20,2,8,.25);--c-3ca9184:rgba(222,187,112,.12);--c-f0fe225:rgba(0,0,0,.14)}
+html[data-theme="blue"]{--c-591a248:rgba(3,8,10,.22);--c-48ce19f:#0a151a;--c-6daab68:rgba(3,8,10,.75);--c-e498c34:rgba(3,8,10,.25)}
+html[data-theme="light"]{--c-e65a356:rgba(0,0,0,.14);--c-4071b65:rgba(118,6,40,.55);--c-591a248:rgba(253,253,252,.22);--c-7f1ef58:rgba(118,6,40,.10);--c-707caae:rgba(118,6,40,.18);--c-48ce19f:#f9f8f5;--c-6daab68:rgba(48,41,36,.255);--c-e498c34:rgba(253,253,252,.25);--c-3ca9184:rgba(118,6,40,.12);--c-f0fe225:rgba(255,255,255,.14)}
+html[data-theme="light"] :is(.fab-toggle){--c-e65a356:rgba(255,255,255,.14);--c-4071b65:rgba(222,187,112,.55);--c-591a248:rgba(20,2,8,.22);--c-7f1ef58:rgba(222,187,112,.10);--c-707caae:rgba(222,187,112,.18);--c-48ce19f:#2a0610;--c-6daab68:rgba(20,2,8,.75);--c-e498c34:rgba(20,2,8,.25);--c-3ca9184:rgba(222,187,112,.12);--c-f0fe225:rgba(0,0,0,.14)}
+/* ── what-if-ai.css ── */
+/* ════ What If AI · compact introduction ════ */
+.hdr--explore .hdr__lede{max-width:56rem;font-size:.95rem;line-height:1.5;margin-top:.7rem;text-wrap:pretty;}
+.hdr.hdr--compact.hdr--explore::after{height:36px;margin-top:12px;
+  background-size:260px 13px,260px 14px,100% 4px,100% 100%;background-position:176px 0,48px 22px,0 16px,0 0;}
+/* the line above the title: one line where there is room beside the logo, otherwise two whole phrases with no dot */
+.hdr--explore .hdr__kicker span{white-space:nowrap;}
+.hdr--explore .hdr__masthead{container-type:inline-size;}
+@container (max-width:600px){
+  .hdr--explore .hdr__kicker span{display:block;}
+  .hdr--explore .hdr__kicker .hdr__kicker-sep{display:none;}
+}
+@media(min-width:1200px) and (max-width:1400px){
+  .hdr--explore.hdr--lab .hdr__identity{padding-top:0;}
+  .hdr--explore.hdr--lab .hdr__masthead{min-height:6rem;padding:0 230px;}
+  .hdr--explore.hdr--lab .hdr__link{top:22px;left:26px;}
+}
+@media(max-width:760px){
+  .hdr--explore .hdr__lede{font-size:1rem;}
+  .hdr.hdr--compact.hdr--explore::after{height:30px;margin-top:12px;
+    background-size:180px 11px,180px 12px,100% 4px,100% 100%;background-position:120px 0,30px 18px,0 13px,0 0;}
+}
+
+/* ════ What If AI · questions ════ */
+.qpanel .panel__body{padding-top:16px;}
+.qstep{font-family:var(--font-h);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.qbar{display:flex;gap:6px;margin:0 0 4px;}
+.qbar span{flex:1;height:5px;border-radius:3px;background:var(--c-e65a356);}
+.qbar span.on{background:var(--gold);}
+.qbar span.done{background:var(--c-4071b65);}
+fieldset.opts{border:0;margin:0;padding:0;min-width:0;}
+fieldset.opts legend{font-family:var(--font-h);font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.04em;margin-bottom:10px;padding:0;}
+.optgrid{display:grid;grid-template-columns:1fr;gap:10px;}
+.optgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--c-591a248);cursor:pointer;transition:border-color var(--ease),background var(--ease);}
+.opt:hover{border-color:var(--gold);background:var(--c-7f1ef58);}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;}
+.opt__mark{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;}
+.opt.is-check .opt__mark{border-radius:6px;}
+.opt__main{display:flex;flex-direction:column;min-width:0;flex:1;}
+.opt__label{font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.3;}
+.opt__desc{font-size:15px;color:var(--ink-2);line-height:1.4;margin-top:2px;}
+.opt__n{flex:none;font-size:14.5px;font-weight:600;color:var(--gold);white-space:nowrap;}
+.opt:has(input:checked){border-color:var(--gold);background:var(--c-707caae);box-shadow:inset 0 0 0 1px var(--gold);}
+.opt input:checked + .opt__mark{background:var(--gold);}
+.opt input:checked + .opt__mark::after{content:'';width:8px;height:13px;border:solid var(--c-48ce19f);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 7px var(--c-6daab68);}
+.qnote{margin-top:12px;color:var(--ink-2);font-size:15.5px;}
+.qmore .optgrid{margin-top:10px;}
+.qmore fieldset + fieldset{margin-top:14px;}
+.qnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);}
+.qnav .spacer{flex:1;}
+.noai{margin-top:14px;}
+
+/* ════ What If AI · results ════ */
+.rhead{margin-bottom:18px;}
+.rhead h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;margin:4px 0 8px;}
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none;}
+.answers li{max-width:none;}
+.answer{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-strong);
+  background:var(--c-e498c34);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer;}
+.answer:hover{border-color:var(--gold);background:var(--c-3ca9184);}
+.answer .k{color:var(--gold);font-weight:600;}
+.answer .ed{font-size:13px;color:var(--gold);text-decoration:underline;}
+.ractions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;}
+.rlead{max-width:62ch;margin:0 0 14px;font-size:var(--fluid-step-0);color:var(--ink-2);}
+.rlead strong{color:var(--ink);}
+.band{margin-top:28px;}
+#plan > .band:first-of-type{margin-top:8px;}
+/* what follows the lead group: one counted line, then each further group folded under its heading */
+.further{margin-top:34px;}
+.further__h{font-size:clamp(22px,2.4vw,27px);font-weight:800;margin:0 0 4px;}
+.fold{margin-top:14px;border:1.5px solid var(--line-strong);border-radius:var(--r);background:var(--c-f0fe225);}
+.fold>summary{padding:14px 20px;min-height:var(--tap-min);cursor:pointer;color:var(--gold);}
+.fold>summary .band__h{display:inline;font-size:22px;font-weight:700;margin:0;}
+.fold>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
+.fold__n{font-weight:600;}
+.fold__body{padding:0 20px 20px;}
+.fold .band{margin-top:0;}
+.qalt{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:var(--ink-2);font-size:15.5px;}
+.qalt .ico{flex:none;width:18px;height:18px;margin-top:2px;color:var(--gold);}
+.band__h{font-size:clamp(22px,2.4vw,27px);font-weight:800;margin:0 0 4px;}
+.band__note{color:var(--ink-2);margin:0 0 14px;}
+.browse{margin-top:28px;padding:16px 20px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--c-f0fe225);}
+/* Matching explanations use the existing card and disclosure palette. */
+.match-note{margin:14px 0 0;padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px;line-height:1.5;}
+.match-note p{margin:0;max-width:none;}
+.match-note p+p{margin-top:8px;}
+.match-note strong{color:var(--gold);}
+.requirement-checks{margin-top:28px;border:1.5px solid var(--line-strong);border-radius:var(--r);background:var(--c-f0fe225);}
+.requirement-checks>summary{padding:16px 20px;min-height:var(--tap-min);cursor:pointer;color:var(--gold);font-family:var(--font-h);font-size:22px;font-weight:700;}
+.requirement-checks__body{padding:0 20px 20px;}
+.requirement-checks .band{margin-top:8px;}
+.requirement-checks>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
+.empty .ractions .btn{white-space:normal;text-align:left;}
+@media(max-width:760px){
+  .optgrid.two{grid-template-columns:1fr;}
+  .opt{padding:10px 12px;}
+  .qnav .btn{flex:1 1 auto;}
+  .qnav .spacer{display:none;}
+}
