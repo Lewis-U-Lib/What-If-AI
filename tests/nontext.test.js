@@ -49,6 +49,9 @@ const STATES = [
   ['register, AI types', 'register.html#ai-types', async p => {}],
   ['register, type details', 'register.html#ai-types', async p => { await p.click('[data-open-type="conversational"]'); }],
   ['register, how to use', 'register.html#about', async p => {}],
+  ['register, source catalog', 'register.html#sources', async p => { await p.$eval('#h-src-tasks', e => e.scrollIntoView({block:'start'})); }],
+  ['register, source catalog, a faculty task and an open row', 'register.html#sources?task=feedback-on-writing', async p => {
+    await p.click('#sources .src__toggle'); await p.$eval('#h-catalog', e => e.scrollIntoView({block:'start'})); }],
   ['landing page', 'index.html', async p => {}],
 ];
 
@@ -57,6 +60,7 @@ const CHANGES = [
   ['an answer, chosen', 'what-if-ai.html', async p => {}, '.opt', async (p, sel) => p.locator(sel).first().click()],
   ['a filter checkbox, ticked', 'register.html#activities', async p => {}, '#activities .check input', async (p, sel) => p.locator(sel).first().check()],
   ['a policy position, chosen', 'register.html#policies', async p => {}, '.pos[aria-selected="false"]', async (p, sel) => p.locator(sel).first().click()],
+  ['a faculty task, chosen', 'register.html#sources', async p => { await p.$eval('#h-src-tasks', e => e.scrollIntoView({block:'start'})); }, '[data-src-task][aria-pressed="false"]', async (p, sel) => p.locator(sel).first().click()],
   ['a use-case idea, saved', 'what-if-ai.html#a=focus:teaching;task:feedback', async p => {}, '#plan button[data-save]', async (p, sel) => p.locator(sel).first().click()],
 ];
 

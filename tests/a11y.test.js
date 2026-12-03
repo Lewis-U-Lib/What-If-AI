@@ -66,7 +66,14 @@ const STATES = [
   ['The Register · course AI policies', 'register.html#policies', async p => {}],
   ['The Register · how this site works', 'register.html', async p => { await p.click('#fabToggle'); await p.click('#fabMenu [data-open-about]'); }],
   ['The Register · library instruction on AI', 'register.html', async p => { await p.click('.hdr [data-open-instruction]'); }],
-  ['The Register · sources, one opened', 'register.html#sources', async p => { await p.$$eval('#sources details', ds => ds.slice(0, 3).forEach(d => d.open = true)); }],
+  ['The Register · sources, the catalog', 'register.html#sources', async p => {}],
+  ['The Register · sources, rows and the provenance legend opened', 'register.html#sources', async p => {
+    for (const b of (await p.$$('#sources .src__toggle')).slice(0, 3)) await b.click();
+    await p.$$eval('#sources details', ds => ds.forEach(d => d.open = true)); }],
+  ['The Register · sources, a faculty task chosen and a row opened', 'register.html#sources?task=verifying-ai-output', async p => { await p.click('#sources .src__toggle'); }],
+  ['The Register · sources, a search within a faculty task', 'register.html#sources?q=ai&task=assessments&sort=year&page=2', async p => {}],
+  ['The Register · sources, a search with no match', 'register.html#sources?q=zzzznomatch', async p => {}],
+  ['The Register · sources, one work by its address', 'register.html#src=SRC-0181', async p => {}],
   ...Array.from({length:9}, (_,i) => ['The Register · how to use, step '+(i+1), 'register.html#about', async p => {
     await p.focus('#rtourNext'); for(let n=0;n<i;n++) await p.keyboard.press('ArrowRight'); }]),
   ['Landing page', '', async p => {}],

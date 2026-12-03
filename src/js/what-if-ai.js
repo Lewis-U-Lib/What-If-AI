@@ -152,8 +152,7 @@ function drawWizard(focusTitle){
     }
   }
   /* a way in for readers who do not plan for anyone to use an AI tool: the same records, in The Register */
-  if(step===0 && NO_TOOL) h += '<p class="qalt no-print">'+icon('i-robot-off')+'<span>Not planning for anyone to use an AI tool? <a href="register.html#activities?op=none">See the '+
-    S_.num(NO_TOOL)+' use-case ideas in which no one uses one</a>. Many other use-case ideas also describe a route without AI.</span></p>';
+  if(step===0 && NO_TOOL) h += '<p class="qalt no-print">'+icon('i-robot-off')+'<span>Not planning for anyone to use an AI tool? <a href="register.html#activities?op=none">See the use-case ideas in which no one uses one</a>. Many other use-case ideas also describe a route without AI.</span></p>';
   var last = step===STEPS.length-1;
   h += '<div class="qnav">'+(at>1?'<button type="button" class="btn" id="back">← Back</button>':'')+
     '<span class="spacer"></span><button type="button" class="btn btn--quiet" id="skip">'+(st.key==='limits'?'Nothing is off the table':'Skip this question')+'</button>'+
@@ -267,8 +266,7 @@ function drawPlan(focusTitle){
       band('unknown','Requirements not yet confirmed','These are outside the confirmed results. Each card names the requirement to verify and any preference differences. Known conflicts with your limits are excluded.',p.unknown)+'</div></details>';
   }
   h+='</section>';
-  h+='<div class="browse no-print"><p>Want to look further? <a href="register.html#activities">'+icon('i-crt')+' Browse all '+S_.num(A.length)+
-    ' use-case ideas in The Register</a>, where you can search and filter the whole collection.</p></div>';
+  h+='<div class="browse no-print"><p>Want to look further? <a href="register.html#activities">'+icon('i-crt')+' Browse all use-case ideas in The Register</a>, where you can search and filter the whole collection.</p></div>';
   document.getElementById('plan').innerHTML=h;afterDraw(focusTitle);
 }
 function afterDraw(focusTitle){

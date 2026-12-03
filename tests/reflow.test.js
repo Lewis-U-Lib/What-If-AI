@@ -35,6 +35,8 @@ const STATES = [
   ['register, type details', 'register.html#ai-types', async p => { await p.click('[data-open-type="conversational"]'); }],
   ['register, how to use', 'register.html#about', async p => {}],
   ['register, sources', 'register.html#sources', async p => {}],
+  ['register, sources, a faculty task and open rows', 'register.html#sources?task=feedback-on-writing', async p => {
+    for (const b of (await p.$$('#sources .src__toggle')).slice(0, 4)) await b.click(); }],
   ['landing page', 'index.html', async p => {}],
 ];
 const SPACING = '*{line-height:1.5 !important;letter-spacing:.12em !important;word-spacing:.16em !important}p{margin-bottom:2em !important}';

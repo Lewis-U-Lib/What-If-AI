@@ -88,9 +88,21 @@ const SITE = path.join(ROOT, '_site'), license = cfg.tool_license;
       console.log('PASS: '+file+' preserves each license, source statement, deed, attribution, and scope across 2,066 entry views and a 17-license saved printout.');
     }
     await page.goto(server.url('register.html#sources')); await page.waitForSelector('html[data-ready]');
-    const sources = await page.evaluate(() => window.SITE_DATA.register.works.map(w=>({id:w.id,ok:!w.lic || document.getElementById('src-'+w.id)?.textContent.includes('License: '+w.lic)})));
-    assert.equal(sources.length,646); assert.deepEqual(sources.filter(s=>!s.ok),[]);
-    for (const id of ['SRC-0143','SRC-0281']) assert.equal(await page.locator('#src-'+id+' .license-badge').count(),0);
+    // The catalog shows twenty works to a page: turn every page and read each work's license from its row.
+    const sources = [];
+    for (let turn = 0; turn < 200; turn++) {
+      sources.push(...await page.evaluate(() => { const W = {}; window.SITE_DATA.register.works.forEach(w => W[w.id] = w);
+        return [...document.querySelectorAll('#sources .srclist > li')].map(li => { const w = W[li.id.slice(4)];
+          return {id: w.id, ok: !w.lic || li.querySelector('.src__panel').textContent.includes('License: ' + w.lic)}; }); }));
+      if ((await page.getAttribute('#srcNext', 'aria-disabled')) === 'true') break;
+      await page.click('#srcNext');
+    }
+    assert.equal(sources.length,646); assert.equal(new Set(sources.map(s=>s.id)).size,646); assert.deepEqual(sources.filter(s=>!s.ok),[]);
+    for (const id of ['SRC-0143','SRC-0281']) {
+      await page.goto('about:blank'); await page.goto(server.url('register.html#src='+id)); await page.waitForSelector('#src-'+id+' .src__lic');
+      assert.equal(await page.locator('#src-'+id+' .license-badge').count(),0);
+    }
+    await page.goto('about:blank'); await page.goto(server.url('register.html#src=CSR-0212')); await page.waitForSelector('#src-CSR-0212 .src__lic');
     assert.equal(await page.locator('#src-CSR-0212 .license-badge').getAttribute('data-license-badge'),'by-nc-sa');
     await page.goto(server.url('register.html#policies')); await page.waitForSelector('html[data-ready]');
     const tiers = await page.evaluate(()=>window.SITE_DATA.register.policy.tiers);

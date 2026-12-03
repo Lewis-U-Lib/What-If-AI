@@ -16,7 +16,7 @@
    "theme": ["theme.js"],
    "core": ["source-links.js", "license-badges.js", "matching.js", "linkify.js", "activity-feedback.js", "shared.js", "saved-tools.js", "trial-plan.js"],
    "what-if-ai": ["what-if-ai.js"],
-   "register": ["register-type-examples.js", "register.js"],
+   "register": ["register-type-examples.js", "register-source-tasks.js", "register.js"],
    "engines": ["lul-core.js"],
    "source-file": ["source-links.js", "source-file.js"]
   }

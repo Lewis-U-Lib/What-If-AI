@@ -56,10 +56,13 @@ const policy = api.create(data);
       await page.waitForSelector('dialog[open] [data-source-file]');
       assert.ok((await page.locator('dialog[open] [data-source-file]').first().getAttribute('href')).includes('source-file.html#'));
     }
-    await page.goto(server.url('register.html')+'#sources');
-    await page.waitForSelector('html[data-ready]');
     const work = works.find(w => w.link && w.link.includes('21-0862.pdf'));
-    assert.equal(await page.locator('#src-'+work.id+' a').first().getAttribute('href'), 'https://www.jmlr.org/papers/v23/21-0862.html');
+    await page.goto(server.url('register.html')+'#src='+encodeURIComponent(work.id));
+    await page.waitForSelector('html[data-ready]');
+    // the row's link is the verified webpage; the original file stays behind its notice, with the full citation
+    assert.equal(await page.locator('#src-'+work.id+' .src__open a').first().getAttribute('href'), 'https://www.jmlr.org/papers/v23/21-0862.html');
+    assert.ok((await page.locator('#src-'+work.id+' .src__panel [data-source-file]').getAttribute('href')).includes('source-file.html#'));
+    assert.equal(await page.locator('#src-'+work.id+' a[href*="21-0862.pdf"]').count(), 0);
     const before = external.length;
     // Direct navigation also covers opening the notice through a context menu.
     const original = acts.find(a => a.url && a.url.endsWith('#page=14')).url;
