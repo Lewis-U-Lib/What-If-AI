@@ -112,8 +112,11 @@ pass('data: curly, paired, non-nested quotation marks; no doubled punctuation or
     await p.goto('about:blank'); await p.goto(server.url('register.html#activities'));
     await p.waitForSelector('#actCount');
     const total = D.acts.length.toLocaleString('en-US');
-    assert.match(await p.locator('#actCount').innerText(), new RegExp('of ' + total + ' use-case ideas'));
-    assert.match(await p.locator('#activities').innerText(), new RegExp('All ' + total + ' use-case ideas in the collection'));
+    // the size of the collection is not printed; a filtered count still reads with a thousands separator
+    assert.doesNotMatch(await p.locator('#activities .sec-head').innerText(), new RegExp(total));
+    await p.goto('about:blank'); await p.goto(server.url('register.html#activities?focus=teaching'));
+    await p.waitForSelector('#actCount');
+    assert.match(await p.locator('#actCount').innerText(), new RegExp('of ' + D.acts.filter(a => a.focus === 'teaching').length.toLocaleString('en-US') + ' use-case ideas matching your filters'));
     const multi = D.acts.find(a => (a.task || []).length > 1 && (a.lvl || []).length > 1);
     assert.ok(multi, 'an idea with several tasks and levels');
     await p.goto('about:blank'); await p.goto(server.url('register.html#act=' + encodeURIComponent(multi.id)));
@@ -128,7 +131,7 @@ pass('data: curly, paired, non-nested quotation marks; no doubled punctuation or
     await p.evaluate(ids => localStorage.setItem('lul-whatifai-saved-v1', JSON.stringify(ids)), D.acts.map(a => a.id));
     await p.goto('about:blank'); await p.goto(server.url('what-if-ai.html#a='));
     await p.waitForSelector('#plan .browse a');
-    assert.ok((await p.locator('#plan .browse a').innerText()).includes('Browse all ' + total + ' use-case ideas'));
+    assert.ok((await p.locator('#plan .browse a').innerText()).includes('Browse all use-case ideas in The Register'));
     const visible = await p.locator('[data-match-group="exact"] [data-card]').count();
     assert.ok((await p.locator('#moreExact').innerText()).includes('(' + (D.acts.length - visible).toLocaleString('en-US') + ' more)'));
     const badges = await p.locator('[data-saved-count]').allTextContents();

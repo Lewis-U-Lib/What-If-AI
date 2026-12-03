@@ -21,7 +21,7 @@ Both tools read the same public collection. GitHub Actions builds and tests the 
 - `src/js/matching.js` implements the [matching contract](MATCHING.md).
 - `src/js/shared.js` renders use-case ideas, sources, saved selections, and print output.
 - `src/js/what-if-ai.js` manages the Finder questions, results, and browser history.
-- `src/js/register.js` manages catalog filters, the guide, policy examples, sources, and dialogs.
+- `src/js/register.js` manages catalog filters, the guide, policy examples, the source catalog, and dialogs. The catalog shows twenty works to a page, searchable and sortable; `src/js/register-source-tasks.js` lists the faculty tasks that offer a second way into it, each defined by Register filters.
 
 The tools use the same detail renderer. Stable activity and source addresses support direct links. Unknown or incomplete addresses show a message and leave navigation available. Dialogs preserve keyboard focus and page position. Saved selections use local browser storage.
 

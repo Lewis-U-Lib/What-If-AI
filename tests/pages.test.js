@@ -331,12 +331,28 @@ async function overflow(page) { return page.evaluate(() => document.documentElem
     check(f + ': the logo sits in the upper-left of the header', g.logoLeft < 60 && g.logoTop < 60, JSON.stringify({ l: Math.round(g.logoLeft), t: Math.round(g.logoTop) }));
     check(f + ': the title is centered on the page and clear of the logo', Math.abs(g.titleMid - g.page) < 6 && !g.overlap, Math.round(g.titleMid) + ' vs ' + g.page);
   }
+  check('The published store agrees with itself on its totals', ACTS.n === ACTS.acts.length && REGD.counts.activities === ACTS.acts.length && REGD.counts.works === REGD.works.length,
+    [ACTS.n, REGD.counts.activities, REGD.counts.works].join(' / '));
+  // The size of the collection is not put on show: not in the section tabs, the section introductions, the
+  // unfiltered lists' status lines, or What If AI's links to The Register. (Counts that answer a reader's own
+  // search or filter stay.)
+  const sizes = [ACTS.acts.length, REGD.works.length, ACTS.acts.filter(a => a.op === 'none').length].map(n => n.toLocaleString('en-US'));
+  const onShow = text => sizes.filter(n => new RegExp('(^|[^\\d,])' + n + '(?![\\d,])').test(text));
+  const seen = {};
   await go(page, 'register.html#activities');
-  const regTotal = +(await page.textContent('#secnav [data-count="activities"]')).replace(/,/g, '');
+  seen['section tabs'] = await page.textContent('#secnav');
+  seen['use-case ideas, introduction'] = await page.textContent('#activities .sec-head');
+  seen['use-case ideas, status line'] = await page.textContent('#actCount');
+  await go(page, 'register.html#sources');
+  seen['sources, introduction'] = await page.textContent('#sources .sec-head');
+  seen['sources, status line'] = await page.textContent('#srcCount');
+  await go(page, 'what-if-ai.html');
+  seen['What If AI, first question'] = await page.textContent('#wizard');
   await go(page, 'what-if-ai.html#a='); await page.waitForTimeout(40);
-  const finderTotal = +((await page.textContent('#plan .browse')).replace(/,/g, '').match(/Browse all (\d+)/) || [])[1];
-  check('Both pages report the same activity total, derived from the published store', regTotal === ACTS.acts.length && finderTotal === ACTS.acts.length && ACTS.n === ACTS.acts.length && REGD.counts.activities === ACTS.acts.length,
-    [regTotal, finderTotal, ACTS.n, REGD.counts.activities].join(' / '));
+  seen['What If AI, link to The Register'] = await page.textContent('#plan .browse');
+  const shown = Object.keys(seen).filter(k => onShow(seen[k]).length);
+  check('Neither page puts the size of the collection on show', shown.length === 0 && (await page.$$('#secnav .n, [data-count]')).length === 0 &&
+    /Browse all use-case ideas in The Register/.test(seen['What If AI, link to The Register']) && /Showing the first 24 use-case ideas\./.test(seen['use-case ideas, status line']), shown.join('; ') || 'no totals');
   const synthCls = ['original_synthesis', 'hybrid_synthesis'], tierKeys = (ACTS.tiers || []).map(t => t[0]);
   check('No published activity belongs to a removed provenance class', ACTS.acts.every(a => a.cls !== 'source_uncertain') && ACTS.origin.every(o => o[0] !== 'source_uncertain') && REGD.origin.every(o => o[0] !== 'source_uncertain'));
   check('Synthesis classes appear only in the two labeled sets, and every set record is labeled', ACTS.acts.every(a => !synthCls.includes(a.cls) || tierKeys.includes(a.tier)) &&
@@ -391,14 +407,17 @@ async function overflow(page) { return page.evaluate(() => document.documentElem
   check('The Register: an unknown activity\'s address gets a plain message', await page.isVisible('#missingAct') && !(await page.$eval('#actDialog', d => d.open)));
 
   await go(page, 'register.html#activities');
+  // the unfiltered list holds the whole published collection, and says how far it is open rather than how long it is
   const cl = await page.textContent('#actCount');
-  check('The Register: activity count equals the published collection', cl.includes('of ' + Number(ACTS.acts.length).toLocaleString('en-US')), cl.trim());
+  const taskTotals = await page.$$eval('#f-focus option', os => os.slice(1).reduce((n, o) => n + Number((o.textContent.match(/\((\d+)\)$/) || [])[1]), 0));
+  check('The Register: the unfiltered list holds the published collection', cl.trim() === 'Showing the first 24 use-case ideas.' && taskTotals === ACTS.acts.length &&
+    await page.evaluate(() => window.SITE.A.length) === ACTS.acts.length, cl.trim() + ' / ' + taskTotals);
   await page.selectOption('#f-cap', 'image_generation');
   const want = ACTS.acts.filter(a => a.cap.includes('image_generation')).length;
   check('The Register: filtering by kind of AI tool returns the right count', (await page.textContent('#actCount')).includes('of ' + Number(want).toLocaleString('en-US')), want + ' expected');
   check('The Register: an active filter can be removed from its chip', !!(await page.$('.fchip[data-clear="cap"]')));
   await page.click('.fchip[data-clear="cap"]');
-  check('The Register: removing the chip restores the full list', (await page.textContent('#actCount')).includes('of ' + Number(ACTS.acts.length).toLocaleString('en-US')));
+  check('The Register: removing the chip restores the full list', (await page.textContent('#actCount')).trim() === 'Showing the first 24 use-case ideas.' && (await page.$$('#actResults .acard')).length === 24);
   // filters live in the address, survive an activity being opened and closed, and Back works
   await page.selectOption('#f-cap', 'image_generation'); await page.waitForTimeout(40);
   check('The Register: a filter change updates the address', /#activities\?cap=image_generation$/.test(page.url()), page.url().split('#')[1]);
@@ -467,10 +486,19 @@ async function overflow(page) { return page.evaluate(() => document.documentElem
   check('The Register: arrow keys move between policy positions', selTab === 'conditional' && focusTab === 'conditional', selTab);
   check('The Register: each position shows attributed, licensed examples', (await page.$$('#pp .quotes li')).length > 0 && /CC|Public Domain/.test(await page.textContent('#pp')));
   // sources
+  // the catalog shows twenty works to a page; turning every page lists every work once
+  // (tests/sources-catalog.test.js covers the catalog's search, tasks, sorting and addresses)
   await go(page, 'register.html#sources');
-  check('The Register: every source is listed', (await page.$$('#sources .srclist > li')).length === REGD.works.length, REGD.works.length + ' works');
+  const shownOrder = [], perPage = [];
+  for (let turn = 0; turn < 200; turn++) {
+    const ids = await page.$$eval('#sources .srclist > li', ls => ls.map(l => l.id.slice(4)));
+    shownOrder.push(...ids); perPage.push(ids.length);
+    if ((await page.getAttribute('#srcNext', 'aria-disabled')) === 'true') break;
+    await page.click('#srcNext');
+  }
+  check('The Register: the source catalog shows twenty works to a page', perPage.slice(0, -1).every(n => n === 20) && perPage[perPage.length - 1] <= 20 && perPage.length === Math.ceil(REGD.works.length / 20), perPage.length + ' pages');
+  check('The Register: every source is listed', shownOrder.length === REGD.works.length && new Set(shownOrder).size === REGD.works.length, REGD.works.length + ' works');
   // sources are filed alphabetically by the surname (or group name) their citation starts with
-  const shownOrder = await page.$$eval('#sources .srclist > li', ls => ls.map(l => l.id.slice(4)));
   const W = {}; REGD.works.forEach(w => W[w.id] = w);
   const keys = shownOrder.map(id => W[id].sk);
   check('The Register: sources are in alphabetical order by surname', keys.every((k, i) => i === 0 || keys[i - 1] <= k), keys.length + ' sources');
@@ -478,11 +506,15 @@ async function overflow(page) { return page.evaluate(() => document.documentElem
   const filed = [['Ashley Fansher', 'F'], ['Antonio Julio López-Galisteo', 'L'], ['Naomi E. Winstone', 'W'], ['AI Pedagogy Project', 'A'], ['The Carpentries', 'C'], ['Abegglen, S.', 'A']];
   const misfiled = filed.filter(([c, l]) => letterOfCit(c) && letterOfCit(c) !== l);
   check('The Register: first-name-first citations file under the surname; group authors under their names', misfiled.length === 0, JSON.stringify(misfiled));
-  const headsOk = await page.$$eval('#sources .letterhead', hs => hs.map(h => h.textContent));
-  check('The Register: letter headings run A to Z', headsOk.every((h, i) => i === 0 || headsOk[i - 1] < h || headsOk[i - 1] === '#'), headsOk.join(''));
+  const headsOk = await page.$$eval('#srcPage option', os => os.map(o => o.textContent.split(' · ')[1].split('–')[0]));
+  check('The Register: the page menu names the letters on each page, A to Z', headsOk.length === perPage.length && headsOk.every((h, i) => i === 0 || headsOk[i - 1] <= h || headsOk[i - 1] === '#'), headsOk.join(''));
     const w0 = REGD.works[5];
   await go(page, 'register.html#src=' + w0.id); await page.waitForTimeout(80);
   check('The Register: a source address highlights that source', await page.$eval('#src-' + w0.id, li => li.classList.contains('is-target')));
+  const far = REGD.works.slice().sort((x, y) => (x.sk < y.sk ? -1 : x.sk > y.sk ? 1 : 0)).pop();
+  await go(page, 'register.html#src=' + far.id); await page.waitForTimeout(80);
+  check('The Register: a source address turns to that source\'s page and opens it', await page.isVisible('#src-' + far.id + ' .src__panel') &&
+    await page.$eval('#src-' + far.id, li => li.classList.contains('is-target')) && (await page.textContent('#src-' + far.id + ' .src__cit')).includes(far.cit), far.id);
   // activity addresses
   const a0 = ACTS.acts[10];
   await go(page, 'register.html#act=' + a0.id); await page.waitForTimeout(80);

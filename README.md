@@ -95,6 +95,21 @@ What If AI's results lead with one group: exact matches when there are any, othe
 
 The landing page, What If AI's first question, and The Register's use-case ideas section each link to `register.html#activities?op=none`, the use-case ideas in which no one operates an AI tool.
 
+## The Register's source catalog
+
+The Sources section is a catalog, twenty works to a page (`src/js/register.js`, "sources"). A row shows a work's title, author, and year with an Open work link; opening the row shows the full citation, the license, and the use-case ideas that cite it. The catalog sorts by citation (the order of a reference list, and the default), title, or year. A row's author and year come from the work's record; a record that names no author shows the name its citation is filed under, and one with no year shows the citation's or "n.d." Where a source link has a reviewed webpage and an original file, the row links to the webpage and the file notice sits with the full citation.
+
+There are two ways in:
+
+- **Search.** One search covers the use-case ideas and the catalog. It can be typed above the sections or in the catalog's own field; the two fields show the same words.
+- **Browse by faculty task.** `src/js/register-source-tasks.js` lists a few starting points, such as "Giving feedback on writing". Each names the Register filters that stand for it (`focus`, `task`, `theme`, `move`, `role`, `cap`, `op`, as in the address of a filtered list). Choosing a task lists the works cited by the use-case ideas those filters return, names the filters, and links to that same filtered list. To add, remove, or reword a starting point, edit that file; `tests/sources-catalog.test.js` checks that every rule uses values the published collection has and returns at least one use-case idea and one work.
+
+Every view of the catalog has an address, `#sources?q=…&task=…&sort=…&page=…`, and `#src=<id>` turns to a work's page of the whole catalog, opens its row, and marks it. Printing the section gives the page shown as a citation list, each work with its full citation and license.
+
+Neither tool puts the size of the collection on show. The section tabs, the section introductions, the unfiltered lists' status lines, and What If AI's links to The Register carry no totals. A count that answers the reader's own search, filter, or task stays, as do the counts beside the choices in the filter menus. `tests/pages.test.js` checks this.
+
+`tests/sources-catalog.test.js` (run by `npm run test:pages`) covers the rows, opening a row, paging, sorting, searching, each faculty task, addresses, and narrow screens.
+
 ## Saved use-case ideas: compare, print, move, export
 
 `src/js/saved-tools.js` adds four things to the saved list and to a use-case idea's details. All of them run in the browser; none sends anything anywhere.

@@ -4,7 +4,8 @@
    policies, and sources, with a How to use dialog. Routing is by hash so every view has an
    address: #activities, #ai-types, #policies, #sources, #about,
    #act=<id> (opens an activity), #src=<id> (a source),
-   #activities?cap=text_chat&pol=open (a filtered list).
+   #activities?cap=text_chat&pol=open (a filtered list),
+   #sources?task=verifying-ai-output&page=2 (a view of the source catalog).
 ════════════════════════════════════════════════════════════ */
 (function(){
 "use strict";
@@ -34,12 +35,9 @@ var current = 'activities';
 var routed = null;          /* the address the page currently shows */
 var base = '#activities';   /* the address of the view under an open activity */
 
-[].forEach.call(document.querySelectorAll('[data-count]'), function(el){
-  var k = el.getAttribute('data-count'); el.textContent = (R.counts[k]||0).toLocaleString('en-US');
-});
-
 /* ═════════════ activities ═════════════ */
-var F = {q:'', set:'', focus:'', task:'', theme:'', disc:'', cap:'', pol:'', role:'', move:'', op:'', cost:false, noai:false, nostudent:false, open:false, type:'', sort:'az'};
+function blankF(sort){ return {q:'', set:'', focus:'', task:'', theme:'', disc:'', cap:'', pol:'', role:'', move:'', op:'', cost:false, noai:false, nostudent:false, open:false, type:'', sort:sort||'az'}; }
+var F = blankF();
 var PAGE = 24, shown = PAGE;
 var TYPE_IDS = {};
 R.types.types.forEach(function(t){ if(t.ids && t.ids.length) TYPE_IDS[t.key] = {name:t.name, ids:t.ids}; });
@@ -90,7 +88,10 @@ function filtersHTML(){
 function searchText(s){
   return String(s || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 }
-function matches(a){
+/* matchesWith tests a use-case idea against any set of filter choices: the reader's (matches), or the ones that
+   define a faculty task in the source catalog, so a task's works and its filtered list of ideas cannot disagree */
+function matches(a){ return matchesWith(a, F); }
+function matchesWith(a, F){
   if(F.set && setOf(a)!==F.set) return false;
   if(F.focus && a.focus!==F.focus) return false;
   if(F.task && a.task.indexOf(F.task)<0) return false;
@@ -167,8 +168,10 @@ function resultsHTML(){
   if(keys.length) h += '<ul class="activechips" aria-label="Active filters">'+keys.map(function(k){
     return '<li><button type="button" class="fchip" data-clear="'+k+'">'+esc(chipLabel(k))+' <span class="x" aria-hidden="true">✕</span><span class="sr-only"> — remove this filter</span></button></li>'; }).join('')+'</ul>';
   var ws = worksMatching(F.q);
-  h += '<p class="countline" id="actCount">Showing <strong>'+S_.num(Math.min(shown, list.length))+'</strong> of <strong>'+S_.num(list.length)+'</strong> '+
-    (list.length===1?'use-case idea':'use-case ideas')+(keys.length?' matching your filters':'')+'.'+
+  /* a count answers the reader's own search or filters; the unfiltered list says only how far it has been opened */
+  h += '<p class="countline" id="actCount">'+(keys.length
+      ? 'Showing <strong>'+S_.num(Math.min(shown, list.length))+'</strong> of <strong>'+S_.num(list.length)+'</strong> '+(list.length===1?'use-case idea':'use-case ideas')+' matching your filters.'
+      : (list.length > shown ? 'Showing the first <strong>'+S_.num(shown)+'</strong> use-case ideas.' : 'Showing every use-case idea.'))+
     (ws.length ? ' <a href="#sources" data-goto-sources>'+S_.num(ws.length)+' source'+(ws.length===1?' also matches':'s also match')+' your search</a>.' : '')+'</p>';
   h += '<p class="print-note">This printout lists summaries only. Each use-case idea’s source, license, and attribution are in its full details. To keep them, print an idea from its details, or save ideas and print them from Saved use-case ideas.</p>';
   if(!list.length){
@@ -182,9 +185,9 @@ function resultsHTML(){
 function drawActivities(){
   var sec = document.getElementById('activities');
   sec.innerHTML = '<div class="sec-head"><div class="sec-eyebrow">The collection</div><h2 id="h-activities" tabindex="-1">Use-case ideas</h2>'+
-    '<p>All '+S_.num(A.length)+' use-case ideas in the collection. Each one lists what to consider before using it. '+
+    '<p>Every use-case idea in the collection. Each one lists what to consider before using it. '+
     'Filter by the kind of work, the kind of AI tool, or the course AI policy a use-case idea assumes; open any use-case idea for the full description, or save it to print later.</p>'+
-    (NO_TOOL ? '<p class="quickview">'+icon('i-robot-off')+'<span>Not planning for anyone to use an AI tool? <a href="#activities?op=none">See the '+S_.num(NO_TOOL)+' use-case ideas in which no one uses one</a>.</span></p>' : '')+'</div>'+
+    (NO_TOOL ? '<p class="quickview">'+icon('i-robot-off')+'<span>Not planning for anyone to use an AI tool? <a href="#activities?op=none">See the use-case ideas in which no one uses one</a>.</span></p>' : '')+'</div>'+
     '<div class="catalog"><div><button type="button" class="btn btn--sm filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filters">Show filters</button>'+
     '<aside class="filters is-collapsed" aria-labelledby="filtersTitle" id="filters">'+filtersHTML()+'</aside></div>'+
     '<div><div class="toolbar"><div class="field"><label for="f-sort">Sort by</label><select class="select" id="f-sort" data-f="sort">'+
@@ -194,7 +197,8 @@ function drawActivities(){
 }
 var countTimer = null;
 /* the filtered list's own address: #activities?cap=text_chat&pol=open */
-function filterHash(){
+function filterHash(){ return hashOf(F); }
+function hashOf(F){
   var q = [];
   Object.keys(F).forEach(function(k){
     var v = F[k];
@@ -221,7 +225,7 @@ function syncFilterControls(){
   [].forEach.call(document.querySelectorAll('#activities [data-fc]'), function(c){ c.checked = !!F[c.getAttribute('data-fc')]; });
   var gq = document.getElementById('gq'); if(gq && gq.value !== F.q) gq.value = F.q;
 }
-function resetF(){ var s = F.sort; F = {q:'', set:'', focus:'', task:'', theme:'', disc:'', cap:'', pol:'', role:'', move:'', op:'', cost:false, noai:false, nostudent:false, open:false, type:'', sort:s}; }
+function resetF(){ F = blankF(F.sort); }
 
 /* ═════════════ types of AI systems ═════════════ */
 /* Compact type cards share one modal; the page grid stays in place. */
@@ -459,16 +463,179 @@ function selectPol(key, focus){
 }
 
 /* ═════════════ sources ═════════════ */
-/* order and letter come from the page store (scripts/corpus_pages.py sort_key): the citation's lead
-   name filed under its surname, group authors under their own names */
+/* A catalog, twenty works to a page. A row shows a work's title, author, and year with a link to the work, and
+   opens to its full citation, its license, and the use-case ideas that cite it. There are two ways in: the search
+   (one search for the use-case ideas and the catalog) and a faculty task, which lists the works cited by the
+   use-case ideas that the task's filters return (src/js/register-source-tasks.js).
+   Every view has an address: #sources?q=…&task=…&sort=…&page=…, and #src=<id> opens one work on its page.
+   "Citation (A–Z)" order and its letters come from the page store (scripts/corpus_pages.py sort_key): the
+   citation's lead name filed under its surname, group authors under their own names. */
+var SRC_PAGE = 20;
+var SORTS = [['cite','Citation (A–Z)'],['title','Title (A–Z)'],['year','Year (newest first)']];
+var TASKS = window.REGISTER_SOURCE_TASKS || [], TASK_BY = {};
+TASKS.forEach(function(t){ TASK_BY[t.key] = t; });
+var SV = {task:'', sort:'cite', page:1};   /* the catalog's view; its search is F.q */
+var srcOpened = {};                        /* rows open on the page shown */
+var srcTarget = '';                        /* the work a #src= address points at */
+
 function sortKey(w){ return w.sk || (w.cit||w.a||w.t||'').replace(/^[^A-Za-z]+/,'').toLowerCase(); }
 function letterOf(w){ if(w.lt) return w.lt; var c = sortKey(w).replace(/^[^a-z]+/,'').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; }
 function citeOf(w){ return w.cit || [w.a, w.y ? '('+w.y+').' : '', w.t].filter(Boolean).join(' '); }
+/* A row shows the record's own author and year. A record that names no author takes the name its citation is filed
+   under; one with no year takes the citation's, or reads "n.d." */
+function authorOf(w){
+  var a = String(w.a||'').replace(/\s+/g,' ').trim();
+  if(!a || /^not stated/i.test(a)){
+    var cit = String(w.cit||''), m = /^(.*?)\s*\((?:\d{4}|n\.d\.)/.exec(cit) || /^(.*?)\.\s/.exec(cit);
+    a = m ? m[1].trim() : '';
+  }
+  /* a name recorded with its citation's full stop ("TensorFlow.") loses it; initials and abbreviations keep theirs */
+  if(/\.$/.test(a) && !/(?:\b[A-Z]|\bal|\bInc|\bJr|\bSr|\bLtd|\bCo)\.$/.test(a)) a = a.slice(0, -1);
+  return a || 'Not stated';
+}
+function yearOf(w){
+  var y = String(w.y||'').trim(), m = /^(\d{4})/.exec(y);
+  if(!m && !y) m = /\((\d{4})/.exec(w.cit||'');
+  return m ? m[1] : 'n.d.';
+}
+/* titles file without their opening punctuation or article */
+var titleKeys = {};
+function titleKey(w){
+  if(!(w.id in titleKeys)) titleKeys[w.id] = searchText(w.t)
+    .replace(/^[\s!-/:-@[-`{-~¡-¿‐-‧‰-⁞]+/,'').replace(/^(?:a|an|the)\s+/,'');
+  return titleKeys[w.id];
+}
+function byCitation(x, y){ return (sortKey(x) < sortKey(y) ? -1 : sortKey(x) > sortKey(y) ? 1 : 0) || String(x.y).localeCompare(String(y.y)); }
+
+/* a faculty task: the use-case ideas its filters return, and the address of that filtered list */
+var taskCache = {};
+function taskActs(t){
+  if(!taskCache[t.key]){
+    var f = blankF(), ids = {}, n = 0;
+    Object.keys(t.match||{}).forEach(function(k){ if(k in f) f[k] = t.match[k]; });
+    A.forEach(function(a){ if(matchesWith(a, f)){ ids[a.id] = true; n++; } });
+    taskCache[t.key] = {ids:ids, n:n, hash:hashOf(f)};
+  }
+  return taskCache[t.key];
+}
+/* the filters that define a task, named as the Register's own filters are */
+function taskFilters(t){
+  var m = t.match||{}, out = [];
+  if(m.focus) out.push('Area of work: '+L.focus[m.focus]);
+  if(m.task) out.push('Task: '+S_.taskLabel(m.task, m.focus));
+  if(m.theme) out.push('Theme: '+S_.familyLabel(m.theme));
+  if(m.cap) out.push('Kind of AI tool: '+L.cap[m.cap]);
+  if(m.op) out.push('Who uses an AI tool: '+S_.operatorLabel(m.op));
+  if(m.role) out.push('What the AI does: '+L.role[m.role]);
+  if(m.move) out.push('What people do: '+L.move[m.move]);
+  return out;
+}
+function sourceList(){
+  var list = F.q ? worksMatching(F.q) : R.works.slice(), task = TASK_BY[SV.task];
+  if(task){
+    var ids = taskActs(task).ids;
+    list = list.filter(function(w){ return (w.acts||[]).some(function(id){ return ids[id]; }); });
+  }
+  if(SV.sort==='title') list.sort(function(x,y){ return titleKey(x).localeCompare(titleKey(y)) || byCitation(x,y); });
+  else if(SV.sort==='year') list.sort(function(x,y){ return (parseInt(yearOf(y),10)||0) - (parseInt(yearOf(x),10)||0) || byCitation(x,y); });
+  else list.sort(byCitation);
+  return list;
+}
+/* what a page holds, for the page menu: its first letters, or its years */
+function spanKey(w){
+  if(SV.sort==='year') return yearOf(w);
+  if(SV.sort==='title'){ var c = titleKey(w).charAt(0).toUpperCase(); return !c || /[0-9]/.test(c) ? '#' : c; }
+  return letterOf(w);
+}
+function pageSpan(list, p){
+  var a = spanKey(list[(p-1)*SRC_PAGE]), b = spanKey(list[Math.min(p*SRC_PAGE, list.length)-1]);
+  return a===b ? a : a+'–'+b;
+}
+/* the catalog's own address */
+function sourceHash(){
+  var q = [];
+  if(F.q) q.push('q='+encodeURIComponent(F.q));
+  if(SV.task) q.push('task='+encodeURIComponent(SV.task));
+  if(SV.sort!=='cite') q.push('sort='+encodeURIComponent(SV.sort));
+  if(SV.page>1) q.push('page='+SV.page);
+  return '#sources' + (q.length ? '?'+q.join('&') : '');
+}
+function applySourceQuery(qs){
+  var v = {q:'', task:'', sort:'cite', page:'1'};
+  qs.split('&').forEach(function(p){
+    var kv = p.split('='), k = S_.decode(kv[0]||''), val = S_.decode(kv[1]||'');
+    if(!k || val===null || !(k in v)) return;          /* skip a part with a broken %-escape */
+    v[k] = val;
+  });
+  F.q = v.q; shown = PAGE;
+  SV.task = TASK_BY[v.task] ? v.task : ''; SV.sort = v.sort; SV.page = parseInt(v.page, 10) || 1;
+  srcOpened = {}; srcTarget = '';
+}
+function recordSources(){
+  if(current!=='sources') return;
+  var h = sourceHash(); base = h;
+  if(/^#act=/.test(location.hash) || location.hash===h){ routed = location.hash; return; }
+  try { history.replaceState({reg:1}, '', h); } catch(_){}
+  routed = location.hash;
+}
+
+function actItems(ids){
+  var LIMIT = 8, more = ids.length > LIMIT + 2;      /* a list is not cut to hide only one or two */
+  return ids.map(function(id, i){
+    return '<li'+(more && i>=LIMIT ? ' hidden' : '')+'><button type="button" data-open="'+esc(id)+'">'+esc(S_.BYID[id].t)+'</button></li>';
+  }).join('') + (more ? '<li><button type="button" class="src__all" data-src-more>Show all '+S_.num(ids.length)+'</button></li>' : '');
+}
+function relatedHTML(w, taskIds){
+  var acts = (w.acts||[]).filter(function(id){ return S_.BYID[id]; });
+  if(!acts.length) return '';
+  var id = esc(w.id);
+  function group(key, title, ids){
+    return ids.length ? '<p class="src__sub" id="srcrel-'+key+'-'+id+'">'+title+'</p><ul class="src__acts" aria-labelledby="srcrel-'+key+'-'+id+'">'+actItems(ids)+'</ul>' : '';
+  }
+  if(!taskIds) return group('all', 'Related use-case ideas', acts);
+  return group('task', 'Related use-case ideas for this task', acts.filter(function(a){ return taskIds[a]; })) +
+         group('other', 'Other use-case ideas that cite this work', acts.filter(function(a){ return !taskIds[a]; }));
+}
+function sourceRow(w, taskIds){
+  var id = esc(w.id), open = !!srcOpened[w.id], y = yearOf(w), yRaw = String(w.y||'').trim();
+  var named = '<span class="sr-only">: '+esc(w.t)+' (opens in a new tab)</span> ↗';
+  var link = w.link ? S_.sourceLinkParts(w.link, 'Open work'+named, 'Open work'+named)
+           : {primary: w.search ? S_.externalLink(w.search, 'Find it in the library catalog'+named) : '', more: ''};
+  return '<li class="src'+(open?' is-open':'')+(w.id===srcTarget?' is-target':'')+'" id="src-'+id+'"><div class="src__row">'+
+    '<h4 class="src__title"><button type="button" class="src__toggle" aria-expanded="'+open+'" aria-controls="srcp-'+id+'">'+
+      '<span class="src__chev" aria-hidden="true"></span><span class="src__t">'+esc(w.t)+'</span></button></h4>'+
+    '<p class="src__author"><span class="sr-only">Author: </span>'+esc(authorOf(w))+'</p>'+
+    '<p class="src__year"><span class="sr-only">Year: </span>'+(y==='n.d.' ? '<abbr title="no date">n.d.</abbr>' : esc(y))+'</p>'+
+    '<p class="src__open">'+link.primary+'</p></div>'+
+    (w.access ? '<p class="src__note meta-line">'+esc(w.access)+'</p>' : '')+
+    '<div class="src__panel" id="srcp-'+id+'"'+(open?'':' hidden')+'>'+
+      '<p class="src__cit"><strong>Citation:</strong> '+esc(citeOf(w))+'</p>'+
+      (w.lic ? '<p class="src__lic"><strong>License:</strong> '+S_.licenseHTML(w.lic)+'</p>' : '')+
+      (yRaw && yRaw!==y ? '<p class="src__date"><strong>Date as recorded:</strong> '+esc(yRaw)+'</p>' : '')+
+      (link.more ? '<p class="src__more">'+link.more+'</p>' : '')+
+      relatedHTML(w, taskIds)+'</div></li>';
+}
+function toggleSource(btn){
+  var li = btn.closest('.src'), panel = document.getElementById(btn.getAttribute('aria-controls'));
+  var open = btn.getAttribute('aria-expanded')!=='true', id = li.id.slice(4);
+  btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; li.classList.toggle('is-open', open);
+  if(open) srcOpened[id] = true; else delete srcOpened[id];
+}
+
+/* The section's frame is drawn once; searching, choosing a task, sorting and turning a page redraw only the list. */
 function drawSources(){
-  var q = F.q, list = (q ? worksMatching(q) : R.works.slice()).sort(function(x,y){ return (sortKey(x) < sortKey(y) ? -1 : sortKey(x) > sortKey(y) ? 1 : 0) || String(x.y).localeCompare(String(y.y)); });
   var h = '<div class="sec-head"><div class="sec-eyebrow">Works cited</div><h2 id="h-sources" tabindex="-1">Sources</h2>'+
-    '<p>Every published work a use-case idea in the collection draws on, with a link to the work or to the library catalog.</p></div>';
+    '<p>Every published work a use-case idea in the collection draws on. Search the catalog, or start from a faculty task to see the works its use-case ideas cite. '+
+    'Open a row for the full citation, license, and related use-case ideas.</p></div>';
   h += '<p class="meta-line">'+esc(window.SITE_DATA['source-links'].notice)+'</p>';
+  if(TASKS.length) h += '<section class="src-ways no-print" aria-labelledby="h-src-tasks"><h3 id="h-src-tasks">Browse by faculty task</h3><ul class="src-tasks">'+
+    TASKS.map(function(t){ return '<li><button type="button" class="btn btn--sm" data-src-task="'+esc(t.key)+'" aria-pressed="false">'+esc(t.label)+'</button></li>'; }).join('')+'</ul></section>';
+  h += '<section class="srccat" aria-labelledby="h-catalog"><div class="srccat__head"><h3 id="h-catalog" tabindex="-1">All sources</h3>'+
+    '<div class="srccat__tools no-print"><div class="field field--q"><label for="srcq">Search sources</label>'+
+      '<input class="input" id="srcq" type="search" placeholder="Title, author, or year…" autocomplete="off"/></div>'+
+    '<div class="field"><label for="srcSort">Sort by</label><select class="select" id="srcSort">'+SORTS.map(function(o){ return opt(o[0], o[1], SV.sort); }).join('')+'</select></div>'+
+    '<div class="field" id="srcPageField" hidden><label for="srcPage">Page</label><select class="select" id="srcPage"></select></div></div></div>'+
+    '<div id="srcResults"></div></section>';
   h += '<details class="card card--origins"><summary class="card--origins__sum">Where the use-case ideas come from</summary>'+
     '<dl class="legend">'+R.origin.filter(function(o){ return o[3]; }).map(function(o){
       var O = S_.ORIGIN[o[0]]||{label:o[1],text:o[2]};
@@ -479,28 +646,89 @@ function drawSources(){
     '<p class="muted">Use-case ideas adapt only works published under a Creative Commons license or another open license, and keep the original license, with any ShareAlike or NonCommercial terms, when they are reused. '+
     'Some synthesis use-case ideas also use a published source item as is, by link; the item keeps its own terms, which may rule out adapting it, and the use-case idea says what using it requires. '+
     'Works cited for their ideas alone also keep their own terms.</p><p class="muted" data-source-license>'+esc(window.TOOL_LICENSE.exceptions)+'</p></details>';
-  h += '<p class="countline">'+(q ? '<strong>'+S_.num(list.length)+'</strong> of '+S_.num(R.works.length)+' sources '+(list.length===1?'matches':'match')+' “'+esc(q)+'”. <button type="button" class="btn btn--sm btn--quiet" id="clearSrcSearch">Show all sources</button>'
-                                   : '<strong>'+S_.num(list.length)+'</strong> sources.')+'</p>';
-  if(!list.length){ document.getElementById('sources').innerHTML = h + '<div class="empty"><strong>No sources match that search</strong></div>'; return; }
-  var groups = {}, order = [];
-  list.forEach(function(w){ var l = letterOf(w); if(!groups[l]){ groups[l]=[]; order.push(l); } groups[l].push(w); });
-  order.sort();
-  if(!q) h += '<ul class="letters" aria-label="Jump to a letter">'+order.map(function(l){ return '<li><a href="#sources" data-letter="'+l+'">'+l+'</a></li>'; }).join('')+'</ul>';
-  order.forEach(function(l){
-    h += '<h3 class="letterhead" id="letter-'+(l==='#'?'num':l)+'" tabindex="-1">'+l+'</h3><ul class="srclist">';
-    groups[l].forEach(function(w){
-      var link = w.link ? S_.sourceLink(w.link,(w.link.indexOf('doi.org')>=0?'Open via DOI':'Open the work')+'<span class="sr-only"> (opens in a new tab)</span> ↗')
-               : (w.search ? S_.externalLink(w.search,'Find it in the library catalog<span class="sr-only"> (opens in a new tab)</span> ↗') : '');
-      var acts = (w.acts||[]).filter(function(id){ return S_.BYID[id]; });
-      h += '<li class="src" id="src-'+esc(w.id)+'"><div class="src__cit">'+esc(citeOf(w))+'</div><div class="src__meta">'+
-        (link ? '<span>'+link+'</span>' : '')+(w.lic ? '<span>License: '+S_.licenseHTML(w.lic)+'</span>' : '')+'</div>'+
-        (w.access?'<p class="meta-line">'+esc(w.access)+'</p>':'')+
-        (acts.length ? '<details><summary>Used in '+S_.num(acts.length)+' use-case idea'+(acts.length===1?'':'s')+'</summary><ul>'+acts.map(function(id){
-            return '<li><button type="button" data-open="'+esc(id)+'">'+esc(S_.BYID[id].t)+'</button></li>'; }).join('')+'</ul></details>' : '')+'</li>';
-    });
-    h += '</ul>';
-  });
   document.getElementById('sources').innerHTML = h;
+  refreshSources({record:false});
+}
+/* opts: announce (read the new count out), top (move to the start of the list, after turning a page from its foot),
+   record:false (leave the address alone), missing (an identifier no published work has) */
+var pageMenuFor = '';
+function refreshSources(opts){
+  opts = opts || {};
+  var box = document.getElementById('srcResults'); if(!box) return;
+  if(!TASK_BY[SV.task]) SV.task = '';
+  if(!SORTS.some(function(o){ return o[0]===SV.sort; })) SV.sort = 'cite';
+  if(!opts.keep){ srcOpened = {}; srcTarget = ''; }
+  var task = TASK_BY[SV.task], q = F.q, list = sourceList(), n = list.length;
+  var pages = Math.max(1, Math.ceil(n / SRC_PAGE));
+  SV.page = Math.min(Math.max(1, parseInt(SV.page, 10) || 1), pages);
+  var from = (SV.page-1)*SRC_PAGE, rows = list.slice(from, from+SRC_PAGE), to = from + rows.length;
+  var span = S_.num(from+1) + (to > from+1 ? '–'+S_.num(to) : ''), where = pages>1 ? ' Showing '+span+', page '+SV.page+' of '+pages+'.' : '';
+  var tk = task ? taskActs(task) : null, h = '', said;
+  if(opts.missing!==undefined) h += '<div class="note" id="missingSrc"><strong>That source is not in the published collection.</strong> '+
+    'The identifier '+(opts.missing ? esc(opts.missing) : 'in this link')+' may belong to an earlier edition or may have been cut off. Try searching for its title.</div>';
+  if(task) h += '<div class="src-task"><p>Works cited by the use-case ideas with '+(taskFilters(task).length===1 ? 'this Register filter' : 'these Register filters')+': '+
+    taskFilters(task).map(function(x){ return '<span class="tag">'+esc(x)+'</span>'; }).join(' ')+'</p>'+
+    '<p class="src-task__go"><a class="btn btn--sm" href="'+esc(tk.hash)+'">'+icon('i-clipboard')+' See the '+S_.num(tk.n)+' use-case idea'+(tk.n===1?'':'s')+'</a> '+
+    '<button type="button" class="btn btn--sm btn--quiet" id="clearSrcSearch" data-src-clear="all">Show all sources</button></p></div>';
+  if(task && q) said = S_.num(n)+(n===1?' work cited for this task matches':' works cited for this task match')+' “'+q+'”.';
+  else if(task) said = S_.num(n)+(n===1?' work':' works')+' cited for this task.';
+  else if(q) said = S_.num(n)+(n===1?' source matches':' sources match')+' “'+q+'”.';
+  else said = 'Showing sources '+span+(pages>1 ? ', page '+SV.page+' of '+pages : '')+'.';
+  if((task || q) && n) said += where;
+  /* the count is the first number in the line; the rest of the line is plain */
+  h += '<p class="countline" id="srcCount">'+esc(said).replace(/^(Showing sources )?(\d+(?:,\d{3})*(?:–\d+(?:,\d{3})*)?)/, '$1<strong>$2</strong>')+
+    (task && q ? ' <button type="button" class="btn btn--sm btn--quiet" data-src-clear="q">Clear search</button>'
+     : q ? ' <button type="button" class="btn btn--sm btn--quiet" id="clearSrcSearch" data-src-clear="all">Show all sources</button>' : '')+'</p>';
+  h += '<p class="print-note">This printout lists the sources on the page shown, each with its full citation and license.</p>';
+  if(!n) h += '<div class="empty"><strong>No sources match '+(q ? 'that search' : 'this task')+'</strong>'+
+    (task && q ? '<p>Try clearing the search to see every work cited for this task.</p>' : '')+'</div>';
+  else {
+    h += '<div class="srctable"><div class="srchead" aria-hidden="true"><span>Title</span><span>Author</span><span>Year</span><span>Link</span></div>'+
+      '<ul class="srclist">'+rows.map(function(w){ return sourceRow(w, tk && tk.ids); }).join('')+'</ul></div>';
+    if(pages>1) h += '<nav class="pager no-print" aria-label="Pages of sources">'+
+      '<button type="button" class="btn btn--sm" id="srcPrev" aria-disabled="'+(SV.page===1)+'">'+icon('i-arrow-left')+' Previous</button>'+
+      '<p class="readout pager__pos">Page '+SV.page+' of '+pages+'</p>'+
+      '<button type="button" class="btn btn--sm" id="srcNext" aria-disabled="'+(SV.page===pages)+'">Next '+icon('i-arrow-right')+'</button></nav>';
+  }
+  box.innerHTML = h;
+  /* the frame: which task is chosen, the list's heading, the search field, the order, and the page menu */
+  [].forEach.call(document.querySelectorAll('#sources [data-src-task]'), function(b){
+    var on = b.getAttribute('data-src-task')===SV.task; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('btn--primary', on); });
+  var hd = document.getElementById('h-catalog'), sq = document.getElementById('srcq'), so = document.getElementById('srcSort'),
+      pf = document.getElementById('srcPageField'), ps = document.getElementById('srcPage');
+  hd.textContent = task ? task.label : 'All sources';
+  if(sq.value !== q && document.activeElement !== sq) sq.value = q;
+  so.value = SV.sort;
+  /* the menu's choices change with the list, not with the page, so it keeps the focus while pages are turned */
+  var menu = [q, SV.task, SV.sort, n].join('\n');
+  if(menu !== pageMenuFor){
+    pageMenuFor = menu;
+    var o = ''; if(pages>1) for(var p=1; p<=pages; p++) o += '<option value="'+p+'">'+p+' of '+pages+' · '+esc(pageSpan(list, p))+'</option>';
+    ps.innerHTML = o;
+  }
+  pf.hidden = pages<2; if(pages>1) ps.value = String(SV.page);
+  if(opts.record!==false) recordSources();
+  if(opts.announce) S_.announce(said);
+  if(opts.top){ hd.scrollIntoView({block:'start'}); hd.focus({preventScroll:true}); }
+}
+/* #src=<id>: the work on its page of the whole catalog, opened and marked */
+function showSource(id){
+  var searched = !!F.q;
+  F.q = ''; SV.task = '';
+  if(searched){ shown = PAGE; syncFilterControls(); refreshResults(false); }
+  var list = sourceList(), at = -1;
+  for(var i=0; i<list.length; i++) if(list[i].id===id){ at = i; break; }
+  srcOpened = {}; srcTarget = '';
+  if(at<0){
+    SV.page = 1; refreshSources({record:false, keep:true, missing:id});
+    S_.announce('No source with '+(id ? 'the identifier '+id : 'that identifier')+' is in the published collection.');
+  } else {
+    SV.page = Math.floor(at / SRC_PAGE) + 1; srcOpened[id] = true; srcTarget = id;
+    refreshSources({record:false, keep:true});
+    var el = document.getElementById('src-'+id);
+    if(el){ el.setAttribute('tabindex','-1'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); }
+  }
+  base = sourceHash();
 }
 
 /* ═════════════ how to use: a walkthrough that never advances by itself ═════════════
@@ -664,16 +892,18 @@ function route(first){
     return;
   }
   if((m = /^src=(.+)$/.exec(hsh))){
-    var sid = S_.decode(m[1]) || ''; base = '#sources';
-    if(F.q){ F.q=''; syncFilterControls(); drawSources(); }
     show('sources', false);
-    var el = document.getElementById('src-'+sid);
-    if(el){ [].forEach.call(document.querySelectorAll('.srclist .is-target'),function(x){x.classList.remove('is-target');});
-      el.classList.add('is-target'); el.setAttribute('tabindex','-1'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); }
+    showSource(S_.decode(m[1]) || '');
     return;
   }
   if((m = /^activities\?(.*)$/.exec(hsh))){
-    applyQuery(m[1]); syncFilterControls(); show('activities', !first); refreshResults(false); drawSources(); return;
+    applyQuery(m[1]); syncFilterControls(); show('activities', !first); refreshResults(false); refreshSources(); return;
+  }
+  /* a view of the source catalog: a faculty task, a search, an order, a page */
+  if((m = /^sources\?(.*)$/.exec(hsh))){
+    applySourceQuery(m[1]); syncFilterControls(); show('sources', !first); refreshResults(false); refreshSources();
+    if(first) navIntoView();
+    return;
   }
   var sec = OLD[hsh] || hsh || 'activities';
   if(SECTIONS.indexOf(sec)<0) sec = 'activities';
@@ -682,11 +912,16 @@ function route(first){
   /* a link straight to a section lands with the section menu in view, clear of the sticky top bar, as a click on the menu does */
   if(first && hsh && SECTIONS.indexOf(OLD[hsh] || hsh)>=0) navIntoView();
   base = sec==='activities' ? filterHash() : '#'+sec;
+  /* the catalog keeps its search, task, order and page; the address says so */
+  if(sec==='sources') recordSources();
 }
 
 /* ═════════════ events ═════════════ */
 document.addEventListener('change', function(e){
   var t = e.target;
+  if(t.id==='srcSort'){ SV.sort = t.value; SV.page = 1; refreshSources({announce:true}); return; }
+  /* the page menu sits above the list and keeps the focus, so choosing a page moves nothing but the rows */
+  if(t.id==='srcPage'){ SV.page = +t.value; refreshSources({announce:true}); return; }
   if(t.hasAttribute && t.hasAttribute('data-f')){ F[t.getAttribute('data-f')] = t.value; shown = PAGE; refreshResults(true); return; }
   if(t.hasAttribute && t.hasAttribute('data-fc')){ F[t.getAttribute('data-fc')] = t.checked; shown = PAGE; refreshResults(true); return; }
 });
@@ -694,11 +929,20 @@ var gqTimer = null;
 document.getElementById('gq').addEventListener('input', function(e){
   var v = e.target.value.trim();
   clearTimeout(gqTimer);
-  gqTimer = setTimeout(function(){
-    F.q = v; shown = PAGE;
-    refreshResults(true); drawSources();
-    if(current!=='activities' && current!=='sources'){ show('activities', false); recordFilters(); }
-  }, 180);
+  gqTimer = setTimeout(function(){ searchFor(v); }, 180);
+});
+/* one search for the use-case ideas and the source catalog, typed in either field; the count is read out for
+   the section in view */
+function searchFor(v){
+  F.q = v; shown = PAGE; SV.page = 1;
+  refreshResults(current!=='sources'); refreshSources({announce: current==='sources'});
+  if(current!=='activities' && current!=='sources'){ show('activities', false); recordFilters(); }
+}
+document.addEventListener('input', function(e){
+  if(e.target.id!=='srcq') return;
+  var v = e.target.value.trim(), gq = document.getElementById('gq');
+  clearTimeout(gqTimer);
+  gqTimer = setTimeout(function(){ searchFor(v); if(gq) gq.value = v; }, 180);
 });
 document.addEventListener('click', function(e){
   var t = e.target;
@@ -713,20 +957,21 @@ document.addEventListener('click', function(e){
     // start a competing native anchor scroll. Modified clicks keep link behavior.
     e.preventDefault();
     var section = sectionLink.getAttribute('data-sec');
-    if(location.hash !== '#'+section){ try { history.pushState({reg:1}, '', '#'+section); } catch(_){} }
+    var address = section==='sources' ? sourceHash() : '#'+section;
+    if(location.hash !== address){ try { history.pushState({reg:1}, '', address); } catch(_){} }
     routed = location.hash;
-    base = section==='activities' ? filterHash() : '#'+section;
+    base = section==='activities' ? filterHash() : address;
     show(section, true); return;
   }
   var c = t.closest('[data-clear]');
-  if(c){ var k = c.getAttribute('data-clear'); F[k] = (typeof F[k]==='boolean') ? false : ''; shown = PAGE; syncFilterControls(); refreshResults(true); if(k==='q') drawSources();
+  if(c){ var k = c.getAttribute('data-clear'); F[k] = (typeof F[k]==='boolean') ? false : ''; shown = PAGE; syncFilterControls(); refreshResults(true); if(k==='q'){ SV.page = 1; refreshSources(); }
          var next = document.querySelector('#actResults .fchip') || document.getElementById('h-activities'); if(next) next.focus(); return; }
   var ft = t.closest('#filtersToggle');
   if(ft){ var fl=document.getElementById('filters'), open = fl.classList.toggle('is-collapsed')===false;
           ft.setAttribute('aria-expanded', String(open)); ft.textContent = open ? 'Hide filters' : 'Show filters'; return; }
   if(t.closest('#resetFilters') || t.closest('#resetFilters2')){
     var inResults = !!t.closest('#resetFilters2');
-    resetF(); shown = PAGE; syncFilterControls(); refreshResults(true); drawSources();
+    resetF(); shown = PAGE; SV.page = 1; syncFilterControls(); refreshResults(true); refreshSources();
     /* the second Clear filters button is inside the results it rebuilds, so focus goes to the section heading */
     if(inResults || !document.contains(t)){ var hd = document.getElementById('h-activities'); if(hd) hd.focus(); }
     return; }
@@ -735,12 +980,36 @@ document.addEventListener('click', function(e){
     var cards = document.querySelectorAll('#actResults .acard'); var nb = cards[before] && cards[before].querySelector('[data-open]'); if(nb) nb.focus();
     return;
   }
-  if(t.closest('#clearSrcSearch')){ F.q=''; syncFilterControls(); refreshResults(false); drawSources(); return; }
-  if(t.closest('[data-goto-sources]')){ e.preventDefault(); try { history.pushState({reg:1}, '', '#sources'); } catch(_){} routed = location.hash; base = '#sources'; show('sources', true); return; }
+  /* the source catalog */
+  var clr = t.closest('[data-src-clear]');
+  if(clr){
+    if(clr.getAttribute('data-src-clear')==='all') SV.task = '';
+    F.q = ''; shown = PAGE; SV.page = 1; syncFilterControls(); refreshResults(false); refreshSources({announce:true});
+    /* the button is inside the results it rebuilds */
+    var ch = document.getElementById('h-catalog'); if(ch) ch.focus({preventScroll:true});
+    return;
+  }
+  var tk = t.closest('[data-src-task]');
+  if(tk){ var key = tk.getAttribute('data-src-task'); SV.task = SV.task===key ? '' : key; SV.page = 1; refreshSources({announce:true}); return; }
+  var tg = t.closest('.src__toggle');
+  if(tg){ toggleSource(tg); return; }
+  var turn = t.closest('#srcPrev, #srcNext');
+  if(turn){
+    if(turn.getAttribute('aria-disabled')!=='true'){ SV.page += turn.id==='srcNext' ? 1 : -1; refreshSources({announce:true, top:true}); }
+    return;
+  }
+  var all = t.closest('[data-src-more]');
+  if(all){
+    var ul = all.closest('ul'), li = all.closest('li'), firstHidden = ul.querySelector('li[hidden]');
+    [].forEach.call(ul.querySelectorAll('li[hidden]'), function(x){ x.hidden = false; });
+    li.parentNode.removeChild(li);
+    if(firstHidden) firstHidden.querySelector('button').focus();
+    return;
+  }
+  if(t.closest('[data-goto-sources]')){
+    e.preventDefault(); SV.task = ''; SV.page = 1; refreshSources({record:false});
+    try { history.pushState({reg:1}, '', sourceHash()); } catch(_){} routed = location.hash; base = sourceHash(); show('sources', true); return; }
   var pb = t.closest('[data-pol]'); if(pb){ selectPol(pb.getAttribute('data-pol'), true); return; }
-  var lt = t.closest('[data-letter]');
-  if(lt){ e.preventDefault(); var l = lt.getAttribute('data-letter'), hd = document.getElementById('letter-'+(l==='#'?'num':l));
-          if(hd){ hd.scrollIntoView({block:'start'}); hd.focus({preventScroll:true}); } return; }
 });
 document.addEventListener('keydown', function(e){
   var t = e.target; if(!t.closest || !t.closest('[role="tab"][data-pol]')) return;

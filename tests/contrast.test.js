@@ -15,7 +15,7 @@ let SRV = null;
 const URL = f => SRV.url(f);
 /* pages with data are ready once boot.js has loaded it; the landing and 404 pages have none */
 async function ready(page) { await page.waitForFunction(() => document.documentElement.hasAttribute('data-ready') || !document.getElementById('site-manifest'), null, { timeout: 15000 }); }
-const SURFACES = '.topbar, .hdr, .panel__head, .dlg__head, .site-foot, .polpanel, .sec-eyebrow, .btn--primary, .secnav a, .save, .rail .railitem, .protocols, .countline, .readout, .ftag, .type--compact, .type-dialog, .type-bibliography, .tour__text, .activity-feedback, .match-note, .requirement-checks > summary, .use-case-accordion > summary';
+const SURFACES = '.topbar, .hdr, .panel__head, .dlg__head, .site-foot, .polpanel, .sec-eyebrow, .btn--primary, .secnav a, .save, .rail .railitem, .protocols, .countline, .readout, .ftag, .type--compact, .type-dialog, .type-bibliography, .tour__text, .activity-feedback, .match-note, .requirement-checks > summary, .use-case-accordion > summary, .src-ways, .srccat';
 const PCT = 0.9;   // background percentile compared (0.9 = brighter than 90% of the pixels behind the text)
 
 const STATES = [
@@ -53,6 +53,10 @@ const STATES = [
     await p.click('[data-open-type="conversational"]'); await p.click('[data-type-goto]');
     await p.$eval('#aiTypeDialog .dlg__body', e => e.scrollTop = e.scrollHeight); }],
   ['finder, walkthrough', 'what-if-ai.html#tour', async p => {}],
+  ['register, source catalog', 'register.html#sources', async p => { await p.$eval('#h-src-tasks', e => e.scrollIntoView({block:'start'})); }],
+  ['register, source catalog, a faculty task and an open row', 'register.html#sources?task=feedback-on-writing', async p => {
+    await p.click('#sources .src__toggle'); await p.$eval('#h-catalog', e => e.scrollIntoView({block:'start'})); }],
+  ['register, source catalog, the foot of a page', 'register.html#sources?q=learning&page=2', async p => { await p.$eval('#sources .pager', e => e.scrollIntoView({block:'center'})); }],
   ['register, how to use dialog', 'register.html#about', async p => {}],
   ['register, walkthrough terms', 'register.html#about', async p => {
     await p.focus('#rtourNext'); for(let i=0;i<3;i++) await p.keyboard.press('ArrowRight'); }],

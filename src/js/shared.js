@@ -48,15 +48,23 @@ function licenseHTML(label, url, print){
   return '<span class="license-mark">'+badge+text+'</span>';
 }
 var SOURCE_POLICY = window.SourceLinks.create(window.SITE_DATA['source-links']);
-function sourceLink(url, html){
+/* A source link in two parts: the link to follow first, then what goes with it (a locator note, and the choice to
+   open an original file through its notice). sourceLink() joins them; The Register's catalog shows the first part
+   in a source's row and the rest with its full citation. pageHtml, when given, is the wording for a link that
+   leads to a verified source webpage (the catalog's rows all read "Open work"); a file notice keeps its own. */
+function sourceLinkParts(url, html, pageHtml){
   var e = SOURCE_POLICY.lookup(url);
-  if(!e) return externalLink(url, html);
+  if(!e) return {primary: externalLink(url, html), more: ''};
   var newTab = '<span class="sr-only"> (opens in a new tab)</span> ↗';
   var fileNotice = SOURCE_POLICY.noticeURL(url);
   var fileLink = fileNotice ? '<a href="'+esc(fileNotice)+'" target="_blank" rel="noopener noreferrer" data-source-file>Read file notice — '+(e.kind==='pdf' ? 'PDF' : 'file')+' may download'+newTab+'</a>' : '';
-  var primary = e.page ? externalLink(e.page, 'Open source webpage'+newTab) : (fileLink || externalLink(url, html));
-  return primary + (e.note ? '<span class="source-link-note">'+esc(e.note)+'</span>' : '') +
-    (e.page && fileLink ? '<span class="source-file-option">'+fileLink+'</span>' : '');
+  var primary = e.page ? externalLink(e.page, pageHtml || 'Open source webpage'+newTab) : (fileLink || externalLink(url, html));
+  return {primary: primary, more: (e.note ? '<span class="source-link-note">'+esc(e.note)+'</span>' : '') +
+    (e.page && fileLink ? '<span class="source-file-option">'+fileLink+'</span>' : '')};
+}
+function sourceLink(url, html){
+  var parts = sourceLinkParts(url, html);
+  return parts.primary + parts.more;
 }
 
 /* ─────────── plain-language labels ─────────── */
@@ -827,7 +835,7 @@ function copyText(text, okMsg, btn){
   }catch(_){ fallback(); }
 }
 
-window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
+window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, sourceLinkParts:sourceLinkParts, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
   taskLabel:taskLabel, depthLabel:depthLabel, discLabel:discLabel, lvlLabel:lvlLabel, modLabel:modLabel, familyLabel:familyLabel, num:num, labelList:labelList,
   cardHTML:cardHTML, detailHTML:detailHTML, openActivity:openActivity, openDialog:openDialog, closeDialog:closeDialog, wireDialog:wireDialog, resetDialogScroll:resetDialogScroll,
   Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, init:init, kickerOf:kickerOf};
