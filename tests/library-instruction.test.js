@@ -17,8 +17,11 @@ const GUIDE = 'https://lewisu.libguides.com/c.php?g=1501284&p=11333987';
         const dlg = p.locator('#instructionDialog');
         assert.ok(await dlg.evaluate(d => d.open && document.activeElement.id === 'instructionTitle'), file + ': opens with focus on its title');
         const text = (await dlg.locator('.dlg__body').textContent()).replace(/\s+/g, ' ');
-        for (const part of ['An Instruction Librarian can visit your class', 'How generative AI works', 'searching as strategic exploration', 'Please note:', 'argue for or against the technology'])
+        for (const part of ['An Instruction Librarian can visit your class', 'from the perspective of information', 'Please note:', 'does not set or recommend a course’s AI policy', 'argue for or against the technology', 'the Instruction Librarians will tailor the session to match the specifications.'])
           assert.ok(text.includes(part), file + ': text includes "' + part + '"');
+        // the text is the overview and the note, then the link to the guide page; the earlier session outline is gone
+        assert.equal(await dlg.locator('.dlg__body > p:not(.instruction__more)').count(), 2, file + ': two paragraphs of text');
+        assert.equal(await dlg.locator('.dlg__body ul').count(), 0, file + ': no list');
         const note = await dlg.locator('.instruction__note em').evaluate(e => getComputedStyle(e).fontStyle);
         assert.equal(note, 'italic');
         const link = dlg.locator('.instruction__more a');
