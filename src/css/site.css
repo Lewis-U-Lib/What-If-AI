@@ -173,10 +173,7 @@ img{max-width:100%;}
 /* Library instruction on AI: a short page of text in a narrower dialog. The note keeps the site's left-ruled
    callout so it stands apart from the overview without outweighing it. */
 @media(min-width:981px){.dlg.instruction{width:min(720px,calc((100vw - 40px) / 1.25));}}
-.instruction__body p,.instruction__body li{font-size:17px;line-height:1.6;}
-.instruction__body p{margin:0 0 14px;}
-.instruction__body ul{margin:0 0 14px;padding-left:22px;}
-.instruction__body li{margin:0 0 8px;}
+.instruction__body p{font-size:17px;line-height:1.6;margin:0 0 14px;}
 .instruction__note{margin:18px 0;}
 .instruction__more{margin:18px 0 0;}
 
