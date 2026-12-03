@@ -62,7 +62,7 @@ const policy = api.create(data);
     // the row's link is the verified webpage; the original file stays behind its notice, with the full citation
     assert.equal(await page.locator('#src-'+work.id+' .src__open a').first().getAttribute('href'), 'https://www.jmlr.org/papers/v23/21-0862.html');
     assert.ok((await page.locator('#src-'+work.id+' .src__panel [data-source-file]').getAttribute('href')).includes('source-file.html#'));
-    assert.equal(await page.locator('#src-'+work.id+' a[href*="21-0862.pdf"]').count(), 0);
+    assert.equal(await page.locator('#src-'+work.id+' a[href^="http"][href*="21-0862.pdf"]').count(), 0, 'no link goes straight to the file');
     const before = external.length;
     // Direct navigation also covers opening the notice through a context menu.
     const original = acts.find(a => a.url && a.url.endsWith('#page=14')).url;
