@@ -81,7 +81,7 @@ function recordHTML(a){
   row('Also required', L.pc[a.pc] || '');
   row('Data', S_.sensitive(a) ? 'Involves putting '+L.sen[a.sen]+' into '+S_.dataTool(a)+'.' : '');
   row('Course AI policy it assumes', policy ? policy.pill+' — '+policy.label : '');
-  row('A route without AI, for comparison', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
+  row(S_.routeLabel(a)+', for comparison', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
     a.op==='optional' ? 'The use-case idea as described is complete without an AI tool; the AI step it mentions is optional.' : 'The record describes no route without AI.');
   return '<details class="plan__record"><summary>What this use-case idea’s record says</summary><dl class="facts">'+rows.join('')+'</dl>'+
     '<p class="meta-line">Quoted from the record for reference. <a href="#" data-open="'+esc(a.id)+'">View the full details</a>.</p></details>';

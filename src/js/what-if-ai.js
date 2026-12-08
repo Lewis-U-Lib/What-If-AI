@@ -184,7 +184,7 @@ function firstSentence(t){ var m=/^[\s\S]*?[.!?](?=\s|$)/.exec(String(t||'').tri
 function viaRoute(a){ return !!(S.limits.noai && a.na && ['faculty_or_staff','optional','none'].indexOf(a.op)<0); }
 function matchCard(row){
   var notes=[];
-  if(viaRoute(row.activity)) notes.push('<strong>Qualifies through its route without AI:</strong> '+esc(firstSentence(row.activity.na)));
+  if(viaRoute(row.activity)) notes.push('<strong>'+S_.routeNote(row.activity)+':</strong> '+esc(firstSentence(row.activity.na)));
   if(row.unknown.length) notes.push('<strong>Check first:</strong> The record does not establish '+row.unknown.map(function(k){return esc(REQUIREMENT_LABELS[k]);}).join('; ')+'.');
   if(row.mismatch.length) notes.push('<strong>Different from your preferences:</strong> '+row.mismatch.map(function(k){return esc(PREFERENCE_LABELS[k]+' ('+preferenceLabel(k)+')');}).join('; ')+'.');
   if(row.compatible.length){
