@@ -19,7 +19,7 @@ SUPPORTED_CONTRACT = {2}
 PUBLIC_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "disc", "ac", "ar", "hm", "icap", "st", "sc",
               "sen", "dis", "eq", "pc", "cap", "pol", "f", "fld", "ft", "gate", "dl", "rf", "na", "pr", "ad", "pa",
               "srp", "miss", "risk", "tool", "evs", "cls", "cr", "cit", "lic", "licu", "lics", "licn", "url", "loc",
-              "attr", "chg", "rel", "var", "ev", "al", "gr", "use", "tier", "par", "dep", "chk", "op", "sa"}
+              "attr", "chg", "rel", "var", "ev", "al", "gr", "use", "tier", "par", "dep", "chk", "op", "sa", "nak"}
 REQUIRED_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "cap", "op"}
 PUBLIC_ACTS_TOP = {"acts", "families", "intake", "limits", "n", "origin", "pol", "pol_local", "stamp", "task_labels", "tiers", "operators"}
 PUBLIC_REGISTER = {"counts", "origin", "policy", "primo_base", "stamp", "types", "works", "tiers"}
@@ -101,6 +101,8 @@ def check(data_dir):
     for a in acts["acts"]:
         key = a["id"]
         if "na" in a and not isinstance(a["na"], str): errors.append(f"{key}: route without AI must be text")
+        if "nak" in a and (a["nak"] != "prepared" or not (isinstance(a.get("na"), str) and a["na"].strip())):
+            errors.append(f"{key}: a route labeled as using prepared AI material needs the route's text")
         if a["icap"] not in {"constructive", "interactive", "not_applicable", "requires_review"}:
             errors.append(f"{key}: engagement class is not supported by the Finder")
         if a["op"] not in operators: errors.append(f"{key}: unknown AI operator")

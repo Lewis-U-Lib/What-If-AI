@@ -158,7 +158,7 @@ function firstSentence(t){ var m=/^[\s\S]*?[.!?](?=\s|$)/.exec(String(t||'').tri
 function cardWithNote(a){
   var html = S_.cardHTML(a,{h:3});
   if(F.noai && a.na && ['faculty_or_staff','optional','none'].indexOf(a.op)<0)
-    html = html.replace('<div class="acard__foot','<div class="match-note"><p><strong>Qualifies through its route without AI:</strong> '+esc(firstSentence(a.na))+'</p></div><div class="acard__foot');
+    html = html.replace('<div class="acard__foot','<div class="match-note"><p><strong>'+S_.routeNote(a)+':</strong> '+esc(firstSentence(a.na))+'</p></div><div class="acard__foot');
   return html;
 }
 function resultsHTML(){

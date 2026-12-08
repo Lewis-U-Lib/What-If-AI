@@ -109,7 +109,7 @@ var L = {
      licensed. Absent means every work the use-case idea adapts or uses is openly licensed. */
   sa:    {not_open:'No clear open license', unmodified:'Use only as published', restricted:'Access or permission needed'},
   saLong:{not_open:'The source item it uses states no clear open license for the item itself. Use the item from its own page as published, and ask its owner before copying or adapting it.',
-          unmodified:'The source item it uses may be shared as published but not changed (a NoDerivatives license or a reproduce-only permission).',
+          unmodified:'The source item it uses is shared only as published and is not changed here: it carries a NoDerivatives license or a reproduce-only permission, or its published license statements differ and the stricter one is followed.',
           restricted:'Using the source item needs a purchase, membership, subscription, or permission before classroom use.'},
   move:  {produce_first:'Produce your own version first', verify:'Check against sources', critique:'Critique against a standard',
           revise:'Revise your own work', analyze_as_data:'Analyze the output as evidence', constrain:'Set limits, or decide not to use it'}
@@ -205,6 +205,14 @@ function usedItems(a){ return (a.rel||[]).filter(function(r){ return /^Used unmo
 function sourceAccess(a){ return a.sa && L.sa[a.sa] ? a.sa : ''; }
 /* where the data goes: an AI tool when someone operates one, otherwise the activity's other tools */
 function dataTool(a){ return a.op==='none' ? 'a third-party tool' : 'an AI tool'; }
+/* A stated route normally uses no AI at all. Where it only keeps students (or other participants) from operating
+   a tool, and relies on AI-generated material that is prepared or supplied beforehand, the record carries
+   nak:'prepared' and the route is named for what it is. The requirement it satisfies is the same either way:
+   "My students won't use an AI tool themselves". */
+function preparedRoute(a){ return a.nak==='prepared' && typeof a.na==='string' && !!a.na.trim(); }
+function routeWho(a){ return a.ac==='student' ? 'students' : 'participants'; }
+function routeLabel(a){ return preparedRoute(a) ? 'A route in which '+routeWho(a)+' do not operate an AI tool' : 'A route without AI'; }
+function routeNote(a){ return preparedRoute(a) ? 'Qualifies through a route in which '+routeWho(a)+' do not operate an AI tool' : 'Qualifies through its route without AI'; }
 
 /* ─────────── saved activities (this browser only) ─────────── */
 var KEY = 'lul-whatifai-saved-v1';
@@ -393,11 +401,13 @@ function detailHTML(a, opts){
 
   /* 5 · without AI */
   var na = '';
-  if(typeof a.na==='string' && a.na.trim()) na = p(a.na)+'<p class="meta-line">Check this route’s costs, materials, permissions, and disclosure requirements separately. The requirements recorded above describe the main design; they do not independently verify this alternative.</p>';
+  if(typeof a.na==='string' && a.na.trim()) na = p(a.na)+
+    (preparedRoute(a) ? '<p class="meta-line">AI-generated material can still be part of this route when someone prepares or supplies it beforehand.</p>' : '')+
+    '<p class="meta-line">Check this route’s costs, materials, permissions, and disclosure requirements separately. The requirements recorded above describe the main design; they do not independently verify this alternative.</p>';
   else if(a.op==='none') na = '<p>This use-case idea runs without any AI tool.</p>';
   else if(a.op==='optional') na = '<p>The use-case idea as described is complete without an AI tool; the AI step it mentions is optional.</p>';
   else if(!a.op && (a.cap||[]).indexOf('none_required')>=0) na = '<p>This use-case idea runs without any AI tool.</p>';
-  h += detailSection('A route without AI', na, opts);
+  h += detailSection(routeLabel(a), na, opts);
 
   /* 6 · adapting it */
   var ad = '';
@@ -838,5 +848,5 @@ function copyText(text, okMsg, btn){
 window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, sourceLinkParts:sourceLinkParts, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
   taskLabel:taskLabel, depthLabel:depthLabel, discLabel:discLabel, lvlLabel:lvlLabel, modLabel:modLabel, familyLabel:familyLabel, num:num, labelList:labelList,
   cardHTML:cardHTML, detailHTML:detailHTML, openActivity:openActivity, openDialog:openDialog, closeDialog:closeDialog, wireDialog:wireDialog, resetDialogScroll:resetDialogScroll,
-  Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, init:init, kickerOf:kickerOf};
+  Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, preparedRoute:preparedRoute, routeLabel:routeLabel, routeNote:routeNote, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, init:init, kickerOf:kickerOf};
 })();

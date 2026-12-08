@@ -1,7 +1,7 @@
 {
   "contract": 2,
-  "release": "6763aa04f749",
-  "built": "2026-12-01",
+  "release": "a6e688b24251",
+  "built": "2026-12-08",
   "source": {
     "repo": "Lewis-U-Lib/What-If-AI",
     "commit": "6b4194a1a4723bdaeece45324e542d2117b6ea0e",
@@ -13,12 +13,12 @@
   },
   "files": {
     "acts.json": {
-      "bytes": 5352700,
-      "sha256": "0cf1f95f9ef7a3cb18278c3f9d9b7e5f5b08e1a4789248c684d8ede871648fb2"
+      "bytes": 5375261,
+      "sha256": "41eba67270d86a56a791da06b7e476784c22d1ca3fb875850011e075b7b1a86e"
     },
     "register.json": {
-      "bytes": 592834,
-      "sha256": "dd4be93faef28935c992376face5ecc33f03dd1fbe9afe8cfd9aa703d21e46f3"
+      "bytes": 596093,
+      "sha256": "ae85ddab8953affd6a32dc50fd0ed497ef55b3ef08fc5d430f7a562e36413d11"
     },
     "guide.json": {
       "bytes": 8327,

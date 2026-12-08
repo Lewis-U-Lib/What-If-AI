@@ -70,7 +70,7 @@ function facets(a){
       [gateLabel, a.gate || ''],
       ['What the output is checked against', a.chk || '']]],
     ['A route without AI', [
-      ['', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
+      [S_.preparedRoute(a) ? S_.routeLabel(a) : '', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
         a.op==='optional' ? 'The use-case idea as described is complete without an AI tool; the AI step it mentions is optional.' : 'The record describes no route without AI.']]]
   ];
 }

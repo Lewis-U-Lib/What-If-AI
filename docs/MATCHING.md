@@ -97,7 +97,12 @@ The Register's **Students use no AI tool** requirement applies the same rule
 (`noToolForStudents` in `shared.js`). When the limit is on and a card qualifies only through
 its route without AI (students operate the tool in the main design, or the record does not
 say who does), the card says “Qualifies through its route without AI” with the route's first
-sentence. Every card shows **Who uses AI**. `tests/data-integration.test.js` checks the rule's
+sentence. A few routes keep students from operating a tool but still rely on AI-generated
+material that the instructor prepares or that is supplied beforehand. Those records carry
+`nak: "prepared"`; the rule's result is unchanged, and the card heading and note name the route
+for what it is (“A route in which students do not operate an AI tool”; “participants” where the
+idea is not a student activity). `tools/check_release.py` requires route text wherever the label
+is set. Every card shows **Who uses AI**. `tests/data-integration.test.js` checks the rule's
 result for every published activity against the reviewed values.
 
 Since the October 13 corrections, every idea in which students operate a tool records what goes into it (`sen` is never `none` when `op` is `students`; `tools/check_release.py` enforces this), and the matcher also excludes `op: students` for this limit. Where students operate a free-tier tool and nothing establishes whether an account is needed, `pc` is `not_specified`, so the account, equipment, and approval limits show such ideas under "Check requirements" rather than as confirmed. The Register's **Nothing anyone has to pay for** and **Nothing students wrote goes into a tool** filters use the same requirement rules as What If AI, and its cards show the route note when **Students use no AI tool** admits an idea through its route without AI.

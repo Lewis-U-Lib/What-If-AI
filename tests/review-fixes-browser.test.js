@@ -97,7 +97,7 @@ async function tick(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
   const shownCards=await p.locator('#plan [data-card]').evaluateAll(cs=>cs.map(c=>[c.getAttribute('data-card'),c.textContent]));
   assert.ok(shownCards.length>1);
   for(const [id,t] of shownCards){const a=BY.get(id),viaRoute=!!a.na&&!['faculty_or_staff','optional','none'].includes(a.op);
-    assert.equal(t.includes('Qualifies through its route without AI'),viaRoute,id+': the route note appears exactly when the route is what qualifies');}
+    assert.equal(t.includes('Qualifies through its route without AI')||t.includes('Qualifies through a route in which'),viaRoute,id+': the route note appears exactly when the route is what qualifies');}
   await p.evaluate(()=>{location.hash='#q=limits&a=focus:teaching';});
   await p.waitForFunction(()=>!!document.querySelector('#wizard .noai'));
   const limitText=await p.textContent('#wizard');
