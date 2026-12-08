@@ -37,6 +37,11 @@ CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 PH = re.compile(r"\{\{(\w+)(?::([\w./-]+))?\}\}")
 
 
+# What a page needs from each record before the whole collection has arrived: the fields the matching rules read
+# (src/js/matching.js), and the identifiers and aliases the saved list is normalized against (src/js/shared.js).
+INDEX_FIELDS = ("id", "al", "focus", "task", "depth", "lvl", "mod", "disc", "icap", "op", "na", "sen", "eq", "pc", "dis", "sa", "tier", "use")
+
+
 def h8(b):
     return hashlib.sha256(b).hexdigest()[:10]
 
@@ -122,6 +127,12 @@ def build(out):
         site.emit(f"js/{name}.js", body.encode("utf-8"), "assets/js")
     for name in ("acts", "register", "guide"):
         site.emit(f"data/{name}.json", public_data[f"{name}.json"], "data")
+    # An early index of the collection: every section of acts.json, with each record cut down to the fields the
+    # questions and the saved list need before any card is drawn (INDEX_FIELDS). A page that lists "acts" under
+    # "early" in site.json starts from this file while the whole collection downloads (src/js/boot.js).
+    acts_all = json.loads(public_data["acts.json"])
+    acts_index = dict(acts_all, acts=[{k: a[k] for k in INDEX_FIELDS if k in a} for a in acts_all["acts"]])
+    site.emit("data/acts-index.json", (json.dumps(acts_index, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"), "data")
     site.emit("data/source-links.json", source_links, "data")
     base_url = CFG["base_url"]
     base_path = "/" + base_url.split("://", 1)[1].split("/", 1)[1] if base_url.count("/") > 3 else "/"
@@ -158,8 +169,14 @@ def build(out):
         styles = []
         for f in ("barlow-400-latin.woff2", "barlow-condensed-700-latin.woff2"):
             styles.append(f'<link rel="preload" href="{a("fonts/" + f)}" as="font" type="font/woff2" crossorigin/>')
+        early = [d for d in page.get("early", []) if d in page.get("data", [])]
         for d in page.get("data", []):
-            styles.append(f'<link rel="preload" href="{a("data/" + d + ".json")}" as="fetch" crossorigin/>')
+            # a data set with an early index: the index is what the page waits for; boot.js requests the whole file after it
+            styles.append(f'<link rel="preload" href="{a("data/" + d + ("-index" if d in early else "") + ".json")}" as="fetch" crossorigin/>')
+        if early:
+            # these scripts run as soon as the index arrives, so they are fetched alongside it rather than after it
+            for sname in page.get("scripts", []):
+                styles.append(f'<link rel="preload" href="{a("js/" + sname + ".js")}" as="script"/>')
         # These tiny images also appear in print copies assembled immediately before printing.
         if "core" in page.get("scripts", []):
             for badge in ("by", "by-sa", "by-nd", "by-nc", "by-nc-sa", "by-nc-nd", "zero"):
@@ -172,6 +189,7 @@ def build(out):
                    "licenseBadges": {key: a("img/cc-" + key + ".png") for key in
                                      ("by", "by-sa", "by-nd", "by-nc", "by-nc-sa", "by-nc-nd", "zero")},
                    "data": {d: a("data/" + d + ".json") for d in page.get("data", [])},
+                   **({"early": {d: a("data/" + d + "-index.json") for d in early}} if early else {}),
                    "scripts": [a("js/" + s + ".js") for s in page["scripts"]]}
             scripts = ('<script id="site-manifest" type="application/json">' + json.dumps(man, separators=(",", ":")) + "</script>\n"
                        f'<script src="{a("js/boot.js")}" defer></script>')

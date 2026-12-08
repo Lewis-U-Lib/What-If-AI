@@ -18,6 +18,7 @@ Both tools read the same public collection. GitHub Actions builds and tests the 
 `src/pages/` supplies the landing page, Finder, Register, and 404 page. `src/partials/` supplies shared footers, dialogs, and walkthroughs. CSS and JavaScript bundles are listed in `site.json`.
 
 - `src/js/boot.js` loads each page's manifest, data, and scripts, with visible loading and failure states.
+- What If AI starts from an early index. `tools/build.py` writes `data/acts-index.<hash>.json` from the collection: every section of `acts.json`, with each record cut down to the fields the matching rules and the saved list read (`INDEX_FIELDS`). The page lists `"early": ["acts"]` in `site.json`, so `boot.js` fetches the index, runs the scripts, and marks the page `html[data-interactive]`; the questions are usable at that point. The whole collection is requested after the index, at low priority. When it arrives, each full record is copied into the record object already in use, `SITE.collectionReady()` runs anything queued with `SITE.whenReady()` (results, a linked use-case idea, the saved list), and the page is marked `html[data-ready]`. The Register lists no early file and loads as before. `tests/early-questions.test.js` holds the whole file back to check each of these.
 - `src/js/matching.js` implements the [matching contract](MATCHING.md).
 - `src/js/shared.js` renders use-case ideas, sources, saved selections, and print output.
 - `src/js/what-if-ai.js` manages the Finder questions, results, and browser history.

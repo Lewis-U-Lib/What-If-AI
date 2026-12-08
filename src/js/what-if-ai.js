@@ -314,9 +314,18 @@ function advance(dir){
   do { i += dir; } while(i >= 0 && i < STEPS.length && isSkipped(i));
   if(i >= 0) step = Math.min(i, STEPS.length);
 }
+/* The questions need only the early index of the collection; the results need every record's text. Asked for before
+   the whole collection has arrived, the results area says so, and it is drawn the moment the collection is ready. */
+function drawPlanWaiting(focusTitle){
+  document.getElementById('plan').innerHTML='<div class="rhead"><div class="kicker">Your results</div>'+
+    '<h2 id="rTitle" tabindex="-1">Loading the use-case ideas…</h2>'+
+    '<p class="rlead" role="status">Your answers are kept. The use-case ideas that match them will appear here as soon as the collection has finished loading.</p>'+
+    answersHTML()+'<div class="ractions no-print"><button type="button" class="btn" id="redo">Change my answers</button></div></div>';
+  if(focusTitle){ var t=document.getElementById('rTitle'); if(t) t.focus(); }
+}
 function show(focus){
   var w=document.getElementById('wizard'), pl=document.getElementById('plan');
-  if(step>=STEPS.length){ w.hidden=true; pl.hidden=false; drawPlan(focus); }
+  if(step>=STEPS.length){ w.hidden=true; pl.hidden=false; if(S_.isReady()) drawPlan(focus); else drawPlanWaiting(focus); }
   else { w.hidden=false; pl.hidden=true; drawWizard(focus); }
   drawRail();
 }
@@ -419,6 +428,13 @@ function route(first){
   if(hsh === routed) return;
   var m;
   if((m=/^#act=([^&]+)/.exec(hsh))){
+    /* A use-case idea's text arrives with the whole collection. Until then the questions are shown and usable,
+       and the link is followed as soon as the collection is ready, unless the reader has moved on by then. */
+    if(!S_.isReady()){
+      if(first) show(false);
+      S_.whenReady(function(){ if((location.hash||'')===hsh) route(first); });
+      return;
+    }
     /* An activity entry made on this page remembers the view underneath (history.state.base). Arriving
        at it by load, by Back from another page, or by Forward restores that link, so the next Back or
        close returns to the view as it was. The view is redrawn only when the page shows something else. */
@@ -519,5 +535,16 @@ document.getElementById('actDialog').addEventListener('close', function(){
   else { actBase = null; record(false); }
 });
 
+/* Results asked for before the whole collection arrived are drawn when it does. If focus was anywhere in the results
+   area it moves to the new heading, which names what was found; otherwise the heading is announced without moving focus. */
+S_.whenReady(function(){
+  NO_TOOL = A.filter(function(a){ return a.op==='none'; }).length;
+  var pl=document.getElementById('plan');
+  if(step>=STEPS.length && pl && !pl.hidden){
+    var a=document.activeElement, inside=!!(a && pl.contains(a));
+    drawPlan(inside);
+    if(!inside){ var t=document.getElementById('rTitle'); if(t) S_.announce(t.textContent+'.'); }
+  }
+});
 route(true);
 })();
