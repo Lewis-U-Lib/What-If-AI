@@ -11,6 +11,22 @@ var D = window.SITE_DATA.acts;   /* fetched by boot.js from data/acts.<hash>.jso
 var A = D.acts, IN = D.intake, TOOL_LICENSE = window.TOOL_LICENSE;
 var BYID = {}, ALIAS = {};
 A.forEach(function(a){ BYID[a.id] = a; (a.al||[]).forEach(function(x){ if(!ALIAS[x]) ALIAS[x] = a.id; }); });
+/* What If AI can start from an early index of the collection (boot.js sets window.SITE_PARTIAL): each record then
+   holds only the fields the questions and the saved list need, until the whole file has been copied into the same
+   record objects and boot.js calls collectionReady(). Anything that shows a record's own text waits through whenReady(). */
+var READY = !window.SITE_PARTIAL, waiting = [];
+function isReady(){ return READY; }
+function whenReady(fn){ if(READY) fn(); else waiting.push(fn); }
+function collectionReady(){
+  if(READY) return;
+  /* the list now holds exactly the whole collection's records (boot.js); the lookups follow it */
+  Object.keys(BYID).forEach(function(k){ delete BYID[k]; });
+  Object.keys(ALIAS).forEach(function(k){ delete ALIAS[k]; });
+  A.forEach(function(a){ BYID[a.id] = a; (a.al||[]).forEach(function(x){ if(!ALIAS[x]) ALIAS[x] = a.id; }); });
+  READY = true;
+  var run = waiting; waiting = [];
+  run.forEach(function(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } });
+}
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -538,6 +554,7 @@ var CTX = {page:'finder'};
 function TOOLS(){ return window.SITE_TOOLS || null; }
 function openActivity(id, opener){
   var a = BYID[id] || BYID[ALIAS[id]]; if(!a) return false;
+  if(!READY){ whenReady(function(){ openActivity(id, opener); }); return true; }      /* its text has not arrived yet */
   var dlg = document.getElementById('actDialog'); if(!dlg) return false;
   dlg.querySelector('[data-dlg-kicker]').textContent = kickerOf(a);
   dlg.querySelector('[data-dlg-title]').textContent = a.t;
@@ -569,12 +586,20 @@ function syncStorageUI(){
   [].forEach.call(document.querySelectorAll('[data-storage-warning]'),function(el){el.hidden=Saved.isPersistent();});
 }
 function savedMeta(a){ return [kickerOf(a), L.actor[a.ac]||'', depthLabel(a.depth)].filter(Boolean).join(' · '); }
+var savedWaiting = false;
 function renderSaved(){
   var box = document.getElementById('savedBody'); if(!box) return;
   var ids = Saved.ids();
   var head = document.getElementById('savedTitle');
   if(head) head.textContent = 'Saved use-case ideas' + (ids.length ? ' ('+num(ids.length)+')' : '');
   var foot = document.getElementById('savedFoot');
+  if(!READY && ids.length){
+    /* titles and details arrive with the whole collection; the list is drawn as soon as they do */
+    box.innerHTML = '<p class="boot-msg" role="status">Loading your saved use-case ideas…</p>';
+    if(foot) foot.hidden = true;
+    if(!savedWaiting){ savedWaiting = true; whenReady(function(){ savedWaiting = false; var dr = document.getElementById('savedDrawer'); if(dr && dr.open) renderSaved(); }); }
+    return;
+  }
   if(!ids.length){
     box.innerHTML = storageNotice(true)+'<div class="saved-empty"><p><strong>No saved use-case ideas yet.</strong></p>'+
       '<p>Use the Save button on any use-case idea to keep it here while you browse. You can then review your selection, compare two or three, and print it or save it as a PDF.</p></div>'+
@@ -845,7 +870,7 @@ function copyText(text, okMsg, btn){
   }catch(_){ fallback(); }
 }
 
-window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, sourceLinkParts:sourceLinkParts, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
+window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, isReady:isReady, whenReady:whenReady, collectionReady:collectionReady, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, sourceLinkParts:sourceLinkParts, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
   taskLabel:taskLabel, depthLabel:depthLabel, discLabel:discLabel, lvlLabel:lvlLabel, modLabel:modLabel, familyLabel:familyLabel, num:num, labelList:labelList,
   cardHTML:cardHTML, detailHTML:detailHTML, openActivity:openActivity, openDialog:openDialog, closeDialog:closeDialog, wireDialog:wireDialog, resetDialogScroll:resetDialogScroll,
   Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, preparedRoute:preparedRoute, routeLabel:routeLabel, routeNote:routeNote, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, init:init, kickerOf:kickerOf};

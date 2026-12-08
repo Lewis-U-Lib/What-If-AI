@@ -26,7 +26,7 @@
   {"src": "index.html", "out": "index.html", "css": ["base", "theme"]},
   {"src": "what-if-ai.html", "out": "what-if-ai.html", "css": ["base", "what-if-ai", "theme"],
    "companion": {"href": "register.html", "label": "The Register", "icon": "i-crt"},
-   "data": ["acts", "guide", "source-links"], "scripts": ["core", "what-if-ai", "engines"]},
+   "data": ["acts", "guide", "source-links"], "early": ["acts"], "scripts": ["core", "what-if-ai", "engines"]},
   {"src": "register.html", "out": "register.html", "css": ["base", "register", "theme", "register-types"],
    "companion": {"href": "what-if-ai.html", "label": "What If AI", "icon": "i-bulb"},
    "data": ["acts", "register", "guide", "source-links"], "scripts": ["core", "register", "engines"]},
