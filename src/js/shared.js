@@ -109,7 +109,7 @@ var L = {
      licensed. Absent means every work the use-case idea adapts or uses is openly licensed. */
   sa:    {not_open:'No clear open license', unmodified:'Use only as published', restricted:'Access or permission needed'},
   saLong:{not_open:'The source item it uses states no clear open license for the item itself. Use the item from its own page as published, and ask its owner before copying or adapting it.',
-          unmodified:'The source item it uses may be shared as published but not changed (a NoDerivatives license or a reproduce-only permission).',
+          unmodified:'The source item it uses is shared only as published and is not changed here: it carries a NoDerivatives license or a reproduce-only permission, or its published license statements differ and the stricter one is followed.',
           restricted:'Using the source item needs a purchase, membership, subscription, or permission before classroom use.'},
   move:  {produce_first:'Produce your own version first', verify:'Check against sources', critique:'Critique against a standard',
           revise:'Revise your own work', analyze_as_data:'Analyze the output as evidence', constrain:'Set limits, or decide not to use it'}
