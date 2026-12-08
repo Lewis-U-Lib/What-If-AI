@@ -1,5 +1,6 @@
 /* Regression checks for the December 8 audit corrections: full Register citations, the December 2
-   source notes, license statements for the later TextGenEd releases, and routes named for who uses AI.
+   source notes, license statements for the later TextGenEd releases, routes named for who uses AI,
+   the ACRL Framework's 2026 revision, and the note on unrecorded requirements.
    External tracking/chat are intercepted; nothing is submitted. */
 const assert=require('assert/strict'),path=require('path');
 const engines=require('playwright'),{createContext}=require('./browser'),{start}=require('./serve');
@@ -51,6 +52,26 @@ const logs=BY.get('CAN-W-human-006');
 assert.ok(logs.op==='students'&&!logs.cap.includes('none_required')&&M.requirement(logs,'noai')==='excluded','a study of students’ own chat logs is not labeled as no one using AI');
 assert.equal(reg.types.no_ai.n,D.acts.filter(a=>M.requirement(a,'noai')==='confirmed').length);
 pass('who uses AI: four routes labeled as relying on prepared AI material, three report-style routes rewritten, two ideas no longer qualify');
+
+/* ── the ACRL Framework: the edition the link serves, the frame each idea names, and narrower wording ── */
+const acrl=W.get('CSR-0515'),ANCHOR={'Authority Is Constructed and Contextual':'authority','Information Has Value':'value','Research as Inquiry':'inquiry',
+  'Scholarship as Conversation':'conversation','Searching as Strategic Exploration':'exploration','Information Creation as a Process':'process'};
+assert.match(acrl.cit,/\(2026\)\. Framework for information literacy for higher education\..*\(Original work adopted 2016; revisions approved September 2, 2026\)$/);
+assert.equal(acrl.y,'2026');assert.equal(acrl.sk,acrl.cit.toLowerCase());
+assert.match(acrl.lic,/Attribution-NonCommercial-ShareAlike 4\.0.*CC BY-NC-ND 4\.0.*links to the item and does not adapt it/);
+assert.equal(acrl.acts.length,15);
+for(const a of D.acts)assert.ok(!/\(2016\)\. Framework for information literacy/.test(a.cit||''),a.id+': cites the edition now published');
+for(const id of acrl.acts){
+  const a=BY.get(id),loc=a.rel.find(r=>r[0]==='CSR-0515')[3],frame=Object.keys(ANCHOR).filter(k=>loc.includes(k));
+  assert.ok(a.cit.includes(acrl.cit),id+': the card and The Register give the same citation');
+  assert.equal(a.url,'https://www.ala.org/acrl/standards/ilframework#'+(frame.length===1?ANCHOR[frame[0]]:'frames'),id+': the source link opens the frame the idea names');
+  assert.equal(a.sa,'unmodified',id);
+}
+assert.match(BY.get('WIA-S-LIB-C-01').sum,/is the Library’s application of the frame/);
+assert.match(BY.get('WIA-S-LIB-C-01').chk,/the frame’s knowledge practice on information privilege/);
+assert.match(BY.get('WIA-S-LIB-C-21').sum,/You draw the criteria from the frame/);
+assert.ok(!/older competencies/.test(BY.get('WIA-S-LIB-C-17').sum)&&!/account of authority indicators/.test(BY.get('WIA-S-LIB-C-41').sum));
+pass('ACRL Framework: 2026 revision cited in The Register and on 15 cards, each linked to its frame; four descriptions narrowed');
 
 (async()=>{
   const server=await start({dir:SITE}),browser=await engines.chromium.launch();
@@ -112,6 +133,21 @@ pass('who uses AI: four routes labeled as relying on prepared AI material, three
     await go('register.html','#src=SRC-0175');
     assert.match(await p.locator('#main').innerText(),/requires a free Digital Inquiry Group account/);
     pass('The Register shows the full citation and the registration note');
+
+    /* a card does not attribute a NoDerivatives license to an item whose own page states another license */
+    await go('what-if-ai.html','#act=WIA-S-LIB-C-01');await p.waitForSelector('#actDialog[open]');
+    const before=await p.locator('#actDialog .use-case-accordion').filter({hasText:'Before you use it'}).first().evaluate(d=>{d.open=true;return d.textContent;});
+    assert.ok(before.includes('Source item: use only as published.')&&before.includes('or its published license statements differ and the stricter one is followed')&&!before.includes('may be shared as published but not changed'),before);
+    assert.equal(await p.locator('#actDialog a[href="https://www.ala.org/acrl/standards/ilframework#value"]').count(),1,'the primary source link opens the frame');
+    await go('register.html','#src=CSR-0515');
+    const entry=await p.locator('#main').innerText();
+    assert.ok(/revisions approved September 2, 2026/.test(entry)&&/links to the item and does not adapt it/.test(entry),'The Register entry gives the revision and both license statements');
+    pass('ACRL Framework: the card states why the item is used only as published; The Register entry gives the revision and both license statements');
+
+    /* the limits question says what to expect from the requirement limits */
+    await go('what-if-ai.html','#q=limits&a=focus:teaching');await p.waitForSelector('#wizard .qnote');
+    assert.match(await p.locator('#wizard').innerText(),/Many records do not state cost, account, or disclosure requirements, so those limits place many use-case ideas in that group\./);
+    pass('What If AI: the limits question says that unrecorded requirements move ideas to “Check requirements before considering”');
 
     assert.deepEqual(errors,[]);
   }finally{await browser.close();await server.close();}

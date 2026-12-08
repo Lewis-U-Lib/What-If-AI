@@ -139,7 +139,7 @@ function drawWizard(focusTitle){
   if(st.key==='limits'){
     h += '<fieldset class="opts"><legend class="sr-only">'+esc(st.q)+'</legend><div class="optgrid">';
     h += LIM.map(function(l){ return optionHTML('q-limits', l[0], l[1]+(l[2]?' — '+l[2]:''), !!S.limits[l[0]], 'checkbox'); }).join('');
-    h += '</div></fieldset><p class="qnote">When a requirement is not established, the use-case idea appears separately under “Check requirements before considering,” with what you need to confirm.</p>';
+    h += '</div></fieldset><p class="qnote">When a requirement is not established, the use-case idea appears separately under “Check requirements before considering,” with what you need to confirm. Many records do not state cost, account, or disclosure requirements, so those limits place many use-case ideas in that group.</p>';
     h += '<p class="note noai"><strong>On the first option.</strong> It keeps use-case ideas in which students do not have to operate an AI tool: the instructor uses one beforehand and students work with what it produced, the use-case idea examines AI without any tool, the AI step is optional, or the record describes a route with no AI. When a use-case idea qualifies through that route, its card says so.</p>';
   } else {
     h += group(st.key, st.q, opts(st.key), st.two, true);
