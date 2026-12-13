@@ -161,7 +161,6 @@ document.querySelectorAll('.flip').forEach(function(f){
       fabScrim  = document.getElementById('fabScrim'),
       fabAskUs  = document.getElementById('fabAskUs'),
       chatModal = document.getElementById('chatModal'),
-      chatFrame = document.getElementById('chatFrame'),
       chatClose = document.getElementById('chatModalClose');
   if(!fabWrap || !fabToggle) return;
 
@@ -175,7 +174,7 @@ document.querySelectorAll('.flip').forEach(function(f){
      is inert, Tab stays inside, and closing it returns focus to the menu button that opened it. */
   var chatOpener = null, madeInert = [];
   function chatFocusables(){
-    return [].filter.call(chatModal.querySelectorAll('a[href],button,iframe,[tabindex]:not([tabindex="-1"])'),
+    return [].filter.call(chatModal.querySelectorAll('a[href],button,[tabindex]:not([tabindex="-1"])'),
       function(el){ return !el.disabled && el.getClientRects().length; });
   }
   function setBackgroundInert(on){
@@ -188,26 +187,20 @@ document.querySelectorAll('.flip').forEach(function(f){
       madeInert.forEach(function(el){ el.removeAttribute('inert'); }); madeInert = [];
     }
   }
-  /* the iframe stays unloaded until first open — keeps initial paint fast */
   function openChat(){
     fabClose();
-    if(chatFrame && !chatFrame.getAttribute('src')){
-      chatFrame.setAttribute('src', chatFrame.getAttribute('data-src'));
-    }
     if(chatModal && !chatModal.classList.contains('open')){
       chatOpener = fabToggle;
       chatModal.classList.add('open');
-      chatModal.setAttribute('aria-hidden','false');
       document.body.classList.add('chat-open');
       setBackgroundInert(true);
-      var title = document.getElementById('chatModalTitle');
-      if(title){ title.setAttribute('tabindex','-1'); title.focus({preventScroll:true}); }
+      document.getElementById('chatDialog').scrollTop = 0;
+      document.getElementById('chatModalTitle').focus({preventScroll:true});
     }
   }
   function closeChat(){
     if(chatModal && chatModal.classList.contains('open')){
       chatModal.classList.remove('open');
-      chatModal.setAttribute('aria-hidden','true');
       document.body.classList.remove('chat-open');
       setBackgroundInert(false);
       var back = chatOpener; chatOpener = null;

@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUPPORTED_CONTRACT = {2}
 PUBLIC_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "disc", "ac", "ar", "hm", "icap", "st", "sc",
-              "sen", "dis", "eq", "pc", "cap", "pol", "f", "fld", "ft", "gate", "dl", "rf", "na", "pr", "ad", "pa",
+              "sen", "dis", "eq", "pc", "cap", "pol", "f", "fld", "ft", "gate", "dl", "rf", "na", "pr", "instructions", "prior_line", "ad", "pa",
               "srp", "miss", "risk", "tool", "evs", "cls", "cr", "cit", "lic", "licu", "lics", "licn", "url", "loc",
               "attr", "chg", "rel", "var", "ev", "al", "gr", "use", "tier", "par", "dep", "chk", "op", "sa", "nak"}
 REQUIRED_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "cap", "op"}
@@ -100,6 +100,11 @@ def check(data_dir):
     operators = {o[0] for o in acts["operators"]}
     for a in acts["acts"]:
         key = a["id"]
+        if "instructions" in a and (not isinstance(a["instructions"], str) or not a["instructions"].strip() or a.get("pr")):
+            errors.append(f"{key}: distinguish participant directions from a supplied prompt")
+        prior = any(r[0] == "CSR-0513" for r in a.get("rel", []))
+        if prior != ("prior_line" in a) or (prior and (type(a["prior_line"]) is not int or a["prior_line"] < 1)):
+            errors.append(f"{key}: earlier ideas need a positive line number for the pinned edition")
         if "na" in a and not isinstance(a["na"], str): errors.append(f"{key}: route without AI must be text")
         if "nak" in a and (a["nak"] != "prepared" or not (isinstance(a.get("na"), str) and a["na"].strip())):
             errors.append(f"{key}: a route labeled as using prepared AI material needs the route's text")
@@ -126,6 +131,9 @@ def check(data_dir):
             elif relation.startswith("Adapted from") and any(s in works[source]["lic"] for s in ("ND", "NoDeriv")):
                 errors.append(f"{key}: adaptation conflicts with source terms: {source}")
     for w in reg["works"]:
+        date = re.search(r"\(((?:19|20)\d{2}|n\.d\.)", w["cit"])
+        if date and date[1] != str(w["y"] or "n.d.")[:4]:
+            errors.append(f"{w['id']}: catalog year and citation date disagree")
         if not w["acts"]: errors.append(f"{w['id']}: source has no related ideas")
         if any(i in records and not any(r[0] == w["id"] for r in records[i].get("rel", [])) for i in w["acts"]):
             errors.append(f"{w['id']}: source backlink has no corresponding relationship")

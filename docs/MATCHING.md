@@ -76,11 +76,11 @@ requirements before considering” group. Its card names each requirement to che
 | No formal disclosure | `none_required`, `informal_acknowledgement`, `documented_log`, `anonymity_by_design` | `formal_statement` | Missing, unspecified, or unrecognized disclosure |
 | No approval | `pc: none`, except unverified instructor preparation below | `institutional_approval_required` | Every other prerequisite category; unverified instructor preparation |
 
-The 46 records combining `no_tool_needed` and `faculty_or_staff` do not establish the
-instructor's tool cost, account, or approval requirements. These three requirements stay
-unknown (unless explicitly excluded) pending source and local-access review. Both tools
-use the same no-payment rule. Their labels distinguish student participation from
-instructor preparation; institutional access still needs local confirmation.
+In 50 records, `no_tool_needed` describes student participation while
+`faculty_or_staff` identifies who prepares the material with AI. The matcher treats
+the instructor's cost, account, and approval requirements as unknown unless a recorded
+conflict excludes the idea. Both tools use the same no-payment rule. Instructors still
+need to check local access.
 
 `sa` (source access) is recorded on synthesis records that use a source
 item, as published and by link, that is not openly licensed. Only `restricted` (the item needs a
@@ -92,7 +92,7 @@ The Register's **Nothing anyone has to pay for** requirement applies the same te
 `op` (who operates an AI tool) is recorded on every public idea.
 The `noai` limit reads “My students won’t use an
 AI tool themselves”, so an activity in which only the instructor prepares AI output is a
-confirmed fit. A record that does not say whether students operate the tool is never one.
+confirmed fit. When both the operator and the alternative route are unspecified, the result is unknown.
 The Register's **Students use no AI tool** requirement applies the same rule
 (`noToolForStudents` in `shared.js`). When the limit is on and a card qualifies only through
 its route without AI (students operate the tool in the main design, or the record does not
@@ -133,8 +133,8 @@ where the original wizard skipped its sole option, and applies no hard limits. I
 a regression grid, not a measurement of visitor behavior or faculty relevance.
 
 `tests/data-integration.test.js` also validates every public matching label, source link,
-and catalog count, and tests every supported task/level/setting combination for all 1,033
-public ideas: 8,072 combinations. Two reviewed
+and catalog count. It tests all 8,825 supported task, level, and setting combinations
+across the 1,137 public ideas. Two reviewed
 workflows, CAN-L-038 and CAN-L-039, require a paid tier: they display that cost
 and are excluded from every result group when the no-payment limit is selected.
 `tests/integration-browser.test.js` follows selected catalog and synthesis/remix examples through

@@ -27,8 +27,10 @@ const STATES = [
   ['finder, saved drawer', 'what-if-ai.html#a=focus:teaching;task:feedback', async p => {
     const s = await p.$$('#plan button[data-save]'); await s[0].click(); await p.click('.topbar [data-open-saved]'); }],
   ['finder, help menu', 'what-if-ai.html', async p => { await p.focus('#fabToggle'); await p.keyboard.press('Enter'); }],   // opened from the keyboard, as it is Tabbed through
+  ['finder, Ask Us', 'what-if-ai.html', async p => { await p.click('#fabToggle'); await p.click('#fabAskUs'); }],
   ['finder, walkthrough', 'what-if-ai.html#tour', async p => {}],
   ['register, activities', 'register.html#activities', async p => {}],
+  ['register, Ask Us', 'register.html#activities', async p => { await p.click('#fabToggle'); await p.click('#fabAskUs'); }],
   ['register, activity dialog', 'register.html#act=CAN-G-GAP-004', async p => {}],
   ['register, policies', 'register.html#policies', async p => {}],
   ['register, AI types', 'register.html#ai-types', async p => {}],
@@ -53,7 +55,7 @@ async function open(ctx, file, act) {
 
 /* text cut off by its own box: an element that holds text directly, clips its overflow, and has more than it shows */
 const CLIPPED = () => {
-  const top = document.querySelector('dialog[open]'), out = [];
+  const top = document.querySelector('dialog[open], #chatModal.open .chat-modal'), out = [];
   for (const el of (top || document.body).querySelectorAll('*')) {
     if (![...el.childNodes].some(n => n.nodeType === 3 && /\S/.test(n.nodeValue))) continue;
     if (el.closest('.sr-only, [hidden], [aria-hidden="true"]')) continue;
@@ -66,7 +68,7 @@ const CLIPPED = () => {
   return out;
 };
 const WIDE = () => {
-  const top = document.querySelector('dialog[open]');
+  const top = document.querySelector('dialog[open], #chatModal.open .chat-modal');
   const d = top ? top.getBoundingClientRect() : null;
   return { page: document.documentElement.scrollWidth - innerWidth, dialog: d ? Math.round(Math.max(d.right - innerWidth, -d.left)) : 0,
     inner: top ? Math.max(0, ...[top, ...top.querySelectorAll('.dlg__body')].map(n => n.scrollWidth - n.clientWidth)) : 0 };
@@ -99,7 +101,7 @@ const WIDE = () => {
       clipped.forEach(c => fails.push(`${zoom} ${name}: text cut off: ${c.key}`));
 
       /* Tab through the state: nothing that takes focus may be wholly covered */
-      if (/first question|results|activities|help menu|landing/.test(name)) {
+      if (/first question|results|activities|help menu|Ask Us|landing/.test(name)) {
         const seen = new Set();
         for (let k = 0; k < 30; k++) {
           await page.keyboard.press('Tab'); await page.waitForTimeout(40);

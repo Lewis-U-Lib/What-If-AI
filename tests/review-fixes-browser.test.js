@@ -189,33 +189,33 @@ async function tick(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
   assert.ok(styl.includes('into a third-party tool')&&!styl.includes('into an AI tool'),'no-operator warning names a third-party tool');
   pass('WIA-19 and D-13: no-tool activities and no-operator data warnings describe what happens');
 
-  // WIA-10: Ask Us is a modal dialog for keyboard users.
+  // WIA-10: check the actual sequence, not just whether focus is somewhere inside.
   for(const page of ['what-if-ai.html','register.html']){
     await go(page,'');
-    await p.locator('#fabToggle').focus();await p.keyboard.press('Enter');
-    await p.locator('#fabAskUs').focus();await p.keyboard.press('Enter');
-    const inChat=()=>p.waitForFunction(()=>document.getElementById('chatModal').contains(document.activeElement),null,{timeout:5000});
-    await inChat();
+    const focused=selector=>p.waitForFunction(sel=>document.activeElement.matches(sel),selector,{timeout:3000})
+      .catch(()=>assert.fail(page+': expected keyboard focus on '+selector));
+    const openHelp=async()=>{
+      await p.locator('#fabToggle').focus();await p.keyboard.press('Enter');
+      await p.locator('#fabAskUs').focus();await p.keyboard.press('Enter');
+      await focused('#chatModalTitle');
+    };
+    await openHelp();
     assert.ok(await p.evaluate(()=>!!document.querySelector('main').closest('[inert]')&&!!document.querySelector('.site-foot').closest('[inert]')&&!document.getElementById('chatModal').closest('[inert]')),page+': the page behind is inert');
-    // Tab and Shift+Tab move among the modal's own controls; the chat widget is an iframe, and focus
-    // that enters it is still inside the modal. Each press is given time to settle before it is checked.
-    for(let i=0;i<20;i++){await p.keyboard.press('Tab');await tick(p);
-      await inChat().catch(()=>assert.fail(page+': Tab stays inside ('+i+')'));}
-    await p.keyboard.press('Shift+Tab');await tick(p);
-    await inChat().catch(()=>assert.fail(page+': Shift+Tab stays inside'));
-    // Escape is handled by the modal when focus is on its own controls; a key pressed inside the chat's
-    // iframe goes to the chat, not to this page.
-    await p.locator('#chatModalClose').focus();await p.keyboard.press('Escape');
-    await p.waitForFunction(()=>document.activeElement&&document.activeElement.id==='fabToggle',null,{timeout:5000})
-      .catch(()=>assert.fail(page+': Escape returns focus to the menu button'));
-    assert.ok(await p.evaluate(()=>!document.querySelector('main').closest('[inert]')&&!document.querySelector('.site-foot').closest('[inert]')),page+': the page is usable again');
-    await p.locator('#fabToggle').focus();await p.keyboard.press('Enter');await p.locator('#fabAskUs').focus();await p.keyboard.press('Enter');
-    await inChat();
-    await p.locator('#chatModalClose').click();
-    await p.waitForFunction(()=>document.activeElement&&document.activeElement.id==='fabToggle',null,{timeout:5000})
-      .catch(()=>assert.fail(page+': ✕ returns focus to the menu button'));
+    const close='#chatModalClose',faq='#chatDialog a[href="https://lewisu.libanswers.com/"]',chat='#chatDialog a[href*="/chat/widget/"]';
+    for(const selector of [close,faq,chat,close]){
+      await p.keyboard.press('Tab');await focused(selector);
+    }
+    for(const selector of [chat,faq,close]){
+      await p.keyboard.press('Shift+Tab');await focused(selector);
+    }
+    for(const selector of [close,faq,chat]){
+      await p.focus(selector);await p.keyboard.press('Escape');await focused('#fabToggle');
+      assert.ok(await p.evaluate(()=>!document.querySelector('main').closest('[inert]')&&!document.querySelector('.site-foot').closest('[inert]')),page+': the page is usable again');
+      await openHelp();
+    }
+    await p.locator(close).click();await focused('#fabToggle');
   }
-  pass('WIA-10: Ask Us takes focus, keeps Tab inside, makes the page inert, and returns focus when closed from its own controls (both tools)');
+  pass('WIA-10: Ask Us cycles through named controls in both directions and closes from each one (both tools)');
 
   // WIA-11: the saved-activities print copy is exposed to assistive technology while printing.
   await go('what-if-ai.html','');
@@ -244,7 +244,7 @@ async function tick(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
   // can leave them out, and its no-cost filter matches What If AI's "Nothing anyone has to pay for".
   const SA={not_open:'No clear open license',unmodified:'Use only as published',restricted:'Access or permission needed'};
   const saActs=D.acts.filter(a=>a.sa);
-  assert.equal(saActs.length,146);
+  assert.equal(saActs.length,131);
   for(const a of saActs){assert.equal(a.tier,'synthesis',a.id);assert.ok(a.rel.some(r=>r[1].startsWith('Used unmodified')),a.id);}
   for(const [v,label] of Object.entries(SA)){
     const a=saActs.find(x=>x.sa===v),item=a.rel.find(r=>r[1].startsWith('Used unmodified'));

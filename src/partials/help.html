@@ -5,7 +5,7 @@
     <a class="fab-item" href="{{companion:href}}">
       <span class="fab-item__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#{{companion:icon}}"/></svg></span> {{companion:label}}
     </a>
-    <button class="fab-item" id="fabAskUs" type="button" aria-label="Ask Us — Lewis University Library Chat">
+    <button class="fab-item" id="fabAskUs" type="button" aria-label="Ask Us — Lewis University Library help" aria-haspopup="dialog" aria-controls="chatDialog">
       <span class="fab-item__icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span> Ask Us
     </button>
     <a class="fab-item" href="https://lewisu.libcal.com/appointments/" target="_blank" rel="noopener noreferrer">
@@ -36,29 +36,21 @@
   </button>
 </div>
 
-<!-- ══ Ask Us chat modal ══ -->
-<div class="chat-overlay" id="chatModal" aria-hidden="true">
-  <div class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle" aria-describedby="chatModalNote">
+<!-- Keep the vendor widget outside this dialog so its keyboard handling cannot block Close or Escape. -->
+<div class="chat-overlay" id="chatModal">
+  <div class="chat-modal" id="chatDialog" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle" aria-describedby="chatModalNote">
     <div class="chat-modal__head">
       <div>
-        <div class="chat-modal__title" id="chatModalTitle"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Ask Us</div>
-        <div class="chat-modal__sub">Lewis University Library chat</div>
+        <h2 class="chat-modal__title" id="chatModalTitle" tabindex="-1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Ask Us</h2>
+        <div class="chat-modal__sub">Lewis University Library</div>
       </div>
-      <div class="chat-modal__head-actions">
-        <a class="chat-modal__link" href="https://lewisu.libanswers.com/chat/widget/9834cecf0f3b65300e275b111a06f48909feee517a3cfe2daedf5b9229fe58cc" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
-        <button class="chat-modal__close" id="chatModalClose" type="button" aria-label="Close chat">✕</button>
-      </div>
+      <button class="chat-modal__close" id="chatModalClose" type="button" aria-label="Close Ask Us">✕</button>
     </div>
-    <!-- the after-hours chatbot is a fixed decision tree written by the Library, not an AI system -->
-    <p class="chat-modal__note" id="chatModalNote">During staffed hours, Ask Us connects you to library staff. At other times it shows a set menu of answers written by the Library and a form for leaving your email. No AI system writes the replies.</p>
     <div class="chat-modal__body">
-      <iframe class="chat-modal__frame" id="chatFrame" title="Lewis University Library chat"
-        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-        data-src="https://lewisu.libanswers.com/chat/widget/9834cecf0f3b65300e275b111a06f48909feee517a3cfe2daedf5b9229fe58cc"></iframe>
-      <div class="chat-modal__fallback">
-        If the live chat does not appear here, use
-        <a href="https://lewisu.libanswers.com/chat/widget/9834cecf0f3b65300e275b111a06f48909feee517a3cfe2daedf5b9229fe58cc" target="_blank" rel="noopener noreferrer">the separate chat window</a>.
-      </div>
+      <p id="chatModalNote">Library staff answer chat during staffed hours. After hours, choose from answers written by the Library or leave your email for a reply. No AI system writes the replies.</p>
+      <p>Both links open in a new tab. Close that tab to return here.</p>
+      <a class="btn" href="https://lewisu.libanswers.com/" target="_blank" rel="noopener noreferrer">Search Library FAQs<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary" href="https://lewisu.libanswers.com/chat/widget/9834cecf0f3b65300e275b111a06f48909feee517a3cfe2daedf5b9229fe58cc" target="_blank" rel="noopener noreferrer">Open Library chat<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </div>

@@ -26,7 +26,7 @@ Both tools read the same public collection. GitHub Actions builds and tests the 
 
 The tools use the same detail renderer. Stable activity and source addresses support direct links. Unknown or incomplete addresses show a message and leave navigation available. Dialogs preserve keyboard focus and page position. Saved selections use local browser storage.
 
-Fonts are self-hosted with their OFL notices. Each page includes a Content Security Policy, with explicit allowances for configured analytics and the Library's Ask Us iframe. The build fingerprints fonts and images and checks references to those files.
+Fonts are self-hosted with their OFL notices. Each page includes a Content Security Policy, with explicit allowances for configured analytics. Ask Us links to the Library FAQs and chat in new tabs. The security policy blocks embedded frames so a third-party widget cannot trap focus inside the dialog. The build fingerprints fonts and images and checks references to those files.
 
 ## Validation
 
