@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUPPORTED_CONTRACT = {2}
 PUBLIC_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "disc", "ac", "ar", "hm", "icap", "st", "sc",
-              "sen", "dis", "eq", "pc", "cap", "pol", "f", "fld", "ft", "gate", "dl", "rf", "na", "pr", "instructions", "prior_line", "ad", "pa",
+              "sen", "dis", "eq", "pc", "cap", "pol", "f", "fld", "ft", "gate", "dl", "rf", "na", "pr", "instructions", "prior_line", "starter", "ad", "pa",
               "srp", "miss", "risk", "tool", "evs", "cls", "cr", "cit", "lic", "licu", "lics", "licn", "url", "loc",
               "attr", "chg", "rel", "var", "ev", "al", "gr", "use", "tier", "par", "dep", "chk", "op", "sa", "nak"}
 REQUIRED_ACT = {"id", "t", "sum", "focus", "task", "depth", "lvl", "mod", "cap", "op"}
@@ -100,6 +100,15 @@ def check(data_dir):
     operators = {o[0] for o in acts["operators"]}
     for a in acts["acts"]:
         key = a["id"]
+        if "starter" in a:
+            starter = a["starter"]
+            if not (isinstance(starter, dict) and set(starter) == {"label", "url", "grammar"}
+                    and isinstance(starter["label"], str) and starter["label"].strip()
+                    and starter["url"] and isinstance(starter["grammar"], dict)
+                    and "origin" in starter["grammar"] and all(
+                        isinstance(options, list) and options and all(isinstance(x, str) for x in options)
+                        for options in starter["grammar"].values())):
+                errors.append(f"{key}: a starter needs an editor link, a label and a grammar with an origin")
         if "instructions" in a and (not isinstance(a["instructions"], str) or not a["instructions"].strip() or a.get("pr")):
             errors.append(f"{key}: distinguish participant directions from a supplied prompt")
         prior = any(r[0] == "CSR-0513" for r in a.get("rel", []))

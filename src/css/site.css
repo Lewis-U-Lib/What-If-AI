@@ -476,3 +476,6 @@ a.license-mark{min-height:44px;}
 .source-file-address { overflow-wrap: anywhere; }
 #file-details { padding: 1.5rem; }
 #file-details .btn { white-space: normal; }
+
+/* Keep a copyable grammar on one logical line at every reading width. */
+.starter-grammar{white-space:normal;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;}

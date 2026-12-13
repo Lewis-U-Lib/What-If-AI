@@ -374,7 +374,15 @@ function detailHTML(a, opts){
   var h = '';
 
   /* 1 · the activity */
-  h += sec('The use-case idea', p(a.sum, 'lead'));
+  var description = p(a.sum, 'lead');
+  if(a.starter){
+    var label = esc(a.starter.label);
+    var editor = opts.print ? label+' '+esc(safeURL(a.starter.url)) :
+      externalLink(a.starter.url, label+'<span class="sr-only"> (opens in a new tab)</span> ↗');
+    description += '<h4>Starter grammar</h4><p><code class="starter-grammar">'+
+      esc(JSON.stringify(a.starter.grammar))+'</code></p><p>'+editor+'</p>';
+  }
+  h += sec('The use-case idea', description);
 
   /* 2 · at a glance */
   var f = '<dl class="facts">';

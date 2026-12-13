@@ -48,10 +48,16 @@ assert.equal(earlier.size, previous.acts.length);
 assert.equal(S.BYID['WIA-S-LIB-C-01'].prior_line, 2215);
 assert.equal(S.earlierIdea({prior_line:'1" onclick="x'}), '');
 const grammar = S.BYID['CAN-B-PROC-05'];
-const starter = JSON.parse(grammar.sum.match(/\{[^}]+\}/)[0]);
+const starter = grammar.starter.grammar;
+for (const opts of [{}, {inRegister:true}, {print:true}, {print:true, brief:true}]) {
+  const html = S.detailHTML(grammar, opts);
+  const code = html.match(/<code class="starter-grammar">([^<]+)<\/code>/)[1];
+  assert.deepEqual(JSON.parse(code.replace(/&quot;/g, '"')), starter);
+  assert.ok(html.includes(grammar.starter.url));
+}
 assert.equal(starter.origin[0].replace('#thing#',starter.thing[1]).replace('#verb#',starter.verb[1]), 'The kettle vanishes.');
 assert.match(grammar.ad, /On paper/);
-assert.match(grammar.sum, /https:\/\/tracery\.io\/editor\//);
+assert.equal(grammar.starter.url, 'https://tracery.io/editor/');
 for (const k of ['noaccount', 'nopaid']) {
   assert.equal(context.FINDER_MATCH.requirement(S.BYID['WIA-S-CRO-A-07'], k), 'unknown');
 }

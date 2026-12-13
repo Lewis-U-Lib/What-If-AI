@@ -23,7 +23,7 @@ async function ready(p){await p.waitForSelector('html[data-ready]',{state:'attac
   assert.equal(M.requirement(optional,'noai'),'confirmed');
   assert.equal(M.requirement(optional,'nostudent'),'excluded');
   assert.equal(M.requirement(optional,'nodisclose'),'excluded');
-  pass('route validation and all 46 preparation candidates stay conservative; optional participation preserves other restrictions');
+  pass('route validation and all '+cost.length+' preparation candidates stay conservative; optional participation preserves other restrictions');
   const ctx=await createContext(browser,{viewport:{width:1280,height:900},reducedMotion:'reduce'}),p=await ctx.newPage();
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const go=async(file,hash='')=>{await p.goto('about:blank');await p.goto(server.url(file+hash));await ready(p);};
