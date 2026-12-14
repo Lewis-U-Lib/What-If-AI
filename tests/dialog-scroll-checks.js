@@ -70,7 +70,7 @@ module.exports = async function checkDialogScroll(browser, go, check) {
     assert.ok(await scrollDown('aiTypeDialog') > 0);
     await page.keyboard.press('Escape');
     await page.locator('[data-open-type="conversational"]').click(); await atTop('aiTypeDialog');
-    assert.equal(await page.locator('#typePos').textContent(), '1 of 6');
+    assert.equal(await page.locator('#typePos').textContent(), '1 of 5');
     check('The Register @' + width + ': AI-type details reopen at the top, on the first slide', true);
     assert.deepEqual(errors, []);
     await context.close();

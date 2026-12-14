@@ -56,8 +56,11 @@ const STATES = [
     await p.$eval('#actDialog .note--caution', e => e.scrollIntoView({block:'center'})); }],
   ['The Register · source items open to adapt', 'register.html#activities?set=synthesis&open=1', async p => {}],
   ['The Register · types of AI systems', 'register.html#ai-types', async p => {}],
-  ['The Register · AI-system details, References slide', 'register.html#ai-types', async p => {
-    await p.click('[data-open-type="agentic"]'); await p.keyboard.press('End'); }],
+  ['The Register · citation destination and return to the AI-system dialog', 'register.html#ai-types', async p => {
+    await p.click('[data-open-type="agentic"]');
+    await p.locator('#aiTypeDialog .type-slide:not([hidden]) .type-cite').first().click();
+    await p.locator('.type-bibliography__list[open] li.is-current a:focus').waitFor();
+    await p.locator('li.is-current [data-type-return]').waitFor(); }],
   ['The Register · AI guide references expanded', 'register.html#ai-types', async p => {
     await p.click('.type-bibliography__list > summary'); }],
   ['The Register · AI-system details dialog', 'register.html#ai-types', async p => {
