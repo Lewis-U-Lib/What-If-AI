@@ -2,11 +2,11 @@
    PLAN A SMALL TRIAL · an optional worksheet attached to a saved use-case idea
    Five questions a reader answers for themselves, in their own words, about trying one use-case
    idea in their own situation. The Library supplies the questions and, beside them, what the
-   record already says (including its route without AI, for comparison); it suggests no answers.
+   record already says (including participation options for comparison); it suggests no answers.
 
    A plan belongs to a saved use-case idea and is kept the way the saved list is: in this
-   browser only (localStorage), never sent anywhere. Removing the idea removes its plan. Plans
-   travel with a downloaded list, print after their idea, and are added to its text or Word export.
+   browser only (localStorage). Removing the idea removes its plan. Plans are included in list
+   backups, saved-list printouts, text copies and Word documents only on request.
    Loaded after src/js/saved-tools.js, which it extends through window.SITE_TOOLS.
 ════════════════════════════════════════════════════════════ */
 (function(){
@@ -23,7 +23,7 @@ var QUESTIONS = [
 ];
 
 /* ─────────── storage: {id: {answers: [five strings], updated: ISO date}} ─────────── */
-var mem = null, storageOK = true;
+var mem = null, storageOK = true, unsaved = {};
 function clean(plan){
   if(!plan || !Array.isArray(plan.answers)) return null;
   var answers = QUESTIONS.map(function(_, i){ return typeof plan.answers[i]==='string' ? plan.answers[i].slice(0, MAXLEN) : ''; });
@@ -39,14 +39,20 @@ function read(){
   return mem;
 }
 function write(){
-  try { var value = JSON.stringify(mem); if(value==='{}') window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, value); storageOK = true; }
+  try {
+    var value = JSON.stringify(mem);
+    if(value==='{}') window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, value);
+    storageOK = window.localStorage.getItem(KEY) === (value==='{}' ? null : value);
+  }
   catch(_){ storageOK = false; }
+  if(storageOK) unsaved = {};
   return storageOK;
 }
 function planOf(id){ return read()[id] || null; }
 function setPlan(id, answers){
   var p = clean({answers: answers, updated: new Date().toISOString()});
   if(p) read()[id] = p; else delete read()[id];
+  unsaved[id] = true;
   return write();
 }
 /* a plan belongs to a saved idea: when an idea leaves the list, here or in another tab, its plan goes too */
@@ -55,11 +61,23 @@ function prune(ids){
   if(!gone.length) return;
   gone.forEach(function(id){ delete all[id]; }); write();
 }
-Saved.onChange(function(ids){ prune(ids); });
+Saved.onChange(function(ids, persistent, changedKey){
+  if(openId && ids.indexOf(openId)<0){
+    /* A pending autosave or dialog close must not recreate a plan cleared in another tab. */
+    clearTimeout(timer); timer = null; openId = null;
+    var dlg = document.getElementById('planDialog');
+    if(dlg && dlg.open) S_.closeDialog(dlg);
+  }
+  /* A storage-wide clear also removed the plans. Never write the old cache
+     while another tab may already be starting a new list. */
+  if(changedKey===null){ mem = null; storageOK = true; unsaved = {}; }
+  else prune(ids);
+});
 /* another tab changed a plan: read it again, and show it if this worksheet is open and nothing typed here is waiting to be saved */
 window.addEventListener('storage', function(e){
   if(e.key !== KEY && e.key !== null) return;
-  mem = null;
+  if(e.storageArea && e.storageArea !== window.localStorage) return;
+  mem = null; storageOK = true; unsaved = {};
   var dlg = document.getElementById('planDialog');
   if(dlg && dlg.open && openId && !timer){
     var plan = planOf(openId);
@@ -75,7 +93,7 @@ function recordHTML(a){
   var noTool = a.op==='none' || (!a.op && (a.cap||[]).indexOf('none_required')>=0);
   function row(label, text){ if(text) rows.push('<dt>'+esc(label)+'</dt><dd>'+esc(text)+'</dd>'); }
   row('What is produced', a.dl);
-  row(a.ac==='student' ? (a.ar==='withheld' ? 'What students produce' : 'What students produce that the tool did not') : 'The judgment that stays with you', a.gate);
+  row(a.ac==='student' ? (noTool || a.ar==='withheld' ? 'What students produce' : 'What students produce that the tool did not') : 'The judgment that stays with you', a.gate);
   row('What the output is checked against', a.chk);
   row('Cost and access', a.eq && a.eq!=='not_specified' ? S_.costLabel(a) : '');
   row('Also required', L.pc[a.pc] || '');
@@ -94,9 +112,9 @@ function when(plan){
 }
 function statusText(id){
   var plan = planOf(id);
-  if(!storageOK) return 'Browser storage is unavailable, so this plan is not being kept. Print it or copy your answers before you leave the page.';
-  if(!plan) return 'Nothing written yet. Whatever you write is kept in this browser only and is not sent anywhere.';
-  return 'Kept in this browser only'+(when(plan) ? ' (last changed '+when(plan)+')' : '')+'. Not sent anywhere.';
+  if(!storageOK || !Saved.isPersistent()) return 'Browser storage is unavailable, so this plan is temporary in this tab. Print it or copy your answers before you leave the page.';
+  return (plan ? 'Kept in this browser only'+(when(plan) ? ' (last changed '+when(plan)+')' : '')+'.' : 'Nothing written yet. Answers stay in this browser.')+
+    ' Printing this worksheet includes your answers. You can also choose to include them in copies, downloads or saved-list printouts.';
 }
 
 /* ─────────── the worksheet ─────────── */
@@ -127,7 +145,7 @@ function answersNow(){
 }
 function save(){
   clearTimeout(timer); timer = null;
-  if(!openId || !document.getElementById('plan-q0')) return;
+  if(!openId || !Saved.has(openId) || !document.getElementById('plan-q0')) return;
   setPlan(openId, answersNow());
   var box = document.getElementById('planStatus'); if(box) box.textContent = statusText(openId);
   refreshMarks();
@@ -144,13 +162,20 @@ function refreshMarks(){
     if(!has){ var c = l.querySelector('input'); if(c) c.checked = false; }
     l.hidden = !has;
   });
+  var any = Saved.ids().some(T.plans.has);
+  [].forEach.call(document.querySelectorAll('[data-list-option]'), function(l){
+    l.hidden = !any; l.querySelector('input').checked = false;
+  });
+  /* Invalidate pending downloads if a plan changes while the drawer is open. */
+  var parts = document.getElementById('backupParts');
+  if(parts && parts.firstChild){ parts.textContent = ''; document.getElementById('transferStatus').textContent = ''; }
 }
 function itemActionsHTML(a){
   return '<button type="button" class="btn btn--sm" data-plan="'+esc(a.id)+'"><span class="plan-btn__t">'+label(a.id)+'</span><span class="sr-only"> for '+esc(a.t)+'</span></button>';
 }
 function ctaHTML(a){
   return '<section class="trialcta no-print" aria-labelledby="trialTitle"><h3 id="trialTitle">Plan a small trial</h3>'+
-    '<p>An optional worksheet: five questions to answer for yourself about trying this use-case idea in your own situation, with what the record says, including its route without AI, alongside for comparison. '+
+    '<p>Five optional questions about trying this use-case idea in your own situation. The record’s participation options are shown alongside for comparison. '+
     'A plan is kept with a saved use-case idea, in this browser only.</p>'+
     '<button type="button" class="btn btn--sm" data-plan="'+esc(a.id)+'"><span class="plan-btn__t">'+label(a.id)+'</span></button></section>';
 }
@@ -186,17 +211,28 @@ function fileExtra(){
   return Object.keys(out).length ? {plans: out} : null;
 }
 /* a plan in the file fills only the questions left empty here, so nothing written in this browser is overwritten */
-function fileRestore(data){
+function fileRestore(data, ids){
   var plans = data && data.plans; if(!plans || typeof plans!=='object' || Array.isArray(plans)) return '';
-  var added = 0, kept = 0;
-  Object.keys(plans).slice(0, 2000).forEach(function(key){
-    var a = T.act(key), incoming = clean(plans[key]); if(!a || !incoming || !Saved.has(a.id)) return;
+  var changes = {}, kept = 0;
+  Object.keys(plans).forEach(function(key){
+    var a = T.act(key), incoming = clean(plans[key]); if(!a || !incoming || (ids && ids.indexOf(a.id)<0) || !Saved.has(a.id)) return;
     var mine = planOf(a.id), answers = QUESTIONS.map(function(_, i){ return mine && mine.answers[i].trim() ? mine.answers[i] : incoming.answers[i]; });
     if(mine && QUESTIONS.some(function(_, i){ return mine.answers[i].trim() && incoming.answers[i].trim() && mine.answers[i] !== incoming.answers[i]; })) kept++;
-    if(!mine || answers.join('\u0000') !== mine.answers.join('\u0000')){ read()[a.id] = {answers: answers, updated: mine ? new Date().toISOString() : incoming.updated}; added++; }
+    if(!mine || answers.some(function(t, i){ return t!==mine.answers[i]; })){
+      read()[a.id] = {answers: answers, updated: mine ? new Date().toISOString() : incoming.updated};
+      unsaved[a.id] = true;
+    }
+    /* Retrying the same file must retry the write even when the in-memory answers already match. */
+    if(unsaved[a.id]) changes[a.id] = true;
   });
-  if(added) write();
-  return (added ? num(added)+' trial plan'+(added===1?' was':'s were')+' restored. ' : '')+
+  var added = Object.keys(changes).length, message = '';
+  if(added){
+    if(!Saved.isPersistent() || !write()){
+      storageOK = false;
+      message = num(added)+' trial plan'+(added===1?' is':'s are')+' temporary in this tab. The browser could not save the answers. Keep the file and retry before leaving this page. ';
+    } else message = num(added)+' trial plan'+(added===1?' was':'s were')+' restored. ';
+  }
+  return message+
     (kept ? 'Where '+(kept===1?'a plan':'plans')+' in this browser already had an answer, that answer was kept.' : '');
 }
 
@@ -249,7 +285,7 @@ T.fileRestore = fileRestore;
 /* how many plans in a file belong to use-case ideas the file would leave saved (ids: the file's ideas still in the collection) */
 T.fileCount = function(data, ids){
   var plans = data && data.plans; if(!plans || typeof plans!=='object' || Array.isArray(plans)) return 0;
-  return Object.keys(plans).slice(0, 3000).filter(function(key){ var a = T.act(key); return a && ids.indexOf(a.id) >= 0 && clean(plans[key]); }).length;
+  return Object.keys(plans).filter(function(key){ var a = T.act(key); return a && ids.indexOf(a.id) >= 0 && clean(plans[key]); }).length;
 };
-T.plans = {of: planOf, has: function(id){ return answered(planOf(id)) > 0; }, questions: QUESTIONS};
+T.plans = {of: planOf, has: function(id){ return answered(planOf(id)) > 0; }, isPersistent: function(){ return storageOK; }, questions: QUESTIONS};
 })();

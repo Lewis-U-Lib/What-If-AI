@@ -329,35 +329,23 @@ body.chat-open{overflow:hidden;}
 .chat-overlay{position:fixed;inset:0;z-index:9500;display:none;
   align-items:flex-end;justify-content:flex-end;padding:24px;background:rgba(0,0,0,.48);}
 .chat-overlay.open{display:flex;}
-.chat-modal{width:min(430px,calc(100vw - 24px));height:min(640px,calc(100vh - 112px));
+.chat-modal{width:min(430px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;
+  overflow-wrap:anywhere;scroll-padding:12px;
   background:linear-gradient(145deg,var(--navy-card) 0%,var(--navy-mid) 100%);border:1.5px solid var(--cyan);
   border-radius:var(--r);
   box-shadow:0 4px 10px rgba(0,0,0,.30),0 16px 40px rgba(0,0,0,.50),
-             0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(222,187,112,.30);
-  display:flex;flex-direction:column;overflow:hidden;}
+             0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(222,187,112,.30);}
 .chat-modal__head{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:14px 16px;border-bottom:1px solid rgba(222,187,112,.22);
   background:linear-gradient(135deg,var(--slate) 0%,var(--navy-mid) 100%);}
 .chat-modal__title{font-family:var(--font-h);font-size:20px;font-weight:700;color:var(--white);
   text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:4px;}
-.chat-modal__sub{font-size:12px;color:var(--muted);margin-top:2px;}
-/* who answers: staff during staffed hours, otherwise the library's fixed decision tree */
-.chat-modal__note{flex:none;margin:0;padding:9px 16px;border-bottom:1px solid rgba(222,187,112,.22);
-  background:rgba(0,0,0,.22);color:var(--white);font-size:13px;line-height:1.45;}
-.chat-modal__head-actions{display:flex;align-items:center;gap:8px;}
-.chat-modal__link{border:1px solid rgba(222,187,112,.32);border-radius:999px;padding:7px 12px;
-  background:rgba(255,255,255,.05);color:var(--cyan);text-decoration:none;
-  font-size:12px;font-weight:700;}
-.chat-modal__link:hover{background:rgba(222,187,112,.12);color:var(--white);border-color:var(--cyan);}
+.chat-modal__sub{font-size:15px;color:var(--muted);margin-top:3px;}
 .chat-modal__close{background:none;border:none;color:var(--muted);font-size:20px;
-  cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1;}
+  min-width:var(--tap-min);min-height:var(--tap-min);cursor:pointer;border-radius:6px;line-height:1;}
 .chat-modal__close:hover{color:var(--white);background:rgba(255,255,255,.08);}
-.chat-modal__body{flex:1;min-height:0;background:#fff;position:relative;}
-.chat-modal__frame{width:100%;height:100%;border:0;background:#fff;}
-.chat-modal__fallback{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;
-  border-radius:10px;background:rgba(100,16,40,.92);color:#fff;font-size:12px;
-  line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.28);}
-.chat-modal__fallback a{color:var(--cream);text-decoration:underline;}
+.chat-modal__body{display:grid;gap:14px;padding:16px;font-size:16px;line-height:1.5;}
+.chat-modal__body .btn{white-space:normal;text-align:center;}
 
 /* ═══ scroll reveal ═══ */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
@@ -384,9 +372,7 @@ body.chat-open{overflow:hidden;}
 }
 @media(max-width:640px){
   .chat-overlay{padding:12px;align-items:flex-end;justify-content:center;}
-  .chat-modal{width:min(100vw - 8px,430px);height:min(72vh,640px);}
   .chat-modal__head{padding:12px;}
-  .chat-modal__link{display:none;}
 }
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none;}

@@ -191,6 +191,12 @@ function scaleText(a){
   return d + (g.length ? ' · done ' + g.join(' or ') : '');
 }
 function howItWorks(a){
+  // The role can describe a specimen, a design exercise or rule-based software.
+  // The operator field records whether anybody actually runs AI here.
+  if(a.op==='none' && a.ar!=='withheld'){
+    return a.ar==='specimen' ? 'Participants examine the material without operating an AI tool.' :
+      'Participants do this work without operating an AI tool.';
+  }
   var role={generator:'The AI tool produces something that people then work on',
    interlocutor:'The AI tool holds up its end of a conversation',
    evaluator:'The AI tool comments on work that already exists',
@@ -261,14 +267,19 @@ var Saved = {
   has: function(id){ return readIds().indexOf(savedId(id)) >= 0; },
   isPersistent: function(){ readIds(); return storageOK; },
   add: function(id){ id=savedId(id); var ids=readIds(); if(ids.indexOf(id)<0){ ids.push(id); return writeIds(ids); } return storageOK; },
+  addAll: function(ids){ return writeIds(readIds().concat(ids)); },
   remove: function(id){ id=savedId(id); return writeIds(readIds().filter(function(x){return x!==id;})); },
   toggle: function(id){ if(Saved.has(id)){ Saved.remove(id); return false; } Saved.add(id); return true; },
   clear: function(){ return writeIds([]); },
   onChange: function(fn){ listeners.push(fn); }
 };
 window.addEventListener('storage', function(e){
-  if(e.key !== KEY || !storageOK) return;
-  mem = null; var ids = readIds(); listeners.forEach(function(fn){ try{ fn(ids); }catch(_){} });
+  /* A storage-wide clear in another tab carries a null key. Discard the cache
+     before the next save can write those cleared IDs back into storage. */
+  if((e.key !== KEY && e.key !== null) || (e.key !== null && !storageOK)) return;
+  if(e.storageArea && e.storageArea !== window.localStorage) return;
+  storageOK = true;
+  mem = null; var ids = readIds(); listeners.forEach(function(fn){ try{ fn(ids.slice(), storageOK, e.key); }catch(_){} });
 });
 
 /* ─────────── status announcements ─────────── */
@@ -351,13 +362,27 @@ function detailSection(title, body, opts){
   return '<details class="use-case-accordion"><summary><h3>'+title+'</h3></summary><div class="use-case-accordion__body">'+body+'</div></details>';
 }
 function p(t, cls){ return t ? '<p'+(cls?' class="'+cls+'"':'')+'>'+G(t)+'</p>' : ''; }
+// The line numbers refer to this immutable edition of the predecessor collection.
+function earlierIdea(a, print){
+  if(!Number.isInteger(a.prior_line) || a.prior_line<1) return '';
+  var url = 'https://github.com/Lewis-U-Lib/Faculty-AI-Evaluation-Tool/blob/bc09e67d08a9becb556d2a597875355a838f8025/data/rules.json#L'+a.prior_line;
+  return print ? ' '+esc(url) : ' '+externalLink(url,'View earlier idea<span class="sr-only"> for '+esc(a.t)+' (opens in a new tab)</span> ↗');
+}
 function detailHTML(a, opts){
   opts = opts || {};
   var reg = opts.registerHref || 'register.html';
   var h = '';
 
   /* 1 · the activity */
-  h += sec('The use-case idea', p(a.sum, 'lead'));
+  var description = p(a.sum, 'lead');
+  if(a.starter){
+    var label = esc(a.starter.label);
+    var editor = opts.print ? label+' '+esc(safeURL(a.starter.url)) :
+      externalLink(a.starter.url, label+'<span class="sr-only"> (opens in a new tab)</span> ↗');
+    description += '<h4>Starter grammar</h4><p><code class="starter-grammar">'+
+      esc(JSON.stringify(a.starter.grammar))+'</code></p><p>'+editor+'</p>';
+  }
+  h += sec('The use-case idea', description);
 
   /* 2 · at a glance */
   var f = '<dl class="facts">';
@@ -382,8 +407,8 @@ function detailHTML(a, opts){
   /* 3 · how people and the tool divide the work */
   var how = '';
   var hw = howItWorks(a); if(hw) how += '<p>'+esc(hw)+'</p>';
-  if(a.gate) how += '<h4>'+(a.ac==='student'?(a.ar==='withheld'?'What students produce':'What students produce that the tool did not'):'The judgment that stays with you')+'</h4>'+p(a.gate);
-  if(a.dep) how += '<h4>What it depends on the AI tool for</h4>'+p(a.dep);
+  if(a.gate) how += '<h4>'+(a.ac==='student'?(a.op==='none'||a.ar==='withheld'?'What students produce':'What students produce that the tool did not'):'The judgment that stays with you')+'</h4>'+p(a.gate);
+  if(a.dep) how += '<h4>'+(a.op==='none'?'What the activity depends on':'What it depends on the AI tool for')+'</h4>'+p(a.dep);
   if(a.chk) how += '<h4>What the output is checked against</h4>'+p(a.chk);
   h += detailSection('How people and the AI tool divide the work', how, opts);
 
@@ -394,8 +419,13 @@ function detailHTML(a, opts){
   if(a.eq==='institution_provided') b += '<h4>Institutional access</h4><p>Check that your institution supplies the required access and that it covers this use. This access label does not establish institutional approval.</p>';
   if(sensitive(a)) b += '<div class="note note--caution"><strong>Data.</strong> This use-case idea involves putting '+esc(L.sen[a.sen])+
     ' into '+dataTool(a)+'. Before using it, consider your institution’s guidance on data and approved tools, whether consent is needed, and whether a de-identified or institutionally provided option is available.</div>';
+  var items = usedItems(a);
+  if(items.some(function(r){ return r[0]==='CSR-0515'; })){
+    b += '<p>We link to the ACRL Framework unchanged. ACRL licenses it under CC BY-NC-SA 4.0.</p>';
+    items = items.filter(function(r){ return r[0]!=='CSR-0515'; });
+  }
   if(sourceAccess(a)){
-    var items = usedItems(a), named = items.map(function(r){ return '“'+esc(r[2])+'”'; }).join(' and ');
+    var named = items.map(function(r){ return '“'+esc(r[2])+'”'; }).join(' and ');
     var where = opts.print ? 'Its terms are recorded with the source in The Register.' :
       'Its terms are in '+items.map(function(r){ return '<a href="'+reg+'#src='+encodeURIComponent(r[0])+'">The Register’s entry for '+esc(r[2])+'</a>'; }).join(' and ')+'.';
     b += '<div class="note'+(a.sa==='restricted'?' note--caution':'')+'"><strong>Source item: '+esc(L.sa[a.sa].toLowerCase())+'.</strong> '+
@@ -446,6 +476,7 @@ function detailHTML(a, opts){
     var SRL={goal:'Goal',procedure:'Procedure',expected_output:'Expected output',verification_step:'How results are checked'};
     sr += '<dl class="facts">'+a.srp.map(function(x){return '<dt>'+esc(SRL[x[0]]||pretty(x[0]))+'</dt><dd>'+G(x[1])+'</dd>';}).join('')+'</dl>';
   }
+  if(a.instructions) sr += '<h4>Instructions for participants</h4><p>“'+G(a.instructions)+'”</p>';
   if(a.pr) sr += '<h4>A prompt the source provides</h4><p>“'+G(a.pr)+'”</p>';
   if(a.tool) sr += '<p class="meta-line">Tool named in the source: '+esc(a.tool)+'. Recorded as reported, not as a recommendation.</p>';
   if(!opts.brief) h += detailSection('What the source reports', sr, opts);
@@ -477,7 +508,7 @@ function detailHTML(a, opts){
     works = '<ul>'+a.rel.map(function(r){
       var t = esc(r[2]);
       var link = opts.print ? t : '<a href="'+reg+'#src='+encodeURIComponent(r[0])+'">'+t+'</a>';
-      return '<li>'+esc(r[1])+': '+link+(r[3]?' <span class="meta-line">('+esc(r[3])+')</span>':'')+'</li>';
+      return '<li>'+esc(r[1])+': '+link+(r[3]?' <span class="meta-line">('+esc(r[3])+')</span>':'')+(r[0]==='CSR-0513'?earlierIdea(a, opts.print):'')+'</li>';
     }).join('')+'</ul>';
   }
   /* the identifier stays internal (deep links, saving, sources); only the way into The Register is shown */
@@ -639,7 +670,8 @@ function printChoiceHTML(){
   }
   return '<fieldset class="printchoice"><legend>Printout</legend>'+
     opt('full','Full reference.','Everything in each record, one use-case idea to a page.')+
-    opt('brief','Planning summary.','Each complete description with its requirements, cautions, route without AI, source, license, and attribution. Adaptation notes, what the source reports, and the list of works are left out.')+
+    opt('brief','Planning summary.','Each complete description with its requirements, cautions, participation options, source, license, and attribution. Adaptation notes, what the source reports, and the list of works are left out.')+
+    (TOOLS() && TOOLS().planChoiceHTML ? TOOLS().planChoiceHTML('print', 'in this printout or PDF') : '')+
     '</fieldset>';
 }
 function syncSaveUI(){
@@ -677,10 +709,11 @@ function fillPrintRoot(ids, single, brief){
       ' use-case idea'+(ids.length===1?'':'s')+' · printed '+esc(today)+'</div>';
     if(brief) h += '<p class="pr-note">This planning summary gives each use-case idea’s complete description, requirements, cautions, source, license, and attribution. '+
       'It leaves out adaptation notes, what each source reports, and the list of works each idea draws on; those are in the full reference printout and in each idea’s details.</p>';
+    var withPlans = TOOLS() && TOOLS().takePlanChoice && TOOLS().takePlanChoice('print');
     ids.forEach(function(id){
       var a = BYID[id];
       h += '<article><div class="kicker">'+esc(kickerOf(a))+'</div><h2>'+esc(a.t)+'</h2>'+detailHTML(a,{print:true,brief:brief})+
-        (TOOLS() && TOOLS().printExtra ? TOOLS().printExtra(a, brief) : '')+'</article>';
+        (withPlans && TOOLS().printExtra ? TOOLS().printExtra(a, brief) : '')+'</article>';
     });
   }
   h += '<div class="pr-foot">Tool credit: What If AI and The Register, Lewis University Library. '+
@@ -873,5 +906,5 @@ function copyText(text, okMsg, btn){
 window.SITE = {D:D, A:A, IN:IN, BYID:BYID, ALIAS:ALIAS, isReady:isReady, whenReady:whenReady, collectionReady:collectionReady, L:L, ORIGIN:ORIGIN, TIER:TIER, tierOf:tierOf, OPERATOR:OPERATOR, operatorLabel:operatorLabel, noToolForStudents:noToolForStudents, usedItems:usedItems, esc:esc, safeURL:safeURL, externalLink:externalLink, licenseHTML:licenseHTML, sourceLink:sourceLink, sourceLinkParts:sourceLinkParts, costLabel:costLabel, pretty:pretty, G:G, icon:icon, fieldTags:fieldTags,
   taskLabel:taskLabel, depthLabel:depthLabel, discLabel:discLabel, lvlLabel:lvlLabel, modLabel:modLabel, familyLabel:familyLabel, num:num, labelList:labelList,
   cardHTML:cardHTML, detailHTML:detailHTML, openActivity:openActivity, openDialog:openDialog, closeDialog:closeDialog, wireDialog:wireDialog, resetDialogScroll:resetDialogScroll,
-  Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, preparedRoute:preparedRoute, routeLabel:routeLabel, routeNote:routeNote, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, init:init, kickerOf:kickerOf};
+  Saved:Saved, renderSaved:renderSaved, scaleText:scaleText, sensitive:sensitive, sourceAccess:sourceAccess, dataTool:dataTool, preparedRoute:preparedRoute, routeLabel:routeLabel, routeNote:routeNote, toolName:toolName, printHTML:printHTML, printFooterHTML:printFooterHTML, lines:lines, announce:announce, decode:decode, printSaved:printSaved, printActivity:printActivity, refocusAfterBack:refocusAfterBack, copyText:copyText, howItWorks:howItWorks, earlierIdea:earlierIdea, init:init, kickerOf:kickerOf};
 })();

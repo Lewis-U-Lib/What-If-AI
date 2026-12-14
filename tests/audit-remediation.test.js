@@ -23,7 +23,7 @@ async function ready(p){await p.waitForSelector('html[data-ready]',{state:'attac
   assert.equal(M.requirement(optional,'noai'),'confirmed');
   assert.equal(M.requirement(optional,'nostudent'),'excluded');
   assert.equal(M.requirement(optional,'nodisclose'),'excluded');
-  pass('route validation and all 46 preparation candidates stay conservative; optional participation preserves other restrictions');
+  pass('route validation and all '+cost.length+' preparation candidates stay conservative; optional participation preserves other restrictions');
   const ctx=await createContext(browser,{viewport:{width:1280,height:900},reducedMotion:'reduce'}),p=await ctx.newPage();
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const go=async(file,hash='')=>{await p.goto('about:blank');await p.goto(server.url(file+hash));await ready(p);};
@@ -51,8 +51,12 @@ async function ready(p){await p.waitForSelector('html[data-ready]',{state:'attac
   for(const tier of policies.tiers){
    await p.locator('#pt-'+tier.key).click();
    assert.deepEqual(await p.locator('#policies blockquote p').allTextContents(),tier.items.map(q=>'“'+q.quote+'”'));
-   // License badges also link to their deeds; verify each quotation's source separately.
-   assert.deepEqual(await p.locator('#policies .quotes > li > .meta-line a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),tier.items.map(q=>q.source_url));
+   // The immutable source is primary. A dated secondary link points to the relocated live row.
+   assert.deepEqual(await p.locator('#policies .quotes > li > .meta-line a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+    tier.items.flatMap(q=>[policies.source.snapshot+'#'+q.snapshot_lines,q.source_url]));
+   assert.deepEqual(await p.locator('#policies .quotes > li > .meta-line a:nth-of-type(2)').allTextContents(),
+    tier.items.map(q=>'Live spreadsheet, row '+q.live_row+' for '+q.course+' (opens in a new tab)'));
+   assert.ok((await p.locator('#policies').innerText()).includes('checked '+policies.source.live_checked));
    assert.match(await p.locator('#policies').innerText(),/accessed 2026-10-09/);
   }
   await go('register.html','#src=SRC-0181');assert.match(await p.locator('#src-SRC-0181').innerText(),/replacement has not been verified/);

@@ -429,7 +429,8 @@ function drawPolicies(){
     '<p>The library reads the policies in one open, crowdsourced collection as clustering around four positions, from keeping AI out of submitted work to welcoming it with citation. '+
     'These positions are a reading of that collection, not a scheme anyone has to adopt. '+
     'The examples below are openly licensed course policies and sample syllabus statements. They are starting points for your own language, not recommendations, and not a substitute for your program’s or institution’s policy.</p>'+
-    '<p>The positions summarize restrictions on submitted work, not every rule in a policy. Study, research, accessibility, required uses, and permission exceptions vary. Read the complete course and assignment policy; placement here does not establish permission.</p></div>';
+    '<p>The positions summarize restrictions on submitted work, not every rule in a policy. Study, research, accessibility, required uses, and permission exceptions vary. Read the complete course and assignment policy; placement here does not establish permission.</p>'+
+    '<p>The dated records preserve the full policies and reuse terms behind these excerpts. Ellipses mark omissions. Rows in the live spreadsheet can move. Check the course and contributor before relying on a live entry.</p></div>';
   h += '<div class="spectrum"><div class="spectrum__ends" aria-hidden="true"><span>← Keeps AI out of submitted work</span><span>Welcomes AI with citation →</span></div>'+
     '<ul class="spectrum__track" role="tablist" aria-label="Policy positions, from most restrictive to most open">';
   tiers.forEach(function(t, i){
@@ -446,8 +447,11 @@ function drawPolicies(){
     (t.n ? '<p><a href="#activities?pol='+t.key+'">'+S_.num(t.n)+(t.n===1?' use-case idea in the collection assumes':' use-case ideas in the collection assume')+' this position</a></p>' : '')+
     '<h4 class="pol-examples-h">Course policies and sample statements</h4><ul class="quotes">'+
     (t.items||[]).map(function(q){
+      var context = '<span class="sr-only"> for '+esc(q.course)+' (opens in a new tab)</span>';
       return '<li><blockquote><p>“'+esc(q.quote)+'”</p></blockquote><div class="who"><span><strong>'+esc(q.who)+'</strong> · '+esc(q.course)+' · '+esc(q.inst)+'</span>'+
-        '<span>'+S_.licenseHTML(q.lic)+'</span></div><p class="meta-line">'+S_.externalLink(q.source_url,'Policies tab, row '+esc(q.source_row)+'<span class="sr-only"> (opens in a new tab)</span>')+' · accessed '+esc(q.accessed)+'. Exact excerpts; omissions marked with ellipses. Read the complete policy before relying on it.</p>'+
+        '<span>'+S_.licenseHTML(q.lic)+'</span></div><p class="meta-line">'+
+        S_.externalLink(P.source.snapshot+'#'+q.snapshot_lines,'Full policy and terms'+context)+' · accessed '+esc(q.accessed)+'<br>'+
+        S_.externalLink(q.source_url,'Live spreadsheet, row '+esc(q.live_row)+context)+' · checked '+esc(P.source.live_checked)+'</p>'+
         (q.version_note?'<p class="meta-line">'+esc(q.version_note)+'</p>':'')+'</li>'; }).join('')+'</ul></div>';
   var a = P.aside;
   h += '<div class="aside-card"><div class="kicker">'+esc(a.pill)+'</div><h3>'+esc(a.label)+'</h3><p>'+esc(a.gist)+'</p><p>'+esc(a.reads)+'</p>'+
@@ -579,10 +583,10 @@ function recordSources(){
   routed = location.hash;
 }
 
-function actItems(ids){
+function actItems(ids, earlier){
   var LIMIT = 8, more = ids.length > LIMIT + 2;      /* a list is not cut to hide only one or two */
   return ids.map(function(id, i){
-    return '<li'+(more && i>=LIMIT ? ' hidden' : '')+'><button type="button" data-open="'+esc(id)+'">'+esc(S_.BYID[id].t)+'</button></li>';
+    return '<li'+(more && i>=LIMIT ? ' hidden' : '')+'><button type="button" data-open="'+esc(id)+'">'+esc(S_.BYID[id].t)+'</button>'+(earlier ? S_.earlierIdea(S_.BYID[id]) : '')+'</li>';
   }).join('') + (more ? '<li><button type="button" class="src__all" data-src-more>Show all '+S_.num(ids.length)+'</button></li>' : '');
 }
 function relatedHTML(w, taskIds){
@@ -590,7 +594,7 @@ function relatedHTML(w, taskIds){
   if(!acts.length) return '';
   var id = esc(w.id);
   function group(key, title, ids){
-    return ids.length ? '<p class="src__sub" id="srcrel-'+key+'-'+id+'">'+title+'</p><ul class="src__acts" aria-labelledby="srcrel-'+key+'-'+id+'">'+actItems(ids)+'</ul>' : '';
+    return ids.length ? '<p class="src__sub" id="srcrel-'+key+'-'+id+'">'+title+'</p><ul class="src__acts" aria-labelledby="srcrel-'+key+'-'+id+'">'+actItems(ids, w.id==='CSR-0513')+'</ul>' : '';
   }
   if(!taskIds) return group('all', 'Related use-case ideas', acts);
   return group('task', 'Related use-case ideas for this task', acts.filter(function(a){ return taskIds[a]; })) +

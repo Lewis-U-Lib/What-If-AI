@@ -1,11 +1,11 @@
 {
   "contract": 2,
-  "release": "a6e688b24251",
-  "built": "2026-12-08",
+  "release": "f6c48d5b5134",
+  "built": "2026-12-13",
   "source": {
     "repo": "Lewis-U-Lib/What-If-AI",
-    "commit": "6b4194a1a4723bdaeece45324e542d2117b6ea0e",
-    "description": "Public collection with 104 Synthesis set use-case ideas added on December 1, 2026, rewritten from the Faculty AI Evaluation Tool and matched to published sources; see docs/COLLECTION-ADDITIONS-2026-12-01.md."
+    "commit": "f4e4c9a5ea9162fbe4c648c6942e172d018808d8",
+    "description": "December 13 audit corrections to the public collection. See docs/AUDIT-FIXES-2026-12-13.md for sources and verification."
   },
   "counts": {
     "activities": 1137,
@@ -13,12 +13,12 @@
   },
   "files": {
     "acts.json": {
-      "bytes": 5375261,
-      "sha256": "41eba67270d86a56a791da06b7e476784c22d1ca3fb875850011e075b7b1a86e"
+      "bytes": 5378004,
+      "sha256": "dba0652e658d6d71076a7868aceef11f8be5e86a2c32f87fabd200947bf31454"
     },
     "register.json": {
-      "bytes": 596093,
-      "sha256": "ae85ddab8953affd6a32dc50fd0ed497ef55b3ef08fc5d430f7a562e36413d11"
+      "bytes": 597163,
+      "sha256": "df4c8bc3d3520c2ac49e4966df1a1b3f67fd0d026ffa58f14cc74d6e52525ce7"
     },
     "guide.json": {
       "bytes": 8327,

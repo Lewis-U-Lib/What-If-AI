@@ -69,12 +69,12 @@ jobs:
       - name: Palettes and the plain reading view
         if: matrix.suite == 'saved'
         run: npm run test:theme
-      - name: Fixes from the October 2026 audit (field fit, route note, Ask Us focus, print, history)
+      - name: Audit regressions (source links, permissions, role labels, Ask Us, print, history)
         if: matrix.suite == 'saved'
         run: npm run test:review
-      - name: Site checks (fingerprints, CSP, loading states, determinism)
+      - name: Site checks (fingerprints, CSP, early questions, loading states, determinism)
         if: matrix.suite == 'saved'
-        run: node tests/site.test.js
+        run: npm run test:site
       - name: Tool license and all included-material rights
         if: matrix.suite == 'saved'
         run: npm run test:licensing

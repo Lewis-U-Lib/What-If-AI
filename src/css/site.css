@@ -314,8 +314,6 @@ a.license-mark{min-height:44px;}
 @media(min-width:761px){
   .dlg{max-height:calc((100vh - 40px) / 1.25);width:min(900px,calc((100vw - 40px) / 1.25));}
   .drawer{height:calc(100vh / 1.25);max-height:calc(100vh / 1.25);width:min(480px,calc(100vw / 1.25));}
-  /* the Ask Us panel, likewise: unscaled it is taller than a 720–768px laptop screen and its header sits above the top */
-  .chat-modal{width:min(430px,calc((100vw - 24px) / 1.25));height:min(640px,calc((100vh - 112px) / 1.25));}
   .rail{top:70px;}
   /* the sticky top bar is 64px zoomed to 125% (80px), so anchors land 12px below it */
   html{scroll-padding-top:92px;}
@@ -478,3 +476,6 @@ a.license-mark{min-height:44px;}
 .source-file-address { overflow-wrap: anywhere; }
 #file-details { padding: 1.5rem; }
 #file-details .btn { white-space: normal; }
+
+/* Keep a copyable grammar on one logical line at every reading width. */
+.starter-grammar{white-space:normal;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;}

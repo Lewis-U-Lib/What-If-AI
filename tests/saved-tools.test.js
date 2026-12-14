@@ -24,10 +24,10 @@ const axe = async (page, what) => {
   assert.deepEqual(result.violations.map(v => v.id + ': ' + v.nodes.map(n => n.target.join(' ')).join(' | ')), [], 'axe: ' + what);
 };
 /* four records that between them exercise every row: one with the three reference sections, one with no
-   "What is produced", one with a route without AI, one in which no one uses an AI tool */
+   "What is produced", one with instructor-prepared AI material, one in which no one uses an AI tool */
 const rich = ACTS.find(a => a.ad && a.srp && a.srp.length && a.rel && a.rel.length && a.attr && a.cit && a.gate);
 const bare = ACTS.find(a => !a.dl && a.id !== rich.id);
-const routed = ACTS.find(a => a.na && ![rich.id, bare.id].includes(a.id));
+const routed = ACTS.find(a => a.nak === 'prepared' && ![rich.id, bare.id].includes(a.id));
 const noTool = ACTS.find(a => a.op === 'none' && !a.na && ![rich.id, bare.id, routed.id].includes(a.id));
 const FOUR = [rich, bare, routed, noTool];
 const seed = (context, ids) => context.addInitScript(([key, value]) => { try { if (!localStorage.getItem(key)) localStorage.setItem(key, value); } catch (_) { /* blocked in one test */ } }, [KEY, JSON.stringify(ids)]);
@@ -74,11 +74,21 @@ const tick = (page, id) => page.check(`input[data-compare="${id}"]`);
       box: (() => { const r = document.getElementById('compareDialog').getBoundingClientRect(); return [r.left >= 0, r.right <= innerWidth + 1]; })(),
     }));
     assert.deepEqual(table.cols, [rich.t, bare.t, routed.t], 'one column per ticked idea, in the order ticked');
-    assert.deepEqual(table.rows.map(r => r.head), ['Purpose', 'Participants', 'Preparation', 'Access requirements', 'Human judgment', 'A route without AI']);
+    assert.deepEqual(table.rows.map(r => r.head), ['Purpose', 'Participants', 'Preparation', 'Access requirements', 'Human judgment', 'Alternative participation']);
     assert.ok(table.rows.every(r => r.scope === 'row' && r.cells.length === 3 && r.cells.every(c => c.length > 0)), 'every cell says something');
     assert.ok(table.rows[0].cells[1].includes('What is produced Not stated'), 'a missing field reads "Not stated": ' + table.rows[0].cells[1]);
     assert.ok(table.rows[4].cells[0].includes(norm(rich.gate)), 'human judgment quotes the record in full');
-    assert.ok(table.rows[5].cells[2].includes(norm(routed.na)), 'the route without AI is quoted in full');
+    assert.ok(table.rows[5].cells[2].includes(norm(routed.na)), 'the prepared route is quoted in full');
+    assert.match(table.rows[5].cells[2], /do not operate an AI tool.*instructor supplies AI-generated material/);
+    assert.ok(await page.evaluate(() => Object.values(window.SITE.BYID).filter(a => a.nak === 'prepared').every(a => {
+      const [heading, [[label, record]]] = window.SITE_TOOLS.facets(a)[5];
+      return heading === 'Alternative participation' && label.includes(window.SITE.routeLabel(a)) &&
+        label.includes('instructor supplies AI-generated material') && record === a.na;
+    })), 'all prepared routes explain who supplies the material');
+    assert.ok(await page.evaluate(() => Object.values(window.SITE.BYID).filter(a => a.op === 'none').every(a => {
+      const rows = window.SITE_TOOLS.facets(a);
+      return rows[2][1][1][0] === 'What the activity depends on' && !rows[4][1][1][0].includes('the tool did not');
+    })), 'no-operator labels do not assume an active AI tool');
     assert.deepEqual(table.box, [true, true], 'the dialog fits the window'); assert.ok(table.overflow <= 0);
     await axe(page, 'the comparison');
     await page.locator('#compareDialog thead [data-open]').first().click();
@@ -89,6 +99,7 @@ const tick = (page, id) => page.check(`input[data-compare="${id}"]`);
     await page.click('#printCompare'); await page.waitForFunction(() => window.__printed === 1);
     const printed = norm(await page.$eval('#printRoot', r => r.textContent));
     assert.ok(printed.startsWith('Use-case ideas compared'));
+    assert.ok(printed.includes('Alternative participation') && printed.includes('instructor supplies AI-generated material'));
     for (const a of [rich, bare, routed]) { assert.ok(printed.includes(norm(a.cit.split('\n')[0])), a.id + ': citation printed with the comparison'); assert.ok(printed.includes(a.lic), a.id + ': license printed'); }
     assert.equal(await page.locator('#printRoot [data-open]').count(), 0, 'no buttons on paper');
     await page.keyboard.press('Escape');

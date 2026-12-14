@@ -195,20 +195,15 @@ const ANALYTICS = CFG.analytics;
   console.log(`      What If AI, first visit: ${(first / 1e6).toFixed(2)} MB · then The Register: ${(second / 1e3).toFixed(0)} KB (${again.join(', ')})`);
   check('opening the second tool reuses the cached activity data and shared files', !again.some(p => /^data\/acts\.|assets\/css\/base\.|assets\/js\/core\./.test(p)), again.length + ' files fetched');
 
-  // Ask Us: exercise the iframe under the real page CSP without depending on live chat
-  // availability or opening a conversation with library staff during automated tests.
+  // Ask Us stays on-site until a reader chooses a destination. Stub both new tabs.
   const chatURL = 'https://lewisu.libanswers.com/chat/widget/9834cecf0f3b65300e275b111a06f48909feee517a3cfe2daedf5b9229fe58cc';
   for (const file of ['what-if-ai.html', 'register.html']) {
     const chatCtx = await createContext(browser);
     const chatPage = await chatCtx.newPage();
-    let requests = 0, otherRequests = 0;
-    await chatPage.route(chatURL, route => {
-      requests++;
-      return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><title>Chat fixture</title><h1>Library chat loaded</h1></html>' });
-    });
-    await chatPage.route('https://unrelated.example/chat', route => {
-      otherRequests++;
-      return route.fulfill({ contentType: 'text/html', body: 'Unapproved frame' });
+    const requests = [];
+    await chatCtx.route(/libanswers\.com/, route => {
+      requests.push(route.request().url());
+      return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Library help fixture</title>' });
     });
     await chatPage.addInitScript(() => {
       window.__frameViolations = [];
@@ -218,17 +213,29 @@ const ANALYTICS = CFG.analytics;
     });
     await chatPage.goto(srv.url(file));
     await chatPage.waitForSelector('html[data-ready]', { state: 'attached' });
-    check(file + ': Ask Us does not contact chat before opening', requests === 0 && !(await chatPage.getAttribute('#chatFrame', 'src')));
     await chatPage.getByRole('button', { name: 'Help and navigation menu', exact: true }).click();
-    await chatPage.getByRole('button', { name: 'Ask Us — Lewis University Library Chat', exact: true }).click();
-    const loaded = await chatPage.frameLocator('#chatFrame').getByRole('heading', { name: 'Library chat loaded' })
-      .waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false);
-    check(file + ': Ask Us loads the library widget inside its iframe', loaded && requests === 1 && await chatPage.isVisible('#chatModal'));
-    check(file + ': the library chat iframe is permitted by CSP', (await chatPage.evaluate(() => window.__frameViolations)).length === 0);
-    await chatPage.$eval('#chatFrame', frame => { frame.src = 'https://unrelated.example/chat'; });
-    const blocked = await chatPage.waitForFunction(() => window.__frameViolations.some(u => u.startsWith('https://unrelated.example')), { }, { timeout: 3000 })
+    await chatPage.getByRole('button', { name: 'Ask Us — Lewis University Library help', exact: true }).click();
+    const dialog = chatPage.getByRole('dialog', { name: 'Ask Us', exact: true });
+    check(file + ': Ask Us opens without a third-party frame or request', await dialog.isVisible() && !(await dialog.locator('iframe').count()) && !requests.length);
+    for (const [name, url] of [['Search Library FAQs', 'https://lewisu.libanswers.com/'], ['Open Library chat', chatURL]]) {
+      const link = dialog.getByRole('link', { name: name + ' (opens in a new tab)', exact: true });
+      check(file + ': ' + name + ' announces its destination and opens separately',
+        await link.isVisible() && await link.getAttribute('href') === url && await link.getAttribute('target') === '_blank' &&
+        await link.getAttribute('rel') === 'noopener noreferrer');
+      const [tab] = await Promise.all([chatCtx.waitForEvent('page'), link.click()]);
+      await tab.waitForLoadState();
+      check(file + ': ' + name + ' opens the selected help page safely',
+        tab.url() === url && requests.pop() === url && !requests.length && await tab.evaluate(() => window.opener === null));
+      await tab.close();
+    }
+    await chatPage.evaluate(url => {
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      document.body.appendChild(frame);
+    }, chatURL);
+    const blocked = await chatPage.waitForFunction(() => window.__frameViolations.some(u => u.startsWith('https://lewisu.libanswers.com')), null, { timeout: 3000 })
       .then(() => true, () => false);
-    check(file + ': CSP still blocks iframe content from unrelated services', blocked && otherRequests === 0);
+    check(file + ': CSP prevents embedding the vendor widget again', blocked && !requests.length);
     await chatCtx.close();
   }
 

@@ -1,11 +1,12 @@
 /* "Plan a small trial": the optional worksheet kept with a saved use-case idea (src/js/trial-plan.js).
  * The Library supplies five questions and quotes the record beside them; what a reader writes stays in the
- * browser, goes where the saved list goes (printouts, exports, a downloaded list), and leaves with its idea.
+ * browser, joins copies and saved-list exports only by choice, and leaves with its idea.
  * Run after `python3 tools/build.py`:  node tests/trial-plan.test.js [site-dir] */
 const assert = require('assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { createContext } = require('./browser');
@@ -84,20 +85,43 @@ const ANSWER_1 = 'Students accept the first interpretation they meet.', ANSWER_2
     assert.ok(!paper.includes(QUESTIONS[4]), 'unanswered questions are not printed with a written plan');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.getElementById('planDialog').open);
-    for (const mode of ['full', 'brief']) {
+    let printNumber = 1;
+    for (const mode of ['full', 'brief']) for (const withPlans of [false, true]) {
+      assert.equal(await page.isChecked('#plans-print'), false);
+      if (withPlans) await page.check('#plans-print');
       await page.check(`input[name="print-mode"][value="${mode}"]`); await page.click('#printSaved');
-      await page.waitForFunction(n => window.__printed === n, mode === 'full' ? 2 : 3);
+      await page.waitForFunction(n => window.__printed === n, ++printNumber);
       const articles = await page.$$eval('#printRoot article', as => as.map(a => a.textContent.replace(/\s+/g, ' ').trim()));
-      assert.ok(articles[0].includes('Your plan for a small trial') && articles[0].includes(ANSWER_1) && articles[0].includes(norm(routed.sum)), mode + ': the plan prints after its idea');
+      assert.ok(articles[0].includes(norm(routed.sum)));
+      assert.equal(articles[0].includes('Your plan for a small trial'), withPlans);
+      assert.equal(articles[0].includes(ANSWER_1), withPlans, mode + ': notes require an explicit choice');
       assert.ok(!articles[1].includes('Your plan for a small trial'), mode + ': an idea without a plan prints as before');
       await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
       await page.click('.topbar [data-open-saved]');
     }
+    assert.equal(await page.isChecked('#plans-json'), false);
+    const [plain] = await Promise.all([page.waitForEvent('download'), page.click('#downloadSaved')]);
+    const plainPath = path.join(tmp, 'no-plans.json'); await plain.saveAs(plainPath);
+    const plainJSON = fs.readFileSync(plainPath, 'utf8');
+    assert.ok(!plainJSON.includes(ANSWER_1) && !('plans' in JSON.parse(plainJSON)));
+    await page.check('#plans-json');
+    assert.equal(await page.isChecked('#plans-word'), false, 'a backup does not opt in to another format');
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('#downloadSaved')]);
+    assert.match(download.suggestedFilename(), /-with-plans\.json$/);
+    assert.equal(await page.isChecked('#plans-json'), false);
     const listPath = path.join(tmp, 'list.json'); await download.saveAs(listPath);
     const list = JSON.parse(fs.readFileSync(listPath, 'utf8'));
     assert.deepEqual(list.plans[routed.id].answers, [ANSWER_1, ANSWER_2, '', '', '']);
     assert.deepEqual(Object.keys(list.plans), [routed.id]);
+    for (const withPlans of [false, true]) {
+      if (withPlans) await page.check('#plans-word');
+      const [word] = await Promise.all([page.waitForEvent('download'), page.click('#docxSaved')]);
+      const file = path.join(tmp, word.suggestedFilename()); await word.saveAs(file);
+      const xml = execFileSync('python3', ['-c', 'import sys, zipfile; print(zipfile.ZipFile(sys.argv[1]).read("word/document.xml").decode())', file], { encoding: 'utf8' });
+      assert.equal(xml.includes(ANSWER_1), withPlans);
+      assert.equal(word.suggestedFilename().endsWith('-with-plans.docx'), withPlans);
+      assert.equal(await page.isChecked('#plans-word'), false);
+    }
     await page.click(`#savedBody [data-open="${routed.id}"]`); await page.waitForSelector('#actDialog[open]');
     assert.equal(norm(await page.locator('#actDialog .trialcta [data-plan]').innerText()), 'Edit trial plan');
     /* the reader's own notes go with a copy or an export only when asked for */
@@ -111,10 +135,11 @@ const ANSWER_1 = 'Students accept the first interpretation they meet.', ANSWER_2
     await page.click('#actDialog [data-copy-text]');
     await page.waitForFunction(() => /and your trial plan\.$/.test(document.querySelector('.takeaway__status').textContent));
     const text = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(await include.isChecked(), false, 'a copy does not opt in to the next Word export');
     assert.ok(text.includes('YOUR PLAN FOR A SMALL TRIAL') && text.includes(QUESTIONS[0] + '\n' + ANSWER_1) && text.includes('One section, one week.\nI choose the passage'), 'the copied text ends with the plan');
     assert.ok(text.indexOf('YOUR PLAN FOR A SMALL TRIAL') > text.indexOf('SOURCE AND LICENSE') && text.includes('Not part of the use-case idea’s record.'), 'after the record, and marked as the reader’s own notes');
     await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.getElementById('actDialog').open);
-    pass('a plan prints by itself and after its idea in both printouts, travels in the downloaded list, and joins the exported text only when the reader chooses');
+    pass('printing a plan includes answers, while both list printouts, JSON, Word and text require opt-in');
 
     /* ── restore into another browser: its own answers are never overwritten ── */
     const other = await createContext(browser, { viewport: { width: 390, height: 844 } });
@@ -135,6 +160,65 @@ const ANSWER_1 = 'Students accept the first interpretation they meet.', ANSWER_2
     await axe(phone, 'the trial plan on a phone');
     await other.close();
     pass('restoring a list restores its plans and keeps answers already written in this browser');
+
+    /* ── a plan-only quota failure, with a retry in place and a fresh read ── */
+    const isolated = await createContext(browser, { acceptDownloads: true });
+    const restore = await isolated.newPage();
+    await restore.goto(server.url('register.html')); await ready(restore);
+    for (const retry of [false, true]) {
+      await restore.evaluate(key => {
+        const set = Storage.prototype.setItem;
+        window.allowPlanWrites = () => { Storage.prototype.setItem = set; };
+        Storage.prototype.setItem = function(k, v) {
+          if (k === key) throw new DOMException('Full', 'QuotaExceededError');
+          set.call(this, k, v);
+        };
+      }, PLANS);
+      await restore.click('.topbar [data-open-saved]');
+      await restore.setInputFiles('#restoreFile', listPath); await restore.click('#restoreConfirm');
+      const warning = await restore.textContent('#transferStatus');
+      assert.match(warning, /1 trial plan is temporary in this tab/);
+      assert.doesNotMatch(warning, /was restored/);
+      assert.deepEqual(await stored(restore, SAVED), [routed.id, second.id]);
+      assert.equal(await stored(restore, PLANS), null);
+      if (retry) {
+        await restore.evaluate(() => window.allowPlanWrites());
+        await restore.getByRole('button', { name: 'Try saving again' }).click();
+        assert.match(await restore.textContent('#transferStatus'), /1 trial plan was restored/);
+      }
+      await restore.reload(); await ready(restore);
+      assert.deepEqual(await stored(restore, SAVED), [routed.id, second.id]);
+      assert.deepEqual(await stored(restore, PLANS), retry ? list.plans : null);
+    }
+    pass('a blocked plan write leaves the ideas saved, warns before reload and allows retry without re-selecting a file');
+
+    /* ── byte limits apply to each part, including non-ASCII answers ── */
+    for (const [count, char, split] of [[0, 'a', false], [98, 'a', false], [40, '漢', true], [100, 'a', true]]) {
+      const result = await restore.evaluate(async ([count, char]) => {
+        const { Saved, A } = window.SITE, tools = window.SITE_TOOLS;
+        const ids = A.slice(0, count).map(a => a.id);
+        Saved.clear(); Saved.addAll(ids);
+        const answers = Array(5).fill(char.repeat(4000));
+        tools.fileRestore({ plans: Object.fromEntries(ids.map(id => [id, { answers }])) });
+        const files = tools.backupFiles(tools.listFile(true));
+        Saved.clear();
+        for (const file of files) tools.restoreText(await file.text());
+        return { sizes: files.map(f => f.size), count: Saved.ids().length, complete: ids.every(id =>
+          Saved.has(id) && tools.plans.of(id).answers.every(a => a === answers[0])) };
+      }, [count, char]);
+      assert.ok(result.sizes.length && result.sizes.every(size => size <= 2e6));
+      assert.equal(result.sizes.length > 1, split);
+      assert.equal(result.count, count); assert.ok(result.complete);
+    }
+    await restore.click('.topbar [data-open-saved]');
+    await restore.check('#plans-json'); await restore.click('#downloadSaved');
+    assert.equal(await restore.locator('#backupParts button').count(), 2);
+    assert.match(await restore.locator('#backupParts button').first().textContent(), /with trial plans/);
+    assert.match(await restore.textContent('#transferStatus'), /Download all 2 parts/);
+    const [part] = await Promise.all([restore.waitForEvent('download'), restore.locator('#backupParts button').first().click()]);
+    assert.match(part.suggestedFilename(), /-with-plans-part-1-of-2\.json$/);
+    await isolated.close();
+    pass('empty, near-limit, multibyte and oversized backups round-trip in restorable parts');
 
     /* ── a plan leaves with its idea, after asking ── */
     const remove = page.locator(`#savedBody .saved-item [data-unsave="${routed.id}"]:not([data-unsave-sure])`);
@@ -186,9 +270,17 @@ const ANSWER_1 = 'Students accept the first interpretation they meet.', ANSWER_2
     await tab.fill('#plan-q1', 'Written in the second tab.'); await settle(tab);
     await page.waitForFunction(() => document.getElementById('plan-q1').value === 'Written in the second tab.');
     assert.equal(await page.inputValue('#plan-q0'), 'Written in the first tab.', 'and nothing already there is lost');
-    await tab.close();
-    await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.getElementById('planDialog').open);
     pass('a worksheet open in two tabs follows what is written in the other');
+    await tab.evaluate(() => localStorage.clear());
+    await page.waitForFunction(() => !window.SITE.Saved.ids().length && !document.getElementById('planDialog').open);
+    assert.equal(await page.textContent('.topbar [data-saved-count]'), '0');
+    assert.equal(await page.evaluate(id => window.SITE_TOOLS.plans.of(id), third.id), null);
+    await tab.close();
+    await page.evaluate(id => window.SITE.Saved.add(id), second.id);
+    await page.reload(); await ready(page);
+    assert.deepEqual(await stored(page, SAVED), [second.id]);
+    assert.equal(await stored(page, PLANS), null);
+    pass('after another tab clears storage the old saved ideas and plans stay cleared through a new save and reload');
 
     assert.deepEqual(requests.filter(outbound), [], 'nothing written in a plan is sent anywhere');
     assert.deepEqual(errors, []);

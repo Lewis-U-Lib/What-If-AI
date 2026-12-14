@@ -4,7 +4,7 @@
    browser: nothing here sends a saved list, a comparison, or an export anywhere.
 
    · Compare two or three saved use-case ideas side by side, by purpose, participants, preparation,
-     access requirements, human judgment, and the route without AI. Each cell quotes the record;
+     access requirements, human judgment, and alternative participation. Each cell quotes the record;
      where a record says nothing, the cell says "Not stated" and nothing is inferred.
    · Download the saved list as a small file and restore it in another browser. No account.
    · Copy one use-case idea as text, or download it (or the whole saved list) as a Word document.
@@ -43,7 +43,7 @@ function facets(a){
   var policy = (D.pol||{})[a.pol];
   var noTool = a.op==='none' || (!a.op && (a.cap||[]).indexOf('none_required')>=0);
   var also = L.pc[a.pc] ? (a.pc==='none' && a.eq==='no_tool_needed' && a.op==='faculty_or_staff' ? 'Instructor account and approval requirements need checking' : L.pc[a.pc]) : '';
-  var gateLabel = a.ac==='student' ? (a.ar==='withheld' ? 'What students produce' : 'What students produce that the tool did not') : 'The judgment that stays with you';
+  var gateLabel = a.ac==='student' ? (noTool || a.ar==='withheld' ? 'What students produce' : 'What students produce that the tool did not') : 'The judgment that stays with you';
   return [
     ['Purpose', [
       ['Area of work', (L.focus[a.focus]||S_.pretty(a.focus))+' · '+S_.labelList((a.task||[]).map(function(t){ return S_.taskLabel(t, a.focus); }))],
@@ -57,7 +57,7 @@ function facets(a){
       ['Who uses an AI tool', S_.OPERATOR[a.op] ? S_.OPERATOR[a.op].text : NOT]]],
     ['Preparation', [
       ['AI tool needed', S_.labelList((a.cap||[]).map(function(c){ return L.capLong[c] || S_.pretty(c); })) || NOT],
-      ['What it depends on the AI tool for', a.dep || ''],
+      [noTool ? 'What the activity depends on' : 'What it depends on the AI tool for', a.dep || ''],
       ['Data', S_.sensitive(a) ? 'Involves putting '+L.sen[a.sen]+' into '+S_.dataTool(a)+'.' : ''],
       ['Disclosure built into the design', a.dis && L.dis[a.dis] && a.dis!=='none_required' ? L.dis[a.dis] : ''],
       ['Course AI policy it assumes', policy ? policy.pill+' — '+policy.label : NOT]]],
@@ -69,8 +69,8 @@ function facets(a){
       ['How the work is divided', S_.howItWorks(a) || NOT],
       [gateLabel, a.gate || ''],
       ['What the output is checked against', a.chk || '']]],
-    ['A route without AI', [
-      [S_.preparedRoute(a) ? S_.routeLabel(a) : '', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
+    ['Alternative participation', [
+      [S_.preparedRoute(a) ? S_.routeLabel(a)+' • The instructor supplies AI-generated material.' : '', typeof a.na==='string' && a.na.trim() ? a.na : noTool ? 'This use-case idea runs without any AI tool.' :
         a.op==='optional' ? 'The use-case idea as described is complete without an AI tool; the AI step it mentions is optional.' : 'The record describes no route without AI.']]]
   ];
 }
@@ -82,7 +82,7 @@ function cellHTML(pairs){
 }
 function compareTableHTML(ids, print){
   var list = ids.map(act).filter(Boolean), all = list.map(facets);
-  var h = '<table class="cmp"><caption class="sr-only">'+list.length+' saved use-case ideas compared by purpose, participants, preparation, access requirements, human judgment, and the route without AI</caption>'+
+  var h = '<table class="cmp"><caption class="sr-only">'+list.length+' saved use-case ideas compared by purpose, participants, preparation, access requirements, human judgment, and alternative participation</caption>'+
     '<thead><tr><th scope="col" class="cmp__corner"><span class="sr-only">Aspect</span></th>'+list.map(function(a){
       return '<th scope="col"><span class="kicker">'+esc(S_.kickerOf(a))+'</span><span class="cmp__t">'+esc(a.t)+'</span>'+
         (print ? '' : '<button type="button" class="btn btn--sm" data-open="'+esc(a.id)+'">View details<span class="sr-only"> of '+esc(a.t)+'</span></button>')+'</th>';
@@ -122,20 +122,40 @@ function printCompare(){
 var FORMAT = 'what-if-ai-saved-list', lastMessage = '';
 var MAXFILE = 2e6, MAXIDEAS = 3000, IDSHAPE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/;
 var pending = null;                    /* a file that was read and checked, waiting for the reader to add it: {data, summary} */
+Saved.onChange(function(ids, persistent, changedKey){
+  if(changedKey===null || !ids.length){ pending = null; lastMessage = ''; }
+});
 function transferHTML(hasItems){
   return '<div class="transfer"><h3 class="transfer__h">Move this list to another browser</h3>'+
     '<p>'+(hasItems ? 'Download the list as a small file, then restore it in another browser or on another device. ' : 'If you downloaded a list of saved use-case ideas, restore it here. ')+
-    'The file is read in this browser and is not uploaded anywhere. There is still no account.</p><div class="transfer__actions">'+
+    'The file is read in this browser and is not uploaded anywhere. There is still no account.</p>'+
+    (hasItems ? planChoiceHTML('json', 'in this backup so I can restore my answers') : '')+
+    '<div class="transfer__actions">'+
     (hasItems ? '<button type="button" class="btn btn--sm" id="downloadSaved">Download this list</button>' : '')+
     '<button type="button" class="btn btn--sm" id="restoreSaved">Restore a list from a file</button></div>'+
     '<p class="transfer__status" id="transferStatus" role="status">'+esc(lastMessage)+'</p>'+
-    (pending ? '<div class="confirm transfer__preview" id="restorePreview"><p>'+esc(pending.summary)+'</p>'+
-      '<button type="button" class="btn btn--sm" id="restoreConfirm">Add to my saved list</button> <button type="button" class="btn btn--sm btn--quiet" id="restoreCancel">Cancel</button></div>' : '')+
+    (hasItems ? '<div class="transfer__actions" id="backupParts"></div>' : '')+
+    (pending ? '<div class="confirm transfer__preview" id="restorePreview"><p>'+esc(pending.retry ? 'The file is still available in this tab.' : pending.summary)+'</p>'+
+      '<button type="button" class="btn btn--sm" id="restoreConfirm">'+(pending.retry ? 'Try saving again' : 'Add to my saved list')+'</button> <button type="button" class="btn btn--sm btn--quiet" id="restoreCancel">'+(pending.retry ? 'Dismiss' : 'Cancel')+'</button></div>' : '')+
     '</div>'+
     (hasItems ? '<div class="transfer"><h3 class="transfer__h">Take the whole list into a document</h3>'+
-      '<p>One Word document with every saved use-case idea as written, each with its source, license, attribution, and change notes'+
-      (window.SITE_TOOLS.plans ? ', followed by any trial plan you have written for it' : '')+'. It is made in this browser.</p>'+
+      '<p>One Word document with every saved use-case idea as written, each with its source, license, attribution, and change notes. It is made in this browser.</p>'+
+      planChoiceHTML('word', 'in this Word document')+
       '<div class="transfer__actions"><button type="button" class="btn btn--sm" id="docxSaved">Download all as a Word document</button></div></div>' : '');
+}
+/* The three list formats have independent, one-use choices. Never carry consent
+   from making a private backup over to printing or sharing another document. */
+function planChoiceHTML(kind, label){
+  var plans = window.SITE_TOOLS.plans;
+  if(!plans) return '';
+  return '<label class="check takeaway__plan" data-list-option'+(Saved.ids().some(plans.has) ? '' : ' hidden')+'>'+
+    '<input type="checkbox" id="plans-'+kind+'"> Include my trial plans '+esc(label)+'. Anyone with a copy can read my answers.</label>';
+}
+function takePlanChoice(kind){
+  var box = document.getElementById('plans-'+kind);
+  if(!box || !box.checked || box.parentNode.hidden) return false;
+  box.checked = false;
+  return true;
 }
 function saveBlob(name, blob){
   var url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -147,17 +167,54 @@ function say(msg){
   var box = document.getElementById('transferStatus'); if(box) box.textContent = msg;
   S_.announce(msg);
 }
-function listFile(){
+function listFile(withPlans){
   var ideas = Saved.ids().map(function(id){ var a = act(id); return {id: a ? a.id : id, title: a ? a.t : ''}; });
-  var extra = window.SITE_TOOLS.fileExtra ? window.SITE_TOOLS.fileExtra() : null;      /* e.g. trial plans */
+  var extra = withPlans && window.SITE_TOOLS.fileExtra ? window.SITE_TOOLS.fileExtra() : null;
   var data = {format: FORMAT, version: 1, exported: new Date().toISOString(), from: 'What If AI and The Register, Lewis University Library', ideas: ideas};
   if(extra) Object.keys(extra).forEach(function(k){ data[k] = extra[k]; });
   return data;
 }
+/* Split between ideas, never within a plan. Use the actual encoded file size,
+   including multibyte characters, and the very same limits used on restore. */
+function backupFiles(data){
+  var files = [];
+  function add(part){
+    var file = new Blob([JSON.stringify(part, null, 2)], {type:'application/json'});
+    if(file.size <= MAXFILE && part.ideas.length <= MAXIDEAS){ files.push(file); return true; }
+    if(part.ideas.length < 2) return false;
+    function subset(ideas){
+      var copy = {format:part.format, version:part.version, exported:part.exported, from:part.from, ideas:ideas};
+      if(part.plans) ideas.forEach(function(idea){
+        if(!part.plans[idea.id]) return;
+        if(!copy.plans) copy.plans = {};
+        copy.plans[idea.id] = part.plans[idea.id];
+      });
+      return copy;
+    }
+    var middle = Math.floor(part.ideas.length / 2);
+    return add(subset(part.ideas.slice(0, middle))) && add(subset(part.ideas.slice(middle)));
+  }
+  return add(data) ? files : [];
+}
 function downloadList(){
-  var data = listFile();
-  saveBlob('saved-use-case-ideas-'+stamp()+'.json', new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
-  say('Downloaded a list of '+num(data.ideas.length)+' saved use-case idea'+(data.ideas.length===1?'':'s')+'. Restore it from Saved use-case ideas in another browser.');
+  var data = listFile(takePlanChoice('json')), files = backupFiles(data);
+  var name = 'saved-use-case-ideas-'+stamp()+(data.plans ? '-with-plans' : '');
+  var host = document.getElementById('backupParts');
+  host.textContent = '';
+  if(!files.length){ say('An entry is too large to restore. Nothing was downloaded. Try downloading without trial plans.'); return; }
+  if(files.length > 1){
+    var message = 'This backup exceeds the limit for a single file. Download all '+num(files.length)+' parts and restore each separately.'+(data.plans ? ' These files contain your trial plans.' : '');
+    files.forEach(function(file, i){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn btn--sm';
+      btn.textContent = 'Download part '+(i+1)+' of '+files.length+(data.plans ? ' with trial plans' : '');
+      btn.addEventListener('click', function(){ saveBlob(name+'-part-'+(i+1)+'-of-'+files.length+'.json', file); });
+      host.appendChild(btn);
+    });
+    say(message); lastMessage = ''; host.firstChild.focus(); return;
+  }
+  saveBlob(name+'.json', files[0]);
+  say('Downloaded a list of '+num(data.ideas.length)+' saved use-case idea'+(data.ideas.length===1?'':'s')+(data.plans ? ' with trial plans.' : ' without trial plans.')+' Restore it from Saved use-case ideas in another browser.');
 }
 /* Reads and checks a file without changing anything. Returns {error} or {data, summary}; the summary is what the
    reader sees before choosing to add the file's contents. */
@@ -186,9 +243,10 @@ function inspect(text){
 }
 /* adds a checked file's contents; returns the message shown to the reader */
 function apply(found){
-  var added = 0, already = 0;
-  found.ids.forEach(function(id){ if(Saved.has(id)){ already++; return; } Saved.add(id); added++; });
-  var extra = window.SITE_TOOLS.fileRestore ? window.SITE_TOOLS.fileRestore(found.data) : '';     /* e.g. trial plans */
+  var already = found.ids.filter(Saved.has).length, added = found.ids.length - already;
+  if(added || !Saved.isPersistent()) Saved.addAll(found.ids);
+  var extra = window.SITE_TOOLS.fileRestore ? window.SITE_TOOLS.fileRestore(found.data, found.ids) : '';
+  found.retry = !Saved.isPersistent() || !!(extra && window.SITE_TOOLS.plans && !window.SITE_TOOLS.plans.isPersistent());
   var parts = ['Added '+num(added)+' use-case idea'+(added===1?'':'s')+' from the file.'];
   if(already) parts.push(num(already)+(already===1?' was':' were')+' already saved.');
   if(extra) parts.push(extra);
@@ -214,9 +272,12 @@ function restoreFile(file){
 }
 function finishRestore(add){
   var found = pending; pending = null; if(!found) return;
-  lastMessage = add ? apply(found) : 'Nothing was added from the file.';
+  if(add){
+    lastMessage = apply(found);
+    if(found.retry) pending = found;
+  } else if(!found.retry) lastMessage = 'Nothing was added from the file.';
   S_.renderSaved(); say(lastMessage);
-  var b = document.getElementById('restoreSaved'); if(b) b.focus();
+  var b = document.getElementById(pending ? 'restoreConfirm' : 'restoreSaved'); if(b) b.focus();
 }
 
 /* ─────────── one use-case idea as text or as a Word document ─────────── */
@@ -275,7 +336,12 @@ function status(btn, msg){
   return box;
 }
 /* the reader chooses, each time, whether their own trial plan goes with a copy or an export */
-function wantsPlan(btn){ var box = btn && btn.closest('.takeaway') ? btn.closest('.takeaway').querySelector('[data-plan-opt]:not([hidden]) [data-include-plan]') : null; return !!(box && box.checked); }
+function wantsPlan(btn){
+  var box = btn && btn.closest('.takeaway') ? btn.closest('.takeaway').querySelector('[data-plan-opt]:not([hidden]) [data-include-plan]') : null;
+  if(!box || !box.checked) return false;
+  box.checked = false;
+  return true;
+}
 function copyIdea(id, btn){
   var a = act(id); if(!a) return;
   var plan = wantsPlan(btn), text = asText(a, plan), ok = function(){ status(btn, 'Copied “'+a.t+'” as text, with its source, license, and attribution'+(plan?', and your trial plan':'')+'.'); };
@@ -322,10 +388,10 @@ function run(t, bold){ return '<w:r>'+(bold?'<w:rPr><w:b/></w:rPr>':'')+'<w:t xm
 function para(style, runs){ return '<w:p>'+(style?'<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>':'')+runs+'</w:p>'; }
 var STYLE = {title:'Title', meta:'Subtitle', h2:'Heading1', h3:'Heading2', small:'Small', li:'ListItem'};
 function docxBlob(a, withPlan){ return docxOf(blocks(a, withPlan)); }
-/* every saved use-case idea in one document, each starting a new page, with any trial plan written for it */
-function docxAll(ids){
+/* every saved use-case idea in one document, with plans only on request */
+function docxAll(ids, withPlans){
   var list = [];
-  ids.map(act).filter(Boolean).forEach(function(a, i){ if(i) list.push({k:'break'}); list = list.concat(blocks(a, true)); });
+  ids.map(act).filter(Boolean).forEach(function(a, i){ if(i) list.push({k:'break'}); list = list.concat(blocks(a, withPlans)); });
   return docxOf(list);
 }
 function docxOf(list){
@@ -368,8 +434,9 @@ function exportDocx(id, btn){
 }
 function exportAll(){
   var ids = Saved.ids().filter(act); if(!ids.length) return;
-  saveBlob('saved-use-case-ideas-'+stamp()+'.docx', docxAll(ids));
-  say('Downloaded '+num(ids.length)+' saved use-case idea'+(ids.length===1?'':'s')+' as one Word document, each with its source, license, and attribution.');
+  var withPlans = takePlanChoice('word');
+  saveBlob('saved-use-case-ideas-'+stamp()+(withPlans ? '-with-plans' : '')+'.docx', docxAll(ids, withPlans));
+  say('Downloaded '+num(ids.length)+' saved use-case idea'+(ids.length===1?'':'s')+' as one Word document, each with its source, license, and attribution.'+(withPlans ? ' Your trial plans are included.' : ' Your trial plans are omitted.'));
 }
 
 /* ─────────── wiring ─────────── */
@@ -378,6 +445,10 @@ function init(){
   var input = document.getElementById('restoreFile');
   if(input) input.addEventListener('change', function(){ restoreFile(input.files && input.files[0]); input.value = ''; });
   document.addEventListener('change', function(e){
+    if(e.target.id==='plans-json'){
+      var parts = document.getElementById('backupParts');
+      if(parts && parts.firstChild){ parts.textContent = ''; say(''); }
+    }
     var box = e.target && e.target.matches && e.target.matches('input[data-compare]') ? e.target : null; if(!box) return;
     var id = box.getAttribute('data-compare');
     if(box.checked){
@@ -414,6 +485,7 @@ function click(e){
 }
 
 window.SITE_TOOLS = {init:init, click:click, compareBarHTML:compareBarHTML, compareCheckHTML:compareCheckHTML, transferHTML:transferHTML, exportHTML:exportHTML,
+  planChoiceHTML:planChoiceHTML, takePlanChoice:takePlanChoice, backupFiles:backupFiles,
   /* for tests and for the trial plan (src/js/trial-plan.js) */
   facets:facets, blocks:blocks, asText:asText, docxBlob:docxBlob, docxAll:docxAll, listFile:listFile, restoreText:restoreText, inspect:inspect, saveBlob:saveBlob, act:act, para:para, run:run, zip:zip};
 })();

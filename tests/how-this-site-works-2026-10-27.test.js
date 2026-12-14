@@ -13,14 +13,14 @@ const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
 
 const FINDER='Results come from fixed matching rules set by the Library. No AI system reads your answers or generates your results, and your answers stay in this browser.';
 const REGISTER='Every entry is a fixed, static record you can read, search, and print; nothing is generated as you browse.';
-const MADE='AI assistance was used to realize this resource, utilized for coding, collation, editing, and certain visual elements.';
+const MADE='We used AI for coding, collation, editing and some visual elements.';
 /* the November 2 disclosure: the tools used, and the two frameworks it names, each linked to Stanford HAI's definition */
 const DISCLOSED=MADE+' Claude Opus 5.5, Claude Fable, ChatGPT GPT-6 Astra, and Canva AI were employed in building the resource and followed a Human-Centered AI framework (HCAI) and Human-in-the-Loop deployment (HITL).';
 const FRAMEWORKS=[['Human-Centered AI framework (HCAI)','https://hai.stanford.edu/ai-definitions/what-is-human-centered-ai'],['Human-in-the-Loop deployment (HITL)','https://hai.stanford.edu/ai-definitions/what-is-human-in-the-loop']];
 /* what a sighted reader sees: the text without screen-reader-only additions such as "(opens in a new tab)" */
 const shown=(p,sel)=>p.$eval(sel,e=>{const c=e.cloneNode(true);c.querySelectorAll('.sr-only').forEach(n=>n.remove());return c.textContent;}).then(norm);
 const framed=(p,sel)=>p.$$eval(sel+' a',as=>as.map(a=>[a.firstChild.textContent.trim(),a.getAttribute('href'),a.target,a.querySelector('.sr-only')?.textContent.trim()]));
-const ASKUS='During staffed hours, Ask Us connects you to library staff. At other times it shows a set menu of answers written by the Library and a form for leaving your email. No AI system writes the replies.';
+const ASKUS='Library staff answer chat during staffed hours. After hours, choose from answers written by the Library or leave your email for a reply. No AI system writes the replies.';
 const TITLES=['What If AI','The Register','What leaves your browser','Ask Us','Links to other sites','How it was made'];
 
 (async()=>{
@@ -124,7 +124,7 @@ const TITLES=['What If AI','The Register','What leaves your browser','Ask Us','L
       const dir=name=>((csp.split(';').map(s=>s.trim()).find(s=>s.startsWith(name+' '))||'').split(/\s+/).slice(1));
       const endpoint=CFG.analytics.host_url.replace(/\/$/,'')+'/api/send';
       assert.deepEqual(dir('connect-src').sort(),["'self'",endpoint].sort(),f+': the page may contact only its own site and the visit counter');
-      assert.deepEqual(dir('frame-src'),['https://lewisu.libanswers.com'],f+': the only embedded service is the library’s Ask Us chat');
+      assert.deepEqual(dir('frame-src'),["'none'"],f+': external services cannot be embedded');
       const tag=await p.$eval('script[data-website-id]',s=>({search:s.dataset.excludeSearch,hash:s.dataset.excludeHash}));
       assert.deepEqual(tag,{search:'true',hash:'true'},f+': visit counting leaves out search text and the answers after #');
     }
@@ -140,7 +140,7 @@ const TITLES=['What If AI','The Register','What leaves your browser','Ask Us','L
       }
     }
     await ctx.close();
-    pass('facts: each page can contact only itself and the visit counter, embeds only Ask Us, and visit counting omits answers and search text');
+    pass('facts: each page can contact only itself and the visit counter, embeds no external services, and visit counting omits answers and search text');
     pass('the footer disclosure on every page matches “How it was made”');
   }finally{await browser.close();await server.close();}
   console.log('\n'+count+' checks passed.');

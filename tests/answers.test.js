@@ -84,8 +84,10 @@ const norm = value => String(value).replace(/\s+/g, ' ').trim();
       const slideText = n => page.$eval(`#tourDialog [data-slide]:nth-child(${n})`, s => s.textContent.replace(/\s+/g, ' '));
       assert.match(await slideText(2), /selecting an answer a second time clears it/);
       const compare = await slideText(6);
-      for (const word of ['Compare selected', 'purpose, participants, preparation, access requirements, human judgment, and the route without AI', 'Not stated', 'Nothing is ranked or scored'])
+      for (const word of ['Compare selected', 'purpose, participants, preparation, access requirements, human judgment, and alternative participation', 'Not stated', 'Nothing is ranked or scored'])
         assert.ok(compare.includes(word), 'the comparison step says: ' + word);
+      const planNotice = 'Your answers stay in this browser unless you print your plan or choose to include them in a copy, download, or saved-list printout.';
+      assert.ok((await slideText(7)).includes(planNotice), 'the planning step explains how answers can leave the browser');
       const feedback = await slideText(9);
       for (const word of ['Give feedback', 'no name or email is collected', 'a license or attribution looks wrong', 'Ask Us'])
         assert.ok(feedback.includes(word), 'the feedback step says: ' + word);
@@ -106,6 +108,7 @@ const norm = value => String(value).replace(/\s+/g, ' ').trim();
       await page.click('.hdr [data-open-register-tour]'); await page.waitForSelector('#rtour[open]');
       const rTitles = await page.$$eval('#rtour [data-slide] h3', list => list.map(h => h.textContent.trim()));
       assert.equal(rTitles.length, 9);
+      assert.ok((await page.textContent('#rtour [data-slide]:nth-child(7)')).includes(planNotice), 'The Register explains how answers can leave the browser');
       assert.deepEqual(rTitles.slice(6), ['Saving and printing', 'Comparing saved use-case ideas', 'Feedback and corrections']);
       assert.ok((await page.$eval('#rtour [data-slide]:nth-child(8)', s => s.textContent.replace(/\s+/g, ' '))).includes('Nothing is ranked or scored'));
       assert.deepEqual(errors, []);
