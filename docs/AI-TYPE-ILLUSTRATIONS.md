@@ -9,12 +9,12 @@ Generated and repainted with OpenAI image generation on October 28, 2026, using 
 ## Asset contract
 
 - `src/img/types-<key>.webp`: one transparent 1536 × 1024 atlas per type, encoded at quality 88 with full-quality alpha.
-- Each atlas arranges five scenes in three columns and two rows. Reading order: What it does; Inputs and outputs; Illustrative faculty use; Limits and open questions; References; unused space.
-- `src/css/register-types.css` gives each scene an individually measured viewport, with transparent padding around its full painted extent. A centered `::before` displays the selected region at its original proportions inside the unchanged square layout slot. The `--art-size` and `--art-position` properties select the region; `--art-width` and `--art-height` fit it within 94% of the slot. This retains watercolor edges that extend beyond a nominal 512-pixel grid boundary, without clipping or showing neighboring artwork.
+- Each atlas arranges five scenes in three columns and two rows. The top row shows What it does, Inputs and outputs, and Illustrative faculty use. The lower row shows Limits and open questions and Current examples, followed by one unused space. The fifth painting originally illustrated the separate References slide.
+- In `src/css/register-types.css`, `--art-size` and `--art-position` select a measured scene. The ratio of the unitless `--art-width` to `--art-height` gives its painted viewport the same proportions as the original. The scene fills the available width or height while retaining the transparent edges around the watercolor.
 - WebP encoding preserves the generated canvas and transparency. The illustrations are repainted by image generation; the site selects their display regions with CSS.
 - The existing build fingerprints the images and rewrites their CSS URLs. Only an opened type needs its atlas; subsequent slides reuse that asset.
 - Artwork has `aria-hidden="true"`, contains no required information, and never takes focus. The complete textual explanation and citations stay readable if images are unavailable.
-- Desktop slides put the drawing alongside the text; narrow screens put a smaller drawing above it. Navigation remains in the fixed dialog footer. No animation or automatic advance was added.
+- Desktop slides give 46% of the content width to the painting alongside the text. Narrow screens stack the painting above the text. In short windows the entire dialog can scroll to keep the footer controls reachable.
 
 ## Illustration map
 

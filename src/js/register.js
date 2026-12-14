@@ -3,7 +3,7 @@
    Sections: activities (search + filters), types of AI systems, course AI
    policies, and sources, with a How to use dialog. Routing is by hash so every view has an
    address: #activities, #ai-types, #policies, #sources, #about,
-   #act=<id> (opens an activity), #src=<id> (a source),
+   #type-ref-<number> (an AI guide reference), #act=<id> (opens an activity), #src=<id> (a source),
    #activities?cap=text_chat&pol=open (a filtered list),
    #sources?task=verifying-ai-output&page=2 (a view of the source catalog).
 ════════════════════════════════════════════════════════════ */
@@ -232,20 +232,17 @@ function resetF(){ F = blankF(F.sort); }
 function typeCitations(refs){
   return (refs || []).map(function(id){
     var s = R.types.sources.filter(function(x){return x.id===id;})[0];
-    return S_.externalLink(s.url,'['+id+']',' class="type-cite" aria-label="Source '+id+': '+esc(s.cite || s.title)+' (opens in a new tab)"');
+    return '<a class="type-cite" href="#type-ref-'+id+'" aria-label="Source '+id+', '+esc(s.cite || s.title)+'">['+id+']</a>';
   }).join('');
 }
 function typeParagraph(p){return '<p>'+esc(p.text)+typeCitations(p.refs)+'</p>';}
-function typeReferences(ids){
-  return '<ol class="type-sources">'+R.types.sources.filter(function(s){return !ids || ids.indexOf(s.id)!==-1;}).map(function(s){
-    // A reference shows its citation and nothing else. Publication types and consulted sections stay in
-    // content/ai-type-guide.json and the research ledger.
-    return '<li value="'+s.id+'">'+S_.externalLink(s.url,esc(s.title)+'<span class="sr-only"> (opens in a new tab)</span>')+'</li>';
+function typeReferences(){
+  return '<ol class="type-sources">'+R.types.sources.map(function(s){
+    return '<li id="type-ref-'+s.id+'" value="'+s.id+'">'+S_.externalLink(s.url,esc(s.title)+'<span class="sr-only"> (opens in a new tab)</span>')+'</li>';
   }).join('')+'</ol>';
 }
 var typeDialog = document.getElementById('aiTypeDialog');
-/* Each capability or system entry is a five-slide carousel in the walkthroughs' style: the four explanation
-   fields, then References. It never advances by itself; the last slide's Next returns to the types. */
+/* Four explanations followed by current examples. Citations lead to the shared list below the cards. */
 var TYPE_SLIDES = [['What it does','does'],['Inputs and outputs','io'],['Illustrative faculty use','why'],['Limits and open questions','limits']];
 var typeSlide = 0;
 function typeSlideTo(i){
@@ -254,18 +251,20 @@ function typeSlideTo(i){
   /* A citation can own focus when an arrow key changes the slide. Move that focus
      into the incoming slide before hiding the old one; footer controls keep focus. */
   var activeSlide = document.activeElement.closest('[data-type-slide]');
-  var transferFocus = activeSlide && activeSlide!==slides[i];
+  var overview = typeDialog.querySelector('.type-dialog__description');
+  var transferFocus = (activeSlide && activeSlide!==slides[i]) || (i!==0 && overview.contains(document.activeElement));
   slides[i].hidden = false;
   if(transferFocus) slides[i].focus({preventScroll:true});
+  overview.hidden = i!==0;
+  [].forEach.call(typeDialog.querySelectorAll('.type-slide__art'), function(art,n){ art.hidden = n!==i; });
   typeSlide = i;
   slides.forEach(function(sl, n){ sl.hidden = n!==i; });
   document.getElementById('typePos').textContent = (i+1)+' of '+slides.length;
   document.getElementById('typePrev').setAttribute('aria-disabled', String(i===0));
   document.getElementById('typeNext').querySelector('.tour__nextlabel').textContent = i===slides.length-1 ? 'Back to types' : 'Next';
   [].forEach.call(typeDialog.querySelectorAll('[data-type-dot]'), function(d, n){ if(n===i) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
-  var deck = typeDialog.querySelector('.type-deck'), body = typeDialog.querySelector('.dlg__body');
-  /* keep the start of the new slide in view when the reader has scrolled past it */
-  if(deck && body && deck.getBoundingClientRect().top < body.getBoundingClientRect().top) body.scrollTop += deck.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+  // Start each new scene at its top, including when the previous slide had long text.
+  typeDialog.querySelector('.dlg__body').scrollTop = 0;
 }
 var typeReturn = null;
 var typeNavigating = false;
@@ -318,8 +317,7 @@ function typeActivityLink(t){
   if(t.caps && t.caps.length && t.n) return '<a class="btn btn--sm" data-type-activities href="#activities?cap='+t.caps[0]+'">See '+S_.num(t.n)+' related use-case idea'+(t.n===1?'':'s')+'</a>';
   return '';
 }
-/* Current examples are a slide of their own, before References, and a button in the footer jumps to it.
-   (They used to sit in a disclosure under every slide, where they competed with Next.) */
+/* The footer shortcut goes straight to the final slide. */
 function typeExampleItems(t){ return (window.REGISTER_TYPE_EXAMPLES.types[t.key] || []); }
 function typeExamplesSlide(t){
   var examples = window.REGISTER_TYPE_EXAMPLES, items = typeExampleItems(t);
@@ -343,39 +341,35 @@ function openType(key, opener){
   typeDialog.querySelector('.kicker').textContent = key==='noai' || key==='institutional' ? 'Access and teaching choices' : 'Types of AI systems';
   var refs = t.citations || {};
   var h = '<p class="type-dialog__description"><span class="type-field-text">'+esc(t.what)+'</span>'+typeCitations(refs.what)+'</p>';
-  var cited = [], foot;
+  var foot;
   if(key!=='noai'){
-    Object.keys(refs).forEach(function(field){cited=cited.concat(refs[field]);});
-    /* slides, like the walkthroughs: four explanation fields, current examples where there are any, then the
-       references the fields cite. Each entry: [title, body, illustration (a crop number, or '' for none)] */
-    var deck = TYPE_SLIDES.map(function(row, i){
-      return [row[0], '<h3>'+esc(row[0])+'</h3><p><span class="type-field-text">'+esc(t[row[1]])+'</span>'+typeCitations(refs[row[1]])+'</p>', i];
+    var deck = TYPE_SLIDES.map(function(row){
+      return [row[0], '<h3>'+esc(row[0])+'</h3><p><span class="type-field-text">'+esc(t[row[1]])+'</span>'+typeCitations(refs[row[1]])+'</p>'];
     });
     var examples = typeExamplesSlide(t), examplesAt = -1;
-    if(examples){ examplesAt = deck.length; deck.push(['Current examples', examples, '']); }
-    deck.push(['References', '<h3>References</h3>'+typeReferences(cited), TYPE_SLIDES.length]);
-    var slides = deck.map(function(d){return d[1];}), titles = deck.map(function(d){return d[0];});
-    h += '<section class="type-info type-deck" aria-roledescription="carousel" aria-label="'+(key==='institutional'?'More about this choice':'More about this type')+'">'+
-      '<div class="type-deck__slides" aria-live="polite">'+slides.map(function(body, i){
-        var art = deck[i][2];
-        return '<div class="type-slide'+(art===''?' type-slide--wide':'')+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+slides.length+': '+esc(titles[i])+'" tabindex="-1" data-type-slide'+(i?' hidden':'')+'>'+
-          (art==='' ? '' : '<div class="type-slide__art type-slide__art--'+esc(key)+' type-slide__art--'+art+'" aria-hidden="true"></div>')+
-          '<div class="type-slide__text">'+body+'</div></div>';
-      }).join('')+'</div></section>';
+    if(examples){ examplesAt = deck.length; deck.push(['Current examples', examples]); }
+    var titles = deck.map(function(d){return d[0];});
+    // The picture spans the overview and the active explanation. Keep the text in reading order.
+    h = '<div class="type-spread"><div class="type-artwork" aria-hidden="true">'+deck.map(function(_,i){
+      return '<div class="type-slide__art type-slide__art--'+esc(key)+' type-slide__art--'+i+'" aria-hidden="true"'+(i?' hidden':'')+'></div>';
+    }).join('')+'</div><div class="type-copy">'+h+
+      '<section class="type-info type-deck" aria-roledescription="carousel" aria-label="'+(key==='institutional'?'More about this choice':'More about this type')+'">'+
+      '<div class="type-deck__slides" aria-live="polite">'+deck.map(function(slide, i){
+        return '<div class="type-slide" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+deck.length+': '+esc(slide[0])+'" tabindex="-1" data-type-slide'+(i?' hidden':'')+'>'+
+          '<div class="type-slide__text">'+slide[1]+'</div></div>';
+      }).join('')+'</div></section></div></div>';
     var nEx = typeExampleItems(t).length;
     foot = '<div class="type-deck__links">'+typeActivityLink(t)+
       (examplesAt<0 ? '' : '<button type="button" class="btn btn--sm" data-type-goto="'+examplesAt+'" aria-label="Current examples: '+nEx+(nEx===1?' tool':' tools')+'">Examples ('+nEx+')</button>')+
       '</div><div class="type-deck__nav">'+
       '<button type="button" class="btn btn--sm" id="typePrev" aria-disabled="true">'+icon('i-arrow-left')+' Previous</button>'+
-      '<p class="tour__pos readout" id="typePos">1 of '+slides.length+'</p>'+
+      '<p class="tour__pos readout" id="typePos">1 of '+deck.length+'</p>'+
       '<div class="tour__dots" role="group" aria-label="Go to a slide">'+titles.map(function(title, i){
         return '<button type="button" class="tour__dot" data-type-dot="'+i+'" aria-label="Slide '+(i+1)+': '+esc(title)+'"'+(i?'':' aria-current="step"')+'><span class="lamp"></span></button>';
       }).join('')+'</div>'+
       '<button type="button" class="btn btn--sm btn--primary" id="typeNext"><span class="tour__nextlabel">Next</span> '+icon('i-arrow-right')+'</button></div>';
   } else {
     h += typeParagraph(R.types.no_ai.rationale)+'<p>'+esc(R.types.no_ai.suggestion)+'</p>';
-    cited = R.types.no_ai.rationale.refs;
-    h += '<section class="type-evidence" aria-labelledby="typeEvidenceHeading"><h3 id="typeEvidenceHeading">References</h3>'+typeReferences(cited)+'</section>';
     foot = typeActivityLink(t)+'<button type="button" class="btn btn--sm btn--quiet" data-close>Back to types</button>';
   }
   typeDialog.querySelector('.dlg__body').innerHTML = h;
@@ -384,6 +378,13 @@ function openType(key, opener){
   S_.openDialog(typeDialog, opener);
 }
 document.addEventListener('click', function(e){
+  var citation = e.target.closest('.type-cite');
+  if(citation && e.button===0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+    e.preventDefault();
+    followTypeCitation(citation);
+    return;
+  }
+  if(e.target.closest('[data-type-return]')){ history.back(); return; }
   var opener = e.target.closest('[data-open-type]');
   if(opener){ openType(opener.getAttribute('data-open-type'),opener); return; }
   if(e.target.closest('[data-type-activities]')){
@@ -392,6 +393,75 @@ document.addEventListener('click', function(e){
   }
 });
 
+// Save the reader's place on the reference entry, so Back and Forward can repeat the trip.
+var typeOrigin = null;
+function followTypeCitation(link){
+  var inDialog = typeDialog.contains(link);
+  var origin = {
+    key: inDialog ? typeDialog.getAttribute('data-type') : '',
+    slide: typeSlide,
+    marker: [].indexOf.call((inDialog ? typeDialog : document.getElementById('ai-types')).querySelectorAll('.type-cite'), link),
+    scroll: window.scrollY,
+    bodyScroll: typeDialog.querySelector('.dlg__body').scrollTop,
+    dialogScroll: typeDialog.scrollTop
+  };
+  // A reader can scroll back up from a reference and choose another citation.
+  if(location.hash!=='#ai-types') history.replaceState({reg:1}, '', '#ai-types');
+  history.pushState({reg:1, typeOrigin:origin}, '', link.hash);
+  routed = '#ai-types';
+  route(false);
+}
+function clearTypeReference(){
+  var row = document.querySelector('.type-sources .is-current');
+  if(row){
+    row.classList.remove('is-current');
+    var back = row.querySelector('[data-type-return]');
+    if(back) back.remove();
+  }
+  typeOrigin = null;
+}
+function showTypeReference(row){
+  show('ai-types', false);
+  base = location.hash;
+  typeOrigin = (history.state || {}).typeOrigin || null;
+  row.closest('details').open = true;
+  row.classList.add('is-current');
+  if(typeOrigin){
+    var label = !typeOrigin.key ? 'Back to citation' : typeOrigin.key==='noai' ? 'Back to teaching choice' : 'Back to slide '+(typeOrigin.slide+1);
+    row.insertAdjacentHTML('beforeend','<button type="button" class="btn btn--sm" data-type-return>'+icon('i-arrow-left')+esc(label)+'</button>');
+  }
+  var link = row.querySelector('a');
+  link.focus({preventScroll:true});
+  // History can restore scroll position after popstate. Center the entry once layout settles.
+  function align(){
+    if(location.hash!=='#'+row.id || document.querySelector('dialog[open]')) return;
+    if(document.activeElement===document.body) link.focus({preventScroll:true});
+    row.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  requestAnimationFrame(align);
+  if(document.fonts && document.fonts.status==='loading') document.fonts.ready.then(align);
+}
+function resumeTypeCitation(origin){
+  show('ai-types', false);
+  base = '#ai-types';
+  var container = document.getElementById('ai-types');
+  if(origin.key){
+    var card = document.getElementById('ty-'+origin.key);
+    if(!card) return;
+    window.scrollTo({top:origin.scroll,behavior:'instant'});
+    openType(origin.key, card.querySelector('[data-open-type]'));
+    typeSlideTo(origin.slide);
+    container = typeDialog;
+    typeDialog.querySelector('.dlg__body').scrollTop = origin.bodyScroll;
+    typeDialog.scrollTop = origin.dialogScroll;
+  }
+  var link = container.querySelectorAll('.type-cite')[origin.marker];
+  if(link) requestAnimationFrame(function(){
+    if(location.hash!=='#ai-types' || !link.getClientRects().length) return;
+    link.focus({preventScroll:true});
+    link.scrollIntoView({block:origin.key?'nearest':'center',behavior:'instant'});
+  });
+}
 function typeCard(t){
   return '<article class="type type--compact" aria-labelledby="ty-'+t.key+'"><div class="type__head"><div class="type__icon" aria-hidden="true">'+icon(t.icon)+'</div>'+
     '<h4 id="ty-'+t.key+'"><button type="button" class="type-launch" data-open-type="'+t.key+'" aria-haspopup="dialog" aria-controls="aiTypeDialog" aria-describedby="ty-desc-'+t.key+'">'+esc(t.name)+'</button></h4></div>'+
@@ -863,7 +933,10 @@ function applyQuery(qs){
    never re-renders (or steals focus from) the list underneath */
 function route(first){
   if(!first && location.hash === routed) return;
+  var resume = location.hash==='#ai-types' && /^#type-ref-/.test(routed) && typeOrigin;
+  clearTypeReference();
   if(typeDialog.open && location.hash !== '#ai-types'){
+    if(/^#type-ref-/.test(location.hash)) typeDialog._opener = null;
     typeNavigating = true; S_.closeDialog(typeDialog);
   }
   routed = location.hash;
@@ -872,6 +945,12 @@ function route(first){
   if(rtour.open && !isTour){ rtourPushed = false; S_.closeDialog(rtour); }
   var m, dlg = document.getElementById('actDialog');
   if(dlg && dlg.open && !/^act=/.test(hsh)){ actPushed = false; S_.closeDialog(dlg); }
+  if(resume){ resumeTypeCitation(resume); return; }
+  if(/^type-ref-\d+$/.test(hsh)){
+    var reference = document.getElementById(hsh);
+    if(reference){ showTypeReference(reference); return; }
+    hsh = 'ai-types';
+  }
   if(isTour){
     if(first) show('activities', false);
     if(hsh!=='about'){ try { history.replaceState({reg:1}, '', '#about'); } catch(_){} routed = location.hash; }
@@ -960,6 +1039,7 @@ document.addEventListener('click', function(e){
     // Handle section links here so even clicking the current section cannot
     // start a competing native anchor scroll. Modified clicks keep link behavior.
     e.preventDefault();
+    clearTypeReference();
     var section = sectionLink.getAttribute('data-sec');
     var address = section==='sources' ? sourceHash() : '#'+section;
     if(location.hash !== address){ try { history.pushState({reg:1}, '', address); } catch(_){} }
